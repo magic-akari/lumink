@@ -1,5 +1,7 @@
 //! Compile Lumink theme sources into portable theme bytes.
 
+pub mod constant;
+
 #[cfg(feature = "source")]
 mod source;
 #[cfg(feature = "source")]
