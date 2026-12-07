@@ -3,8 +3,8 @@
 use std::{cmp::Reverse, error::Error, fmt};
 
 use crate::{
-    ByteRange, Capture, Language, LanguageMetadata, Mode, SemanticToken, SyntaxMode, TokenStreams,
-    VscodeSyntax,
+    ByteRange, Capture, EmbeddedRegion, Language, LanguageMetadata, LanguageOutput, Mode,
+    SemanticToken, SyntaxMode, TokenStreams, VscodeSyntax,
 };
 
 /// Validated streams, tied to their original source and language metadata.
@@ -88,6 +88,8 @@ pub enum InvalidOutput {
     SemanticRange(usize),
     SemanticType(usize),
     SemanticModifiers(usize),
+    EmbeddedRange(usize),
+    EmbeddedOverlap(usize),
 }
 
 impl fmt::Display for InvalidOutput {
@@ -117,6 +119,8 @@ impl fmt::Display for InvalidOutput {
             Self::SemanticRange(i) => write!(f, "invalid byte range for semantic token {i}"),
             Self::SemanticType(i) => write!(f, "unknown type index for semantic token {i}"),
             Self::SemanticModifiers(i) => write!(f, "unknown modifier bits for semantic token {i}"),
+            Self::EmbeddedRange(i) => write!(f, "invalid or non-shrinking embedded region {i}"),
+            Self::EmbeddedOverlap(i) => write!(f, "embedded region {i} overlaps its predecessor"),
         }
     }
 }
@@ -278,6 +282,44 @@ impl Collection {
         .map_err(TokenizeError::Invalid)
     }
 
+    pub(crate) fn collect_with_regions<'source, L: Language + ?Sized>(
+        &self,
+        language: &mut L,
+        source: &'source str,
+    ) -> Result<(TokenizedDocument<'source>, Vec<EmbeddedRegion<'source>>), TokenizeError<L::Error>>
+    {
+        u32::try_from(source.len())
+            .map_err(|_| TokenizeError::Invalid(InvalidOutput::SourceTooLarge))?;
+        let (mode, syntax) = match self.request {
+            Request::Combined(syntax) => (Mode::Combined, syntax),
+            Request::Standalone => (Mode::Standalone, SyntaxMode::Zed),
+            Request::SemanticOnly => {
+                return self
+                    .collect(language, source)
+                    .map(|tokens| (tokens, Vec::new()));
+            }
+        };
+        let Some(output) = language.collect_embedded_tokens(source, mode, syntax) else {
+            return self
+                .collect(language, source)
+                .map(|tokens| (tokens, Vec::new()));
+        };
+        let LanguageOutput {
+            tokens,
+            mut embedded,
+        } = output.map_err(TokenizeError::Language)?;
+        let document = self
+            .validate(
+                source,
+                tokens,
+                mode,
+                (mode == Mode::Combined).then_some(syntax),
+            )
+            .map_err(TokenizeError::Invalid)?;
+        normalize_regions(source, &mut embedded).map_err(TokenizeError::Invalid)?;
+        Ok((document, embedded))
+    }
+
     fn validate<'source>(
         &self,
         source: &'source str,
@@ -308,6 +350,37 @@ impl Collection {
         normalize(&mut document)?;
         Ok(document)
     }
+}
+
+fn normalize_regions(
+    source: &str,
+    regions: &mut [EmbeddedRegion<'_>],
+) -> Result<(), InvalidOutput> {
+    for (index, region) in regions.iter().enumerate() {
+        let range = &region.range;
+        if range.start > range.end
+            || !source.is_char_boundary(range.start as usize)
+            || !source.is_char_boundary(range.end as usize)
+            || (!range.is_empty() && range.end - range.start == source.len() as u32)
+        {
+            return Err(InvalidOutput::EmbeddedRange(index));
+        }
+    }
+    if !regions.is_sorted_by_key(|region| region.range.start) {
+        regions.sort_by_key(|region| region.range.start);
+    }
+    let mut previous_end = 0;
+    for (index, region) in regions
+        .iter()
+        .enumerate()
+        .filter(|(_, region)| !region.range.is_empty())
+    {
+        if region.range.start < previous_end {
+            return Err(InvalidOutput::EmbeddedOverlap(index));
+        }
+        previous_end = region.range.end;
+    }
+    Ok(())
 }
 
 fn validate_metadata(metadata: &LanguageMetadata) -> Result<(), InvalidOutput> {

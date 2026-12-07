@@ -1,6 +1,25 @@
 //! The contract implemented by each supported language.
 
-use crate::{ColorPatch, Mode, SemanticToken, StylePatch, SyntaxMode, TokenStreams};
+use crate::{ByteRange, ColorPatch, Mode, SemanticToken, StylePatch, SyntaxMode, TokenStreams};
+
+/// Tokens and direct child regions from one language collection.
+#[derive(Debug)]
+pub struct LanguageOutput<'source> {
+    pub tokens: TokenStreams,
+    pub embedded: Vec<EmbeddedRegion<'source>>,
+}
+
+/// A directly borrowable child body in the current collection's input.
+///
+/// IDs use [`LanguageMetadata::language`]. Ranges exclude host delimiters and
+/// use absolute UTF-8 byte offsets in this input. Nonempty regions must be
+/// smaller than their input, so queued collection always makes progress.
+/// Siblings must not overlap. Transformed or discontiguous bodies are deferred.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct EmbeddedRegion<'source> {
+    pub language_id: &'source str,
+    pub range: ByteRange,
+}
 
 #[derive(Debug)]
 pub struct Legend {
@@ -133,6 +152,29 @@ pub trait Language {
     ) -> Option<Result<TokenStreams, Self::Error>> {
         None
     }
+
+    /// Collect tokens and direct embedded bodies without invoking child languages.
+    ///
+    /// Only the opt-in embedded highlighter calls this hook. Return `None`
+    /// before parsing when no specialized path exists; the caller then uses
+    /// the ordinary token entry point once. Hosts override this to derive both
+    /// outputs from the same parse. Standalone collection ignores `syntax`.
+    ///
+    /// For the same source, mode, and syntax vocabulary, return the same host
+    /// token streams as ordinary collection, including tokens that overlap child
+    /// bodies. With the same host theme, ordinary styles apply outside selected
+    /// child bodies. Each selected child supplies the styles for its body.
+    ///
+    /// For a given source and mode, each direct child's language ID and
+    /// UTF-8 byte range in that source must match across Zed and TextMate.
+    fn collect_embedded_tokens<'source>(
+        &mut self,
+        _source: &'source str,
+        _mode: Mode,
+        _syntax: SyntaxMode,
+    ) -> Option<Result<LanguageOutput<'source>, Self::Error>> {
+        None
+    }
 }
 
 impl<L: Language + ?Sized> Language for &mut L {
@@ -152,5 +194,14 @@ impl<L: Language + ?Sized> Language for &mut L {
 
     fn collect_vscode_tokens(&mut self, source: &str) -> Option<Result<TokenStreams, Self::Error>> {
         (**self).collect_vscode_tokens(source)
+    }
+
+    fn collect_embedded_tokens<'source>(
+        &mut self,
+        source: &'source str,
+        mode: Mode,
+        syntax: SyntaxMode,
+    ) -> Option<Result<LanguageOutput<'source>, Self::Error>> {
+        (**self).collect_embedded_tokens(source, mode, syntax)
     }
 }

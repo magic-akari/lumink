@@ -1,8 +1,9 @@
 //! Keep language, collection settings, and theme binding together.
 
 use crate::{
-    InvalidOutput, Language, LanguageMetadata, Mode, PreparedTheme, Style, StyledDocument, Theme,
-    TokenizeError, TokenizedDocument, compose::compose_prepared_over, document::Collection,
+    EmbeddedRegion, InvalidOutput, Language, LanguageMetadata, Mode, PreparedTheme, Style,
+    StyledDocument, Theme, TokenizeError, TokenizedDocument, compose::compose_prepared_over,
+    document::Collection,
 };
 
 /// A reusable highlighter bound to one language instance and theme.
@@ -78,6 +79,20 @@ impl<L: Language> Highlighter<L> {
         Ok(self.compose_document(tokens, base))
     }
 
+    pub(crate) fn highlight_with_regions<'source>(
+        &mut self,
+        source: &'source str,
+    ) -> Result<(HighlightedDocument<'source>, Vec<EmbeddedRegion<'source>>), TokenizeError<L::Error>>
+    {
+        let (tokens, embedded) = self
+            .collection
+            .collect_with_regions(&mut self.language, source)?;
+        Ok((
+            self.compose_document(tokens, self.theme.base_style),
+            embedded,
+        ))
+    }
+
     fn compose_document<'source>(
         &self,
         tokens: TokenizedDocument<'source>,
@@ -100,6 +115,10 @@ pub struct HighlightedDocument<'source> {
 }
 
 impl<'source> HighlightedDocument<'source> {
+    pub(crate) fn into_parts(self) -> (TokenizedDocument<'source>, StyledDocument<'source>) {
+        (self.tokens, self.styled)
+    }
+
     /// Absolute token streams for inspection and LSP encoding.
     pub fn tokens(&self) -> &TokenizedDocument<'source> {
         &self.tokens
