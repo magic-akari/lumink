@@ -4,6 +4,8 @@ use std::fmt;
 
 use crate::{LanguageMetadata, PreparedTheme, Style, StylePatch, SyntaxMode};
 
+mod bytes;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ThemeError(&'static str);
 
