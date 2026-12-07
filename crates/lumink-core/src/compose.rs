@@ -31,6 +31,14 @@ pub(crate) fn compose_prepared(
     document: &TokenizedDocument<'_>,
     theme: &PreparedTheme<'_>,
 ) -> Vec<StyledSpan> {
+    compose_prepared_over(document, theme, theme.base_style)
+}
+
+pub(crate) fn compose_prepared_over(
+    document: &TokenizedDocument<'_>,
+    theme: &PreparedTheme<'_>,
+    base_style: Style,
+) -> Vec<StyledSpan> {
     let source = document.source();
     let vscode = document.vscode_syntax();
     // Resolve each distinct stack once, even if it occurs on many ranges.
@@ -72,20 +80,20 @@ pub(crate) fn compose_prepared(
     let mut result: Vec<StyledSpan> = Vec::new();
     let mut start = 0;
     while start < source.len() {
-        let mut style = theme.base_style;
+        let mut style = base_style;
         let mut end = source.len();
         if let Some(overlay) = syntax_runs
             .winner(start, &mut end)
             .and_then(|id| styles[id])
         {
-            style = overlay.apply(style, theme.base_style);
+            style = overlay.apply(style, base_style);
         }
         if let Some(index) = semantic_runs.winner(start, &mut end) {
             let token = &semantic[index];
             let overlay = *semantic_styles
                 .entry((token.kind, token.modifiers))
                 .or_insert_with(|| theme.semantic_style(token));
-            style = overlay.apply(style, theme.base_style);
+            style = overlay.apply(style, base_style);
         }
         if let Some(previous) = result.last_mut().filter(|previous| previous.style == style) {
             previous.range.end = end;

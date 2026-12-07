@@ -1,0 +1,112 @@
+//! Keep language, collection settings, and theme binding together.
+
+use crate::{
+    InvalidOutput, Language, LanguageMetadata, Mode, PreparedTheme, Style, StyledDocument, Theme,
+    TokenizeError, TokenizedDocument, compose::compose_prepared_over, document::Collection,
+};
+
+/// A reusable highlighter bound to one language instance and theme.
+///
+/// Construction freezes the language vocabulary and binds the theme once.
+/// The language must continue to emit token IDs from that vocabulary. Each call
+/// validates new output and composes it using the same binding, without exposing
+/// an independently pairable theme and document.
+pub struct Highlighter<L> {
+    language: L,
+    collection: Collection,
+    theme: PreparedTheme<'static>,
+}
+
+impl<L: Language> Highlighter<L> {
+    /// Bind a portable theme and choose its syntax automatically.
+    ///
+    /// `mode` chooses combined or standalone coloring. For a theme-independent,
+    /// semantic-only response, use [`crate::tokenize_semantic`] instead.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error for an unsupported coloring mode or invalid metadata.
+    /// A missing syntax implementation is reported when collecting a document.
+    pub fn new(language: L, theme: &Theme<'_>, mode: Mode) -> Result<Self, InvalidOutput> {
+        let collection = Collection::highlighting(language.metadata(), mode, theme.syntax_mode())?;
+        let theme = theme.prepare(collection.metadata());
+        Ok(Self {
+            language,
+            collection,
+            theme,
+        })
+    }
+
+    /// The vocabulary captured at construction, including the LSP legend.
+    pub fn metadata(&self) -> &'static LanguageMetadata {
+        self.collection.metadata()
+    }
+
+    /// Analyze once and retain both tokens and the composition for reuse.
+    ///
+    /// The result borrows only `source`, so it can outlive this highlighter or
+    /// remain in use while the next document is collected.
+    ///
+    /// # Errors
+    ///
+    /// Returns the language's collection error or an invalid-output error.
+    pub fn highlight<'source>(
+        &mut self,
+        source: &'source str,
+    ) -> Result<HighlightedDocument<'source>, TokenizeError<L::Error>> {
+        let tokens = self.collection.collect(&mut self.language, source)?;
+        Ok(self.compose_document(tokens, self.theme.base_style))
+    }
+
+    /// Highlight over a background painted by the host.
+    ///
+    /// Spans omit the inherited document background, including explicit resets
+    /// to it. Token-specific backgrounds are retained even if their color
+    /// equals the document background. Other style fields are unchanged.
+    /// The styled document still exposes the theme's original foreground and
+    /// background for hosts that want to use them.
+    ///
+    /// # Errors
+    /// Returns the same tokenization errors as [`Self::highlight`].
+    pub fn highlight_overlay<'source>(
+        &mut self,
+        source: &'source str,
+    ) -> Result<HighlightedDocument<'source>, TokenizeError<L::Error>> {
+        let tokens = self.collection.collect(&mut self.language, source)?;
+        let mut base = self.theme.base_style;
+        base.background = None;
+        Ok(self.compose_document(tokens, base))
+    }
+
+    fn compose_document<'source>(
+        &self,
+        tokens: TokenizedDocument<'source>,
+        span_base: Style,
+    ) -> HighlightedDocument<'source> {
+        let styled = StyledDocument {
+            source: tokens.source(),
+            base: self.theme.base_style,
+            spans: compose_prepared_over(&tokens, &self.theme, span_base),
+        };
+        HighlightedDocument { tokens, styled }
+    }
+}
+
+/// One validated analysis and its composition over the same borrowed source.
+#[derive(Debug)]
+pub struct HighlightedDocument<'source> {
+    tokens: TokenizedDocument<'source>,
+    styled: StyledDocument<'source>,
+}
+
+impl<'source> HighlightedDocument<'source> {
+    /// Absolute token streams for inspection and LSP encoding.
+    pub fn tokens(&self) -> &TokenizedDocument<'source> {
+        &self.tokens
+    }
+
+    /// Reuse this composition with the HTML and ANSI renderers.
+    pub fn styled(&self) -> &StyledDocument<'source> {
+        &self.styled
+    }
+}

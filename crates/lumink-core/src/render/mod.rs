@@ -18,6 +18,17 @@ pub struct StyledDocument<'source> {
 }
 
 impl StyledDocument<'_> {
+    /// The theme's default text color, as RGBA.
+    pub fn foreground(&self) -> Option<[u8; 4]> {
+        self.base.foreground
+    }
+
+    /// The theme's default document background, even for an overlay.
+    pub fn background(&self) -> Option<[u8; 4]> {
+        self.base.background
+    }
+
+    /// Styled spans in source order, without overlapping ranges.
     pub fn spans(&self) -> &[StyledSpan] {
         &self.spans
     }

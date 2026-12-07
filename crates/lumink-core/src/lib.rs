@@ -3,6 +3,7 @@
 mod compose;
 mod document;
 mod encode;
+mod highlight;
 mod language;
 mod portable;
 mod render;
@@ -17,6 +18,7 @@ pub use document::{
     tokenize_with_syntax,
 };
 pub use encode::{EncodeError, PositionEncoding, encode_semantic_tokens};
+pub use highlight::{HighlightedDocument, Highlighter};
 pub use language::{Language, LanguageMetadata, Legend, SemanticFallback};
 pub use portable::{Selector, Theme, ThemeError, VscodeSelector, validate_syntax_selector};
 pub use render::{StyledDocument, render_ansi, render_html};

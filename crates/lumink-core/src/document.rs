@@ -230,6 +230,10 @@ impl Collection {
         })
     }
 
+    pub(crate) fn metadata(&self) -> &'static LanguageMetadata {
+        self.metadata
+    }
+
     pub(crate) fn collect<'source, L: Language + ?Sized>(
         &self,
         language: &mut L,
