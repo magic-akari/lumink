@@ -1,0 +1,142 @@
+mod support;
+
+use lumink_core::{
+    Mode, PositionEncoding, Style, Theme, TokenStreams, encode_semantic_tokens, render_ansi,
+    render_html, tokenize,
+};
+use support::{Fixture, capture, token};
+
+#[test]
+fn one_analysis_feeds_both_renderers_and_the_independent_encoder() {
+    let source = "<&名>\r\n";
+    let mut language = Fixture(Some(TokenStreams::Combined {
+        captures: vec![capture(0, 6, 0)],
+        semantic: vec![token(2, 5, 0, 1)],
+    }));
+    let document = tokenize(&mut language, source, Mode::Combined).unwrap();
+    let mut theme = Theme {
+        document_style: Style {
+            background: Some([1, 2, 3, 255]),
+            underline: Some(true),
+            ..Style::default()
+        }
+        .into(),
+        ..Theme::default()
+    };
+    theme.styles.insert(
+        "variable",
+        Style {
+            foreground: Some([255, 0, 1, 128]),
+            ..Style::default()
+        }
+        .into(),
+    );
+    theme.semantic_rules.push((
+        lumink_core::Selector::parse("parameter.declaration").unwrap(),
+        Style {
+            bold: Some(true),
+            italic: Some(true),
+            underline: Some(false),
+            strikethrough: Some(true),
+            ..Style::default()
+        }
+        .into(),
+    ));
+    let styled = theme
+        .prepare(document.metadata())
+        .compose_document(&document)
+        .unwrap();
+    assert_eq!(styled.spans().len(), 4);
+    assert_eq!(
+        render_html(&styled),
+        concat!(
+            "<pre style=\"background-color:#010203;\"><code>",
+            "<span style=\"color:#ff000180;text-decoration-line:underline;\">&lt;&amp;</span>",
+            "<span style=\"color:#ff000180;font-weight:bold;font-style:italic;text-decoration-line:line-through;\">名</span>",
+            "<span style=\"color:#ff000180;text-decoration-line:underline;\">&gt;</span>",
+            "<span style=\"text-decoration-line:underline;\">&#13;\n</span></code></pre>"
+        )
+    );
+    assert_eq!(
+        render_ansi(&styled),
+        concat!(
+            "\x1b[38;2;255;0;1;48;2;1;2;3;4m<&",
+            "\x1b[1;3;24;9m名\x1b[22;23;4;29m>\x1b[39m\r\n\x1b[0m"
+        )
+    );
+    assert_eq!(
+        encode_semantic_tokens(&document, PositionEncoding::Utf16).unwrap(),
+        [0, 2, 1, 0, 1]
+    );
+    assert_eq!(document.semantic_tokens(), &[token(2, 5, 0, 1)]);
+}
+
+#[test]
+fn encodes_mixed_line_endings_blank_lines_and_negotiated_units() {
+    let source = "😀中x\r\n\r\n界\ry";
+    let mut language = Fixture(Some(TokenStreams::Standalone {
+        semantic: vec![token(4, 15, 1, 0), token(16, 17, 0, 1)],
+    }));
+    let doc = tokenize(&mut language, source, Mode::Standalone).unwrap();
+    for (encoding, start, first_len, third_len) in [
+        (PositionEncoding::Utf8, 4, 4, 3),
+        (PositionEncoding::Utf16, 2, 2, 1),
+        (PositionEncoding::Utf32, 1, 2, 1),
+    ] {
+        assert_eq!(
+            encode_semantic_tokens(&doc, encoding).unwrap(),
+            [
+                0, start, first_len, 1, 0, 2, 0, third_len, 1, 0, 1, 0, 1, 0, 1
+            ]
+        );
+    }
+}
+
+#[test]
+fn handles_empty_output_and_terminal_controls() {
+    for source in ["", "\x1b[2J\t<&\r\n"] {
+        let mut language = Fixture(Some(TokenStreams::Standalone { semantic: vec![] }));
+        let doc = tokenize(&mut language, source, Mode::Standalone).unwrap();
+        let styled = Theme::default()
+            .prepare(doc.metadata())
+            .compose_document(&doc)
+            .unwrap();
+        assert!(
+            encode_semantic_tokens(&doc, PositionEncoding::default())
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(render_ansi(&styled), source.replace('\x1b', "�"));
+        assert_eq!(
+            render_html(&styled),
+            format!(
+                "<pre><code>{}</code></pre>",
+                source
+                    .replace('&', "&amp;")
+                    .replace('<', "&lt;")
+                    .replace('\r', "&#13;")
+            )
+        );
+    }
+}
+
+#[test]
+fn overlap_is_lossless_in_relative_records_including_line_continuations() {
+    let source = "甲abc\r\n\n乙xy";
+    let mut language = Fixture(Some(TokenStreams::Standalone {
+        semantic: vec![
+            token(0, 14, 0, 0),
+            token(3, 13, 1, 1),
+            token(3, 4, 0, 1),
+            token(12, 13, 1, 0),
+        ],
+    }));
+    let doc = tokenize(&mut language, source, Mode::Standalone).unwrap();
+    assert_eq!(
+        encode_semantic_tokens(&doc, PositionEncoding::Utf16).unwrap(),
+        [
+            0, 0, 4, 0, 0, 0, 1, 3, 1, 1, 0, 0, 1, 0, 1, 2, 0, 3, 0, 0, 0, 0, 2, 1, 1, 0, 1, 1, 1,
+            0,
+        ]
+    );
+}

@@ -1,8 +1,9 @@
 mod support;
 
 use lumink_core::{
-    InvalidOutput, Language, LanguageMetadata, Legend, Mode, SemanticToken, SyntaxMode,
-    TokenStreams, TokenizeError, tokenize, tokenize_semantic, tokenize_with_syntax,
+    InvalidOutput, Language, LanguageMetadata, Legend, Mode, PositionEncoding, SemanticToken,
+    SyntaxMode, TokenStreams, TokenizeError, encode_semantic_tokens, tokenize, tokenize_semantic,
+    tokenize_with_syntax,
 };
 use support::{Fixture, capture, token};
 
@@ -193,7 +194,7 @@ impl Language for CombinedOnly {
 }
 
 #[test]
-fn default_semantic_collection_supports_combined_only_languages() {
+fn default_semantic_collection_exports_lsp_tokens_for_combined_only_languages() {
     let source = "😀 名 = 值";
     let streams = TokenStreams::Combined {
         captures: vec![capture(9, 10, 0)],
@@ -202,9 +203,10 @@ fn default_semantic_collection_supports_combined_only_languages() {
     let mut language = CombinedOnly(Some(Ok(streams)));
     let document = tokenize_semantic(&mut language, source).unwrap();
     assert_eq!(document.syntax_mode(), None);
+    // 名 is declared at UTF-16 column 3. The parameter 值 starts four columns later.
     assert_eq!(
-        document.semantic_tokens(),
-        [token(5, 8, 0, 1), token(11, 14, 1, 0)]
+        encode_semantic_tokens(&document, PositionEncoding::Utf16).unwrap(),
+        [0, 3, 1, 0, 1, 0, 4, 1, 1, 0]
     );
 
     let mut failing = CombinedOnly(Some(Err(SyntaxFailure(SyntaxMode::Zed))));
