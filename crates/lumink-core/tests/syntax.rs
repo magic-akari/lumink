@@ -175,3 +175,16 @@ fn parser_boundary_events_settle_on_crlf_and_eof() {
     empty.push_layer(0..0, &["empty.test"]);
     assert_eq!(empty.finish("").unwrap().runs().len(), 0);
 }
+
+#[test]
+fn convenience_composition_checks_the_syntax_vocabulary() {
+    let mut syntax = VscodeSyntax::new();
+    syntax.push(0..1, &["source.test"]);
+    let mut language = Both(Some(TokenStreams::Vscode {
+        syntax,
+        semantic: vec![],
+    }));
+    let document =
+        tokenize_with_syntax(&mut language, "x", Mode::Combined, SyntaxMode::Vscode).unwrap();
+    assert!(lumink_core::compose(&document, &lumink_core::Theme::default()).is_err());
+}

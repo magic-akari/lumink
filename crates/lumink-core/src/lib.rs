@@ -1,16 +1,22 @@
 //! Collect validated syntax and semantic tokens from a language implementation.
 
+mod compose;
 mod document;
 mod language;
+mod portable;
 mod style;
 mod syntax;
+mod theme;
 mod tokens;
 
+pub use compose::{StyledSpan, compose};
 pub use document::{
     InvalidOutput, TokenizeError, TokenizedDocument, tokenize, tokenize_semantic,
     tokenize_with_syntax,
 };
 pub use language::{Language, LanguageMetadata, Legend, SemanticFallback};
+pub use portable::{Selector, Theme, ThemeError, VscodeSelector, validate_syntax_selector};
 pub use style::{ColorPatch, Style, StylePatch};
 pub use syntax::{SyntaxMode, VscodeSyntax, VscodeSyntaxBuilder};
+pub use theme::{MetadataMismatch, PreparedTheme};
 pub use tokens::{ByteRange, Capture, CaptureId, Mode, SemanticToken, TokenStreams, TokenTypeId};

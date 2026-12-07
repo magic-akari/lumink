@@ -27,6 +27,14 @@ impl ColorPatch {
             _ => self,
         }
     }
+
+    fn resolve(self, lower: Option<[u8; 4]>, document: Option<[u8; 4]>) -> Option<[u8; 4]> {
+        match self {
+            Self::Inherit => lower,
+            Self::Document => document,
+            Self::Set(color) => Some(color),
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -66,6 +74,21 @@ impl StylePatch {
             italic: upper.italic.or(self.italic),
             underline: upper.underline.or(self.underline),
             strikethrough: upper.strikethrough.or(self.strikethrough),
+        }
+    }
+
+    pub(crate) fn apply(self, lower: Style, document: Style) -> Style {
+        Style {
+            foreground: self
+                .foreground
+                .resolve(lower.foreground, document.foreground),
+            background: self
+                .background
+                .resolve(lower.background, document.background),
+            bold: self.bold.or(lower.bold),
+            italic: self.italic.or(lower.italic),
+            underline: self.underline.or(lower.underline),
+            strikethrough: self.strikethrough.or(lower.strikethrough),
         }
     }
 }
