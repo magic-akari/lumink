@@ -44,6 +44,18 @@ impl std::fmt::Display for MetadataMismatch {
 impl std::error::Error for MetadataMismatch {}
 
 impl<'a> PreparedTheme<'a> {
+    /// Compose once, retaining the source and document style for both renderers.
+    pub fn compose_document<'source>(
+        &self,
+        document: &crate::TokenizedDocument<'source>,
+    ) -> Result<crate::StyledDocument<'source>, MetadataMismatch> {
+        Ok(crate::StyledDocument {
+            source: document.source(),
+            base: self.base_style,
+            spans: self.compose(document)?,
+        })
+    }
+
     pub fn compose(
         &self,
         document: &crate::TokenizedDocument<'_>,

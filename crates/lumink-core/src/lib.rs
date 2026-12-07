@@ -4,6 +4,7 @@ mod compose;
 mod document;
 mod language;
 mod portable;
+mod render;
 mod style;
 mod syntax;
 mod theme;
@@ -16,6 +17,7 @@ pub use document::{
 };
 pub use language::{Language, LanguageMetadata, Legend, SemanticFallback};
 pub use portable::{Selector, Theme, ThemeError, VscodeSelector, validate_syntax_selector};
+pub use render::{StyledDocument, render_ansi, render_html};
 pub use style::{ColorPatch, Style, StylePatch};
 pub use syntax::{SyntaxMode, VscodeSyntax, VscodeSyntaxBuilder};
 pub use theme::{MetadataMismatch, PreparedTheme};

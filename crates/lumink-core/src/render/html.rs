@@ -1,0 +1,96 @@
+use std::fmt::Write;
+
+use super::StyledDocument;
+use crate::Style;
+
+/// Render an embeddable HTML fragment. The document background covers the
+/// entire code block. RGBA colors retain their alpha channel.
+#[must_use]
+pub fn render_html(document: &StyledDocument<'_>) -> String {
+    let mut html = String::with_capacity(document.source.len());
+    html.push_str("<pre");
+    // CSS decorations propagate through descendants, even when a child sets
+    // text-decoration:none. Apply them to the final runs so they can be cleared.
+    let base = Style {
+        underline: None,
+        strikethrough: None,
+        ..document.base
+    };
+    write_style(&mut html, base, Style::default());
+    html.push_str("><code>");
+    for (text, style) in document.segments() {
+        let span = html.len();
+        html.push_str("<span");
+        if write_style(&mut html, style, base) {
+            html.push('>');
+            escape_text(&mut html, text);
+            html.push_str("</span>");
+        } else {
+            html.truncate(span);
+            escape_text(&mut html, text);
+        }
+    }
+    html.push_str("</code></pre>");
+    html
+}
+
+fn write_style(html: &mut String, style: Style, inherited: Style) -> bool {
+    let start = html.len();
+    html.push_str(" style=\"");
+    let properties = html.len();
+    for (name, color, base) in [
+        ("color", style.foreground, inherited.foreground),
+        ("background-color", style.background, inherited.background),
+    ] {
+        if let Some([r, g, b, a]) = color.filter(|_| color != base) {
+            write!(html, "{name}:#{r:02x}{g:02x}{b:02x}").unwrap();
+            if a != 255 {
+                write!(html, "{a:02x}").unwrap();
+            }
+            html.push(';');
+        }
+    }
+    if style.bold != inherited.bold {
+        html.push_str(if style.bold == Some(true) {
+            "font-weight:bold;"
+        } else {
+            "font-weight:normal;"
+        });
+    }
+    if style.italic != inherited.italic {
+        html.push_str(if style.italic == Some(true) {
+            "font-style:italic;"
+        } else {
+            "font-style:normal;"
+        });
+    }
+    match (
+        style.underline == Some(true),
+        style.strikethrough == Some(true),
+    ) {
+        (true, true) => html.push_str("text-decoration-line:underline line-through;"),
+        (true, false) => html.push_str("text-decoration-line:underline;"),
+        (false, true) => html.push_str("text-decoration-line:line-through;"),
+        (false, false) => {}
+    }
+    if html.len() == properties {
+        html.truncate(start);
+        false
+    } else {
+        html.push('"');
+        true
+    }
+}
+
+fn escape_text(html: &mut String, text: &str) {
+    for ch in text.chars() {
+        match ch {
+            '&' => html.push_str("&amp;"),
+            '<' => html.push_str("&lt;"),
+            '>' => html.push_str("&gt;"),
+            '\r' => html.push_str("&#13;"),
+            '\0' => html.push('\u{fffd}'),
+            _ => html.push(ch),
+        }
+    }
+}
