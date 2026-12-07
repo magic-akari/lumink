@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
-members = ["crates/lumink-core"]
+members = ["crates/*"]
+default-members = ["crates/*"]
 
 [workspace.package]
 license = "MIT OR Apache-2.0"
@@ -9,6 +10,10 @@ edition = "2024"
 rust-version = "1.96"
 publish = false
 repository = "https://github.com/magic-akari/lumink"
+
+[workspace.dependencies]
+lumink-core = { path = "crates/lumink-core", version = "0.0.0" }
+lumink-theme-compiler = { path = "crates/lumink-theme-compiler", version = "0.0.0", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
