@@ -1,0 +1,60 @@
+//! Raw capture and semantic streams in absolute UTF-8 coordinates.
+
+use std::ops::Range;
+
+/// A half-open range of bytes in the original UTF-8 source.
+pub type ByteRange = Range<u32>;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
+pub struct CaptureId(pub u32);
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
+pub struct TokenTypeId(pub u32);
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Capture {
+    pub range: ByteRange,
+    pub kind: CaptureId,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SemanticToken {
+    pub range: ByteRange,
+    pub kind: TokenTypeId,
+    pub modifiers: u32,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Mode {
+    Combined,
+    Standalone,
+}
+
+/// Unvalidated streams over the exact source passed to the language. Empty
+/// vectors are valid. Standalone omits the syntax stream entirely.
+#[derive(Debug)]
+pub enum TokenStreams {
+    Combined {
+        captures: Vec<Capture>,
+        semantic: Vec<SemanticToken>,
+    },
+    /// Combined highlighting with native parser-produced TextMate stacks.
+    Vscode {
+        syntax: crate::VscodeSyntax,
+        semantic: Vec<SemanticToken>,
+    },
+    Standalone {
+        semantic: Vec<SemanticToken>,
+    },
+}
+
+impl TokenStreams {
+    /// Keep the absolute semantic stream, dropping any syntax output.
+    pub fn into_semantic_tokens(self) -> Vec<SemanticToken> {
+        match self {
+            Self::Combined { semantic, .. }
+            | Self::Vscode { semantic, .. }
+            | Self::Standalone { semantic } => semantic,
+        }
+    }
+}

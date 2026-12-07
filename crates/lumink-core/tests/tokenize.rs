@@ -1,0 +1,264 @@
+mod support;
+
+use lumink_core::{
+    InvalidOutput, Language, LanguageMetadata, Legend, Mode, SemanticToken, SyntaxMode,
+    TokenStreams, TokenizeError, tokenize, tokenize_semantic, tokenize_with_syntax,
+};
+use support::{Fixture, capture, token};
+
+#[test]
+fn normalizes_both_streams_and_preserves_capture_ties() {
+    let mut language = Fixture(Some(TokenStreams::Combined {
+        captures: vec![
+            capture(3, 4, 0),
+            capture(0, 3, 1),
+            capture(0, 4, 0),
+            capture(0, 3, 2),
+        ],
+        semantic: vec![token(3, 4, 0, 0), token(0, 3, 0, 1)],
+    }));
+    let document = tokenize(&mut language, "名x", Mode::Combined).unwrap();
+    assert!(language.0.is_none());
+    assert_eq!(document.source(), "名x");
+    assert_eq!(
+        document.captures().unwrap(),
+        [
+            capture(0, 4, 0),
+            capture(0, 3, 1),
+            capture(0, 3, 2),
+            capture(3, 4, 0),
+        ]
+    );
+    assert_eq!(
+        document.semantic_tokens(),
+        [token(0, 3, 0, 1), token(3, 4, 0, 0)]
+    );
+}
+
+#[test]
+fn rejects_invalid_streams_before_styling() {
+    let cases = [
+        (
+            vec![capture(1, 3, 0)],
+            vec![],
+            InvalidOutput::CaptureRange(0),
+        ),
+        (vec![capture(0, 3, 3)], vec![], InvalidOutput::CaptureId(0)),
+        (
+            vec![],
+            vec![token(0, 0, 0, 0)],
+            InvalidOutput::SemanticRange(0),
+        ),
+        (
+            vec![],
+            vec![token(0, 5, 0, 0)],
+            InvalidOutput::SemanticRange(0),
+        ),
+        (
+            vec![],
+            vec![token(0, 3, 2, 0)],
+            InvalidOutput::SemanticType(0),
+        ),
+        (
+            vec![],
+            vec![token(0, 3, 0, 2)],
+            InvalidOutput::SemanticModifiers(0),
+        ),
+    ];
+    for (captures, semantic, expected) in cases {
+        let mut language = Fixture(Some(TokenStreams::Combined { captures, semantic }));
+        assert!(
+            matches!(
+                tokenize(&mut language, "名x", Mode::Combined),
+                Err(TokenizeError::Invalid(error)) if error == expected
+            ),
+            "expected {expected:?}"
+        );
+    }
+}
+
+#[test]
+fn preserves_overlapping_semantics_and_equal_start_emission_order() {
+    let semantic = vec![
+        token(3, 4, 0, 0),
+        token(0, 3, 0, 1),
+        token(0, 4, 1, 0),
+        token(0, 3, 1, 1),
+        token(0, 3, 0, 1),
+    ];
+    for mode in [Mode::Combined, Mode::Standalone] {
+        let streams = match mode {
+            Mode::Combined => TokenStreams::Combined {
+                captures: vec![],
+                semantic: semantic.clone(),
+            },
+            Mode::Standalone => TokenStreams::Standalone {
+                semantic: semantic.clone(),
+            },
+        };
+        let mut language = Fixture(Some(streams));
+        let document = tokenize(&mut language, "名x", mode).unwrap();
+        assert_eq!(
+            document.semantic_tokens(),
+            [
+                token(0, 3, 0, 1),
+                token(0, 4, 1, 0),
+                token(0, 3, 1, 1),
+                token(0, 3, 0, 1),
+                token(3, 4, 0, 0),
+            ]
+        );
+    }
+}
+
+#[test]
+fn distinguishes_standalone_from_an_empty_capture_stream() {
+    let mut language = Fixture(Some(TokenStreams::Standalone {
+        semantic: vec![token(0, 4, 0, 1)],
+    }));
+    let document = tokenize(&mut language, "名\n", Mode::Standalone).unwrap();
+    assert_eq!(document.mode(), Mode::Standalone);
+    assert!(document.captures().is_none());
+    assert_eq!(document.semantic_tokens(), [token(0, 4, 0, 1)]);
+
+    let mut language = Fixture(Some(TokenStreams::Combined {
+        captures: vec![],
+        semantic: vec![],
+    }));
+    let document = tokenize(&mut language, "", Mode::Combined).unwrap();
+    assert_eq!(document.captures(), Some(&[][..]));
+
+    let mut language = Fixture(Some(TokenStreams::Standalone { semantic: vec![] }));
+    assert!(matches!(
+        tokenize(&mut language, "", Mode::Combined),
+        Err(TokenizeError::Invalid(
+            InvalidOutput::WrongOutputMode { .. }
+        ))
+    ));
+}
+
+#[test]
+fn semantic_collection_validates_and_normalizes_the_default_adapter() {
+    let mut language = Fixture(Some(TokenStreams::Standalone {
+        semantic: vec![token(3, 4, 0, 0), token(0, 3, 1, 1)],
+    }));
+    let document = tokenize_semantic(&mut language, "名x").unwrap();
+    assert!(language.0.is_none());
+    assert!(document.captures().is_none());
+    assert!(document.syntax_mode().is_none());
+    assert_eq!(
+        document.semantic_tokens(),
+        [token(0, 3, 1, 1), token(3, 4, 0, 0)]
+    );
+
+    for (semantic, expected) in [
+        (vec![token(1, 3, 0, 0)], InvalidOutput::SemanticRange(0)),
+        (vec![token(0, 3, 2, 0)], InvalidOutput::SemanticType(0)),
+        (vec![token(0, 3, 0, 2)], InvalidOutput::SemanticModifiers(0)),
+    ] {
+        let mut language = Fixture(Some(TokenStreams::Standalone { semantic }));
+        assert!(matches!(
+            tokenize_semantic(&mut language, "名x"),
+            Err(TokenizeError::Invalid(error)) if error == expected
+        ));
+    }
+}
+
+#[derive(Debug)]
+struct SyntaxFailure(SyntaxMode);
+
+static COMBINED_ONLY_METADATA: LanguageMetadata = LanguageMetadata::new(
+    "combined-only",
+    &["operator"],
+    Legend {
+        token_types: &["variable", "parameter"],
+        token_modifiers: &["declaration"],
+    },
+    &[Mode::Combined],
+);
+
+struct CombinedOnly(Option<Result<TokenStreams, SyntaxFailure>>);
+
+impl Language for CombinedOnly {
+    type Error = SyntaxFailure;
+
+    fn metadata(&self) -> &'static LanguageMetadata {
+        &COMBINED_ONLY_METADATA
+    }
+
+    fn collect_tokens(&mut self, _: &str, mode: Mode) -> Result<TokenStreams, Self::Error> {
+        assert_eq!(mode, Mode::Combined);
+        self.0.take().expect("expected one collection per request")
+    }
+}
+
+#[test]
+fn default_semantic_collection_supports_combined_only_languages() {
+    let source = "😀 名 = 值";
+    let streams = TokenStreams::Combined {
+        captures: vec![capture(9, 10, 0)],
+        semantic: vec![token(5, 8, 0, 1), token(11, 14, 1, 0)],
+    };
+    let mut language = CombinedOnly(Some(Ok(streams)));
+    let document = tokenize_semantic(&mut language, source).unwrap();
+    assert_eq!(document.syntax_mode(), None);
+    assert_eq!(
+        document.semantic_tokens(),
+        [token(5, 8, 0, 1), token(11, 14, 1, 0)]
+    );
+
+    let mut failing = CombinedOnly(Some(Err(SyntaxFailure(SyntaxMode::Zed))));
+    assert!(matches!(
+        tokenize_semantic(&mut failing, source),
+        Err(TokenizeError::Language(SyntaxFailure(SyntaxMode::Zed)))
+    ));
+}
+
+#[derive(Default)]
+struct FailingSyntax {
+    syntax_calls: usize,
+    semantic_calls: usize,
+}
+
+impl Language for FailingSyntax {
+    type Error = SyntaxFailure;
+
+    fn metadata(&self) -> &'static LanguageMetadata {
+        &COMBINED_ONLY_METADATA
+    }
+
+    fn collect_tokens(&mut self, _: &str, mode: Mode) -> Result<TokenStreams, Self::Error> {
+        assert_eq!(mode, Mode::Combined);
+        self.syntax_calls += 1;
+        Err(SyntaxFailure(SyntaxMode::Zed))
+    }
+
+    fn collect_vscode_tokens(&mut self, _: &str) -> Option<Result<TokenStreams, Self::Error>> {
+        self.syntax_calls += 1;
+        Some(Err(SyntaxFailure(SyntaxMode::Vscode)))
+    }
+
+    fn collect_semantic_tokens(&mut self, source: &str) -> Result<Vec<SemanticToken>, Self::Error> {
+        self.semantic_calls += 1;
+        Ok(vec![token(0, source.len() as u32, 0, 0)])
+    }
+}
+
+#[test]
+fn independent_semantics_skip_failing_syntax_collectors() {
+    let mut language = FailingSyntax::default();
+    let source = "name";
+    for syntax in [SyntaxMode::Zed, SyntaxMode::Vscode] {
+        let result = tokenize_with_syntax(&mut language, source, Mode::Combined, syntax);
+        assert!(
+            matches!(result, Err(TokenizeError::Language(SyntaxFailure(mode))) if mode == syntax)
+        );
+    }
+    assert_eq!(language.syntax_calls, 2);
+
+    language.syntax_calls = 0;
+    let document = tokenize_semantic(&mut language, source).unwrap();
+    assert_eq!(document.semantic_tokens(), [token(0, 4, 0, 0)]);
+    assert_eq!(language.semantic_calls, 1);
+    assert_eq!(language.syntax_calls, 0);
+}

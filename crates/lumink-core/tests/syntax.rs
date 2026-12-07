@@ -1,0 +1,177 @@
+mod support;
+
+use std::convert::Infallible;
+
+use lumink_core::{
+    InvalidOutput, Language, LanguageMetadata, Mode, SyntaxMode, TokenStreams, TokenizeError,
+    VscodeSyntax, VscodeSyntaxBuilder, tokenize_with_syntax,
+};
+use support::{Fixture, capture, token};
+
+struct Both(Option<TokenStreams>);
+
+impl Language for Both {
+    type Error = Infallible;
+    fn metadata(&self) -> &'static LanguageMetadata {
+        Fixture(None).metadata()
+    }
+    fn collect_tokens(&mut self, _: &str, _: Mode) -> Result<TokenStreams, Self::Error> {
+        panic!("the selected syntax must be collected directly")
+    }
+    fn collect_vscode_tokens(&mut self, _: &str) -> Option<Result<TokenStreams, Self::Error>> {
+        self.0.take().map(Ok)
+    }
+}
+
+#[test]
+fn sorts_runs_and_preserves_the_complete_stack() {
+    let mut syntax = VscodeSyntax::new();
+    let parent = ["source.test", "meta.group.test", "variable.other.test"];
+    syntax.push(2..3, &parent);
+    syntax.push(0..1, &parent);
+    let mut lang = Both(Some(TokenStreams::Vscode {
+        syntax,
+        semantic: vec![token(2, 3, 0, 1)],
+    }));
+    let doc = tokenize_with_syntax(&mut lang, "a b", Mode::Combined, SyntaxMode::Vscode).unwrap();
+    assert_eq!(doc.syntax_mode(), Some(SyntaxMode::Vscode));
+    assert!(doc.captures().is_none());
+    assert_eq!(
+        doc.vscode_syntax().unwrap().runs().collect::<Vec<_>>(),
+        [(0..1, parent.as_slice()), (2..3, parent.as_slice())]
+    );
+    assert_eq!(doc.semantic_tokens(), &[token(2, 3, 0, 1)]);
+}
+
+#[test]
+fn rejects_invalid_stacks_ranges_overlap_and_wrong_vocabulary() {
+    for (spans, expected) in [
+        (vec![(0..3, vec![])], InvalidOutput::VscodeRun(0)),
+        (vec![(1..3, vec!["source"])], InvalidOutput::VscodeRun(0)),
+        (
+            vec![(0..3, vec!["source"]), (0..3, vec!["nested"])],
+            InvalidOutput::VscodeOverlap(1),
+        ),
+    ] {
+        let mut syntax = VscodeSyntax::new();
+        for (range, stack) in spans {
+            syntax.push(range, &stack);
+        }
+        let mut lang = Both(Some(TokenStreams::Vscode {
+            syntax,
+            semantic: vec![],
+        }));
+        assert!(
+            matches!(tokenize_with_syntax(&mut lang, "中", Mode::Combined, SyntaxMode::Vscode), Err(TokenizeError::Invalid(e)) if e == expected)
+        );
+    }
+    let mut lang = Both(Some(TokenStreams::Combined {
+        captures: vec![capture(0, 1, 0)],
+        semantic: vec![],
+    }));
+    assert!(matches!(
+        tokenize_with_syntax(&mut lang, "a", Mode::Combined, SyntaxMode::Vscode),
+        Err(TokenizeError::Invalid(InvalidOutput::WrongSyntax { .. }))
+    ));
+}
+
+#[test]
+fn standalone_skips_syntax_even_for_an_unimplemented_vocabulary() {
+    let mut lang = Fixture(Some(TokenStreams::Standalone { semantic: vec![] }));
+    assert!(matches!(
+        tokenize_with_syntax(&mut lang, "", Mode::Combined, SyntaxMode::Vscode),
+        Err(TokenizeError::Invalid(InvalidOutput::UnsupportedSyntax(
+            SyntaxMode::Vscode
+        )))
+    ));
+    let doc = tokenize_with_syntax(&mut lang, "", Mode::Standalone, SyntaxMode::Vscode).unwrap();
+    assert_eq!(doc.syntax_mode(), None);
+}
+
+#[test]
+fn parser_layers_preserve_context_whitespace_and_unicode_line_coordinates() {
+    let source = "名 = 1\r\nx\n";
+    let mut builder = VscodeSyntaxBuilder::new();
+    builder.push_layer(0..source.len() as u32, &["source.test"]);
+    builder.push_layer(0..7, &["meta.declaration.test"]);
+    builder.push_layer(0..3, &["entity.name.test"]);
+    builder.push_layer(6..7, &["constant.numeric.test"]);
+    let syntax = builder.finish(source).unwrap();
+    let actual = syntax.runs().collect::<Vec<_>>();
+    assert_eq!(
+        actual,
+        [
+            (
+                0..3,
+                &["source.test", "meta.declaration.test", "entity.name.test"][..]
+            ),
+            (3..6, &["source.test", "meta.declaration.test"][..]),
+            (
+                6..7,
+                &[
+                    "source.test",
+                    "meta.declaration.test",
+                    "constant.numeric.test"
+                ][..]
+            ),
+            (9..10, &["source.test"][..]),
+        ]
+    );
+}
+
+#[test]
+fn coextensive_parser_layers_keep_registration_order() {
+    let mut builder = VscodeSyntaxBuilder::new();
+    builder.push_layer(0..2, &["source.test"]);
+    for _ in 0..2000 {
+        builder.push_layer(0..1, &["meta.group.test"]);
+    }
+    builder.push_layer(1..2, &["variable.test"]);
+    let syntax = builder.finish("ab").unwrap();
+    let runs = syntax.runs().collect::<Vec<_>>();
+    assert_eq!(runs.len(), 2);
+    assert_eq!(runs[0].1.len(), 2001);
+    assert_eq!(runs[0].1[0], "source.test");
+    assert_eq!(runs[1], (1..2, &["source.test", "variable.test"][..]));
+}
+
+#[test]
+fn parser_layers_reject_invalid_ranges_before_assembling_runs() {
+    for range in [1..2, 0..4, 4..5, std::ops::Range { start: 2, end: 1 }] {
+        let mut builder = VscodeSyntaxBuilder::new();
+        builder.push_layer(0..3, &["source.test"]);
+        builder.push_layer(range, &["invalid.test"]);
+        assert!(matches!(
+            builder.finish("中"),
+            Err(InvalidOutput::VscodeLayer(1))
+        ));
+    }
+    let mut empty = VscodeSyntaxBuilder::new();
+    empty.push_layer(2..3, &["outside.test"]);
+    assert!(matches!(
+        empty.finish(""),
+        Err(InvalidOutput::VscodeLayer(0))
+    ));
+}
+
+#[test]
+fn parser_boundary_events_settle_on_crlf_and_eof() {
+    let mut builder = VscodeSyntaxBuilder::new();
+    builder.push_layer(0..5, &["source.test"]);
+    builder.push_layer(0..1, &["old.test"]);
+    builder.push_layer(1..2, &["newline.test"]);
+    builder.push_layer(2..5, &["new.test"]);
+    builder.push_layer(3..3, &["empty.test"]);
+    let syntax = builder.finish("a\r\nβ").unwrap();
+    assert_eq!(
+        syntax.runs().collect::<Vec<_>>(),
+        [
+            (0..1, &["source.test", "old.test"][..]),
+            (3..5, &["source.test", "new.test"][..]),
+        ]
+    );
+
+    let mut empty = VscodeSyntaxBuilder::new();
+    empty.push_layer(0..0, &["empty.test"]);
+    assert_eq!(empty.finish("").unwrap().runs().len(), 0);
+}
