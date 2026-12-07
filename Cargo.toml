@@ -14,6 +14,7 @@ repository = "https://github.com/magic-akari/lumink"
 [workspace.dependencies]
 lumink-core = { path = "crates/lumink-core", version = "0.0.0" }
 lumink-theme-compiler = { path = "crates/lumink-theme-compiler", version = "0.0.0", default-features = false }
+lumink-themes = { path = "crates/lumink-themes", version = "0.0.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

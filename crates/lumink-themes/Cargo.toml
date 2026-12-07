@@ -1,0 +1,23 @@
+[package]
+name = "lumink-themes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "Built-in themes for Lumink"
+include = ["src/**", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[features]
+catalog = []
+
+[dependencies]
+lumink-theme-compiler.workspace = true
+
+[dev-dependencies]
+lumink-core.workspace = true
+lumink-theme-compiler = { workspace = true, features = ["source"] }
+
+[lints]
+workspace = true
