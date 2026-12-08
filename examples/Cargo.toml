@@ -1,0 +1,16 @@
+[package]
+name = "lumink-preview"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.100"
+publish = false
+
+[dependencies]
+lumink.workspace = true
+lumink-themes = { workspace = true, features = ["catalog"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
