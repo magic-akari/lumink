@@ -1,0 +1,124 @@
+//! Bind once, collect facts in one composed AST walk, then project real tokens.
+
+use lumink_core::{SemanticToken, SyntaxMode, TokenStreams};
+use swc_next_allocator::Allocator;
+use swc_next_ecma_ast::AstCtx;
+use swc_next_ecma_parser::{Parser, Token, TokenParserConfig};
+use swc_next_ecma_semantic::AnalyzeOptions;
+
+use crate::input::{Input, Profile};
+use crate::{TypeScriptError, semantic, syntax, vscode, walk};
+
+pub(super) enum TokenRequest {
+    SemanticOnly,
+    Combined(SyntaxMode),
+}
+
+pub(super) fn collect_token_streams(
+    source: &str,
+    profile: Profile,
+    builtins: bool,
+    request: TokenRequest,
+) -> Result<TokenStreams, TypeScriptError> {
+    let input = Input::new(source, profile)?;
+    let allocator = Allocator::default();
+    let parsed = Parser::init(
+        &allocator,
+        &input.text,
+        profile.options(),
+        TokenParserConfig,
+    )
+    .parse();
+    let context = &parsed.ast;
+    let ast = crate::ast::read(context);
+    let tokens = &parsed.tokens;
+    let mut streams = match request {
+        TokenRequest::SemanticOnly => {
+            let (semantic, ()) = collect(context, tokens, builtins, ());
+            TokenStreams::Standalone { semantic }
+        }
+        TokenRequest::Combined(SyntaxMode::Zed) => {
+            let collector = syntax::Collector::new(ast, tokens, profile);
+            let (semantic, captures) = collect(context, tokens, builtins, collector);
+            TokenStreams::Combined { captures, semantic }
+        }
+        TokenRequest::Combined(SyntaxMode::Vscode) => {
+            let (semantic, syntax) = if profile.is_json() {
+                let collector = vscode::json::Collector::new(ast, tokens, profile, input.map);
+                collect(context, tokens, builtins, collector)
+            } else {
+                let collector = vscode::Collector::new(ast, tokens, profile, input.map);
+                collect(context, tokens, builtins, collector)
+            };
+            TokenStreams::Vscode {
+                syntax: syntax.map_err(TypeScriptError::Syntax)?,
+                semantic,
+            }
+        }
+    };
+    input.map.rebase(&mut streams);
+    Ok(streams)
+}
+
+fn collect<P: TokenProjection>(
+    context: &AstCtx<'_>,
+    tokens: &[Token],
+    builtins: bool,
+    syntax: impl SyntaxCollector<Projection = P>,
+) -> (Vec<SemanticToken>, P::Output) {
+    let (occurrences, mut syntax) = {
+        let binding = swc_next_ecma_semantic::analyze(context, AnalyzeOptions::default()).semantic;
+        let ast = crate::ast::read(binding.ctx());
+        let mut passes = (
+            semantic::Analysis::new(ast, binding.semantic(), builtins),
+            syntax,
+        );
+        walk::collect(ast, &mut passes);
+        let (analysis, syntax) = passes;
+        let syntax = syntax.into_projection();
+        // Consume inference state before materializing output. SWC binding data
+        // belongs to the parser arena and remains alive with that arena.
+        (analysis.into_occurrences(), syntax)
+    };
+    let mut occurrences = semantic::OccurrenceCursor::new(occurrences);
+    let mut semantic_tokens = Vec::new();
+    syntax.begin_tokens();
+    for &token in tokens {
+        let mut builtin_undefined = false;
+        if let Some(fact) = occurrences.take_for_token(token) {
+            builtin_undefined = fact.provenance == semantic::OccurrenceProvenance::BuiltinUndefined;
+            if let Some(token) = semantic::semantic_token(fact) {
+                semantic_tokens.push(token);
+            }
+        }
+        syntax.token(token, builtin_undefined);
+    }
+    (semantic_tokens, syntax.finish())
+}
+
+/// End AST collection before semantic resolution and token projection, dropping
+/// neighbor-token indices and other tables that the emitter no longer needs.
+pub(super) trait SyntaxCollector: walk::Pass {
+    type Projection: TokenProjection;
+    fn into_projection(self) -> Self::Projection;
+}
+
+pub(super) trait TokenProjection {
+    type Output;
+
+    fn begin_tokens(&mut self) {}
+    fn token(&mut self, _token: Token, _builtin_undefined: bool) {}
+    fn finish(self) -> Self::Output;
+}
+
+impl SyntaxCollector for () {
+    type Projection = ();
+
+    fn into_projection(self) -> Self::Projection {}
+}
+
+impl TokenProjection for () {
+    type Output = ();
+
+    fn finish(self) {}
+}

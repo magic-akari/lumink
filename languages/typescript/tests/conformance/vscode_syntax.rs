@@ -1,0 +1,95 @@
+use std::{fs, path::Path};
+
+use lumink_core::{
+    Mode, PositionEncoding, SyntaxMode, encode_semantic_tokens, tokenize_semantic,
+    tokenize_with_syntax,
+};
+use lumink_language_typescript::TypeScript;
+
+fn check_reference(name: &str, source: &str, reference: &str) {
+    let document = tokenize_with_syntax(
+        &mut TypeScript::default(),
+        source,
+        Mode::Combined,
+        SyntaxMode::Vscode,
+    )
+    .unwrap();
+    lumink_test_support::textmate::assert_scopes(name, &document, reference);
+}
+
+#[test]
+fn complete_textmate_stacks_for_each_input() {
+    for group in ["syntax"] {
+        for input in
+            lumink_test_support::fixtures::inputs(env!("CARGO_MANIFEST_DIR"), group, &["ts"])
+        {
+            lumink_test_support::textmate::compare_input(&input, &mut TypeScript::default());
+        }
+    }
+}
+
+#[test]
+fn preserves_byte_coordinates_with_crlf_and_a_final_empty_line() {
+    let (source, adjusted) = lumink_test_support::textmate::with_crlf(
+        include_str!("../inputs/syntax/comments-unicode.ts"),
+        include_str!("../snapshots/textmate/syntax/comments-unicode.ts.tsv"),
+    );
+    check_reference("comments-unicode CRLF", &source, &adjusted);
+}
+
+fn check_semantics(path: &Path) {
+    if path.is_dir() {
+        for entry in fs::read_dir(path).unwrap() {
+            check_semantics(&entry.unwrap().path());
+        }
+        return;
+    }
+    if path.extension().is_none_or(|extension| extension != "ts") {
+        return;
+    }
+    let source = fs::read_to_string(path).unwrap();
+    for mut language in [TypeScript::default(), TypeScript::without_builtins()] {
+        let zed =
+            tokenize_with_syntax(&mut language, &source, Mode::Combined, SyntaxMode::Zed).unwrap();
+        let vscode =
+            tokenize_with_syntax(&mut language, &source, Mode::Combined, SyntaxMode::Vscode)
+                .unwrap();
+        let semantic = tokenize_semantic(&mut language, &source).unwrap();
+        assert_eq!(
+            zed.semantic_tokens(),
+            vscode.semantic_tokens(),
+            "{}",
+            path.display()
+        );
+        assert_eq!(
+            zed.semantic_tokens(),
+            semantic.semantic_tokens(),
+            "{}",
+            path.display()
+        );
+        assert!(semantic.syntax_mode().is_none());
+        for encoding in [
+            PositionEncoding::Utf8,
+            PositionEncoding::Utf16,
+            PositionEncoding::Utf32,
+        ] {
+            assert_eq!(
+                encode_semantic_tokens(&zed, encoding),
+                encode_semantic_tokens(&vscode, encoding),
+                "{}",
+                path.display()
+            );
+            assert_eq!(
+                encode_semantic_tokens(&zed, encoding),
+                encode_semantic_tokens(&semantic, encoding),
+                "{}",
+                path.display()
+            );
+        }
+    }
+}
+
+#[test]
+fn syntax_selection_preserves_raw_and_lsp_semantic_output_for_all_fixtures() {
+    check_semantics(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/inputs"));
+}

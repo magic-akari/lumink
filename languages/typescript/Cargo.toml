@@ -1,0 +1,27 @@
+[package]
+name = "lumink-language-typescript"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "JavaScript, TypeScript, JSX, TSX, JSON, and JSONC highlighting for Lumink"
+include = ["src/**", "licenses/**", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[dependencies]
+lumink-core.workspace = true
+swc_next_allocator = "=0.10.0"
+swc_next_ecma_ast = "=0.10.0"
+swc_next_ecma_parser = "=0.10.0"
+swc_next_ecma_semantic = "=0.10.0"
+
+[dev-dependencies]
+insta.workspace = true
+lumink-test-support.workspace = true
+lumink-theme-compiler = { workspace = true, features = ["source"] }
+serde_json.workspace = true
+
+[lints.rust]
+# SWC's read-only AST boundary in src/ast.rs is the sole local exception.
+unsafe_code = "deny"

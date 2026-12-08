@@ -1,0 +1,47 @@
+# {"rootScope":"source.ts","source":{"sha256":"de8fea0c698eaca3293d4db1f104e0514cbb18a4f8883e2b649094ae7ed507c5","byteLength":144}}
+0	2	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+2	18	source.ts	comment.line.double-slash.ts
+19	20	source.ts	string.quoted.double.ts	punctuation.definition.string.begin.ts
+20	30	source.ts	string.quoted.double.ts
+30	31	source.ts	string.quoted.double.ts	punctuation.definition.string.end.ts
+31	32	source.ts	punctuation.terminator.statement.ts
+33	35	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+35	58	source.ts	comment.line.double-slash.ts
+59	64	source.ts	meta.var.expr.ts	storage.type.ts
+64	65	source.ts	meta.var.expr.ts
+65	66	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.definition.variable.ts	variable.other.constant.ts
+66	67	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts
+67	68	source.ts	meta.var.expr.ts	keyword.operator.assignment.ts
+68	69	source.ts	meta.var.expr.ts
+69	70	source.ts	meta.var.expr.ts	meta.brace.round.ts
+70	72	source.ts	meta.var.expr.ts	comment.block.ts	punctuation.definition.comment.ts
+72	76	source.ts	meta.var.expr.ts	comment.block.ts
+76	78	source.ts	meta.var.expr.ts	comment.block.ts	punctuation.definition.comment.ts
+78	79	source.ts	meta.var.expr.ts
+79	81	source.ts	meta.var.expr.ts	constant.numeric.decimal.ts
+81	82	source.ts	meta.var.expr.ts
+82	91	source.ts	meta.var.expr.ts	keyword.control.satisfies.ts
+91	92	source.ts	meta.var.expr.ts
+92	98	source.ts	meta.var.expr.ts	support.type.primitive.ts
+98	99	source.ts	meta.var.expr.ts	meta.brace.round.ts
+99	100	source.ts	punctuation.terminator.statement.ts
+101	106	source.ts	meta.var.expr.ts	storage.type.ts
+106	107	source.ts	meta.var.expr.ts
+107	108	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.definition.variable.ts	variable.other.constant.ts
+108	109	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts
+109	110	source.ts	meta.var.expr.ts	keyword.operator.assignment.ts
+110	111	source.ts	meta.var.expr.ts
+111	112	source.ts	meta.var.expr.ts	meta.brace.round.ts
+112	113	source.ts	meta.var.expr.ts	meta.brace.round.ts
+113	115	source.ts	meta.var.expr.ts	comment.block.ts	punctuation.definition.comment.ts
+115	119	source.ts	meta.var.expr.ts	comment.block.ts
+119	121	source.ts	meta.var.expr.ts	comment.block.ts	punctuation.definition.comment.ts
+121	122	source.ts	meta.var.expr.ts
+122	124	source.ts	meta.var.expr.ts	constant.numeric.decimal.ts
+124	125	source.ts	meta.var.expr.ts
+125	134	source.ts	meta.var.expr.ts	keyword.control.satisfies.ts
+134	135	source.ts	meta.var.expr.ts
+135	141	source.ts	meta.var.expr.ts	support.type.primitive.ts
+141	142	source.ts	meta.var.expr.ts	meta.brace.round.ts
+142	143	source.ts	meta.var.expr.ts	meta.brace.round.ts
+143	144	source.ts	punctuation.terminator.statement.ts

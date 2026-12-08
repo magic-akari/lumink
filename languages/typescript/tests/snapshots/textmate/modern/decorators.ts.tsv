@@ -1,0 +1,32 @@
+# {"rootScope":"source.ts","source":{"sha256":"aecb3a6b5f320fcfe7a7f014f659fb15bca53e4ab073d8452780dda831712bca","byteLength":154}}
+0	2	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+2	34	source.ts	comment.line.double-slash.ts
+36	38	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+38	59	source.ts	comment.line.double-slash.ts
+61	63	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+63	88	source.ts	comment.line.double-slash.ts
+92	99	source.ts	meta.var.expr.ts	storage.modifier.ts
+99	100	source.ts	meta.var.expr.ts
+100	103	source.ts	meta.var.expr.ts	storage.type.ts
+103	104	source.ts	meta.var.expr.ts
+104	107	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.definition.variable.ts	variable.other.readwrite.ts
+107	108	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.type.annotation.ts	keyword.operator.type.annotation.ts
+108	109	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.type.annotation.ts
+109	112	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.type.annotation.ts	support.type.primitive.ts
+112	113	source.ts	punctuation.terminator.statement.ts
+117	122	source.ts	meta.class.ts	storage.type.class.ts
+122	123	source.ts	meta.class.ts
+123	124	source.ts	meta.class.ts	entity.name.type.class.ts
+124	125	source.ts	meta.class.ts
+125	126	source.ts	meta.class.ts	punctuation.definition.block.ts
+128	132	source.ts	meta.class.ts
+132	133	source.ts	meta.class.ts	meta.decorator.ts	punctuation.decorator.ts
+133	136	source.ts	meta.class.ts	meta.decorator.ts	variable.other.readwrite.ts
+136	137	source.ts	meta.class.ts	meta.field.declaration.ts
+137	144	source.ts	meta.class.ts	meta.field.declaration.ts	meta.definition.property.ts	variable.object.property.ts
+144	145	source.ts	meta.class.ts	meta.field.declaration.ts
+145	146	source.ts	meta.class.ts	meta.field.declaration.ts	keyword.operator.assignment.ts
+146	147	source.ts	meta.class.ts	meta.field.declaration.ts
+147	148	source.ts	meta.class.ts	meta.field.declaration.ts	constant.numeric.decimal.ts
+148	149	source.ts	meta.class.ts	punctuation.terminator.statement.ts
+151	152	source.ts	meta.class.ts	punctuation.definition.block.ts

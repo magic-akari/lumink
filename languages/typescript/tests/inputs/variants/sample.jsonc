@@ -1,0 +1,7 @@
+{
+  // 😀 names stay in original byte coordinates
+  "名称": "😀",
+  "items": [-12.5e2, true, null, { "key": "a\\b" }],
+  "empty": {},
+}
+// final comment

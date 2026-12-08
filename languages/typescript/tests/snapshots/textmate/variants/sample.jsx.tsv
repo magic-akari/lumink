@@ -1,0 +1,56 @@
+# {"rootScope":"source.js.jsx","source":{"sha256":"82be0597efa70540604475a404c7dbc71e62aa56681bcad071632fe1e32c4628","byteLength":123}}
+0	8	source.js.jsx	meta.function.js.jsx	storage.type.function.js.jsx
+8	9	source.js.jsx	meta.function.js.jsx
+9	13	source.js.jsx	meta.function.js.jsx	meta.definition.function.js.jsx	entity.name.function.js.jsx
+13	14	source.js.jsx	meta.function.js.jsx	meta.parameters.js.jsx	punctuation.definition.parameters.begin.js.jsx
+14	19	source.js.jsx	meta.function.js.jsx	meta.parameters.js.jsx	variable.parameter.js.jsx
+19	20	source.js.jsx	meta.function.js.jsx	meta.parameters.js.jsx	punctuation.definition.parameters.end.js.jsx
+20	21	source.js.jsx	meta.function.js.jsx
+21	22	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	punctuation.definition.block.js.jsx
+22	23	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx
+23	29	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	keyword.control.flow.js.jsx
+29	30	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx
+30	31	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	punctuation.definition.tag.begin.js.jsx
+31	34	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	entity.name.tag.js.jsx
+34	35	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx
+35	40	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	entity.other.attribute-name.js.jsx
+40	41	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	keyword.operator.assignment.js.jsx
+41	42	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	punctuation.section.embedded.begin.js.jsx
+42	47	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	meta.embedded.expression.js.jsx	variable.other.object.js.jsx
+47	48	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	meta.embedded.expression.js.jsx	punctuation.accessor.js.jsx
+48	52	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	meta.embedded.expression.js.jsx	variable.other.property.js.jsx
+52	53	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	punctuation.section.embedded.end.js.jsx
+53	54	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	punctuation.definition.tag.end.js.jsx
+54	60	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx
+60	61	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	constant.character.entity.js.jsx	punctuation.definition.entity.js.jsx
+61	64	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	constant.character.entity.js.jsx
+64	65	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	constant.character.entity.js.jsx	punctuation.definition.entity.js.jsx
+65	66	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx
+66	67	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	punctuation.section.embedded.begin.js.jsx
+67	72	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	meta.embedded.expression.js.jsx	variable.other.object.js.jsx
+72	73	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	meta.embedded.expression.js.jsx	punctuation.accessor.js.jsx
+73	77	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	meta.embedded.expression.js.jsx	variable.other.property.js.jsx
+77	78	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	meta.jsx.children.js.jsx	punctuation.section.embedded.end.js.jsx
+78	80	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	punctuation.definition.tag.begin.js.jsx
+80	83	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	entity.name.tag.js.jsx
+83	84	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	meta.tag.js.jsx	punctuation.definition.tag.end.js.jsx
+84	85	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	punctuation.terminator.statement.js.jsx
+85	86	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx
+86	87	source.js.jsx	meta.function.js.jsx	meta.block.js.jsx	punctuation.definition.block.js.jsx
+88	93	source.js.jsx	meta.var.expr.js.jsx	storage.type.js.jsx
+93	94	source.js.jsx	meta.var.expr.js.jsx
+94	98	source.js.jsx	meta.var.expr.js.jsx	meta.var-single-variable.expr.js.jsx	meta.definition.variable.js.jsx	variable.other.constant.js.jsx
+98	99	source.js.jsx	meta.var.expr.js.jsx	meta.var-single-variable.expr.js.jsx
+99	100	source.js.jsx	meta.var.expr.js.jsx	keyword.operator.assignment.js.jsx
+100	101	source.js.jsx	meta.var.expr.js.jsx
+101	102	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	punctuation.definition.tag.begin.js.jsx
+102	106	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	entity.name.tag.js.jsx	support.class.component.js.jsx
+106	107	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx
+107	111	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	entity.other.attribute-name.js.jsx
+111	112	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	keyword.operator.assignment.js.jsx
+112	113	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	string.quoted.double.js.jsx	punctuation.definition.string.begin.js.jsx
+113	117	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	string.quoted.double.js.jsx
+117	118	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx	string.quoted.double.js.jsx	punctuation.definition.string.end.js.jsx
+118	119	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	meta.tag.attributes.js.jsx
+119	121	source.js.jsx	meta.var.expr.js.jsx	meta.tag.js.jsx	punctuation.definition.tag.end.js.jsx
+121	122	source.js.jsx	punctuation.terminator.statement.js.jsx

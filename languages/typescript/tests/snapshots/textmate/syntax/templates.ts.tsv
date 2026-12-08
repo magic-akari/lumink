@@ -1,0 +1,36 @@
+# {"rootScope":"source.ts","source":{"sha256":"1193513c8d26962b8f8dd60b861ffa462e3e33aa11642939a3fe74a745120c7c","byteLength":96}}
+0	5	source.ts	meta.var.expr.ts	storage.type.ts
+5	6	source.ts	meta.var.expr.ts
+6	13	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.definition.variable.ts	variable.other.constant.ts
+13	14	source.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts
+14	15	source.ts	meta.var.expr.ts	keyword.operator.assignment.ts
+15	16	source.ts	meta.var.expr.ts
+16	17	source.ts	meta.var.expr.ts	string.template.ts	punctuation.definition.string.template.begin.ts
+17	22	source.ts	meta.var.expr.ts	string.template.ts
+22	24	source.ts	meta.var.expr.ts	string.template.ts	constant.character.escape.ts
+24	25	source.ts	meta.var.expr.ts	string.template.ts
+25	27	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.begin.ts
+27	32	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	variable.other.readwrite.ts
+32	33	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts
+33	34	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	keyword.operator.arithmetic.ts
+34	35	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts
+35	36	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	string.template.ts	punctuation.definition.string.template.begin.ts
+36	42	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	string.template.ts
+42	44	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.begin.ts
+44	49	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	variable.other.readwrite.ts
+49	50	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.end.ts
+50	51	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	string.template.ts	punctuation.definition.string.template.end.ts
+51	52	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.end.ts
+52	57	source.ts	meta.var.expr.ts	string.template.ts
+58	63	source.ts	meta.var.expr.ts	string.template.ts
+63	65	source.ts	meta.var.expr.ts	string.template.ts	constant.character.escape.ts
+65	66	source.ts	meta.var.expr.ts	string.template.ts
+66	68	source.ts	meta.var.expr.ts	string.template.ts	constant.character.escape.ts
+68	78	source.ts	meta.var.expr.ts	string.template.ts
+78	80	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.begin.ts
+80	86	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	variable.other.object.ts
+86	87	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	punctuation.accessor.ts
+87	92	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	variable.other.property.ts
+92	93	source.ts	meta.var.expr.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.end.ts
+93	94	source.ts	meta.var.expr.ts	string.template.ts	punctuation.definition.string.template.end.ts
+94	95	source.ts	punctuation.terminator.statement.ts

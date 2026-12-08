@@ -1,0 +1,5 @@
+# Test coordinates refer to the exact original source bytes, including line endings.
+languages/*/tests/inputs/** -text -whitespace
+languages/*/tests/snapshots/** text eol=lf linguist-generated=true
+# This Setext heading uses seven equals signs for its underline.
+languages/markdown/tests/inputs/setext-heading.md conflict-marker-size=32

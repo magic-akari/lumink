@@ -1,0 +1,56 @@
+# {"rootScope":"source.js","source":{"sha256":"6e160fa316b918fb3e722886e0b42c3f1259be47c9b413095fa0d32bc7eb7157","byteLength":131}}
+0	6	source.js	meta.function.js	keyword.control.export.js
+6	7	source.js	meta.function.js
+7	15	source.js	meta.function.js	storage.type.function.js
+15	16	source.js	meta.function.js
+16	21	source.js	meta.function.js	meta.definition.function.js	entity.name.function.js
+21	22	source.js	meta.function.js	meta.parameters.js	punctuation.definition.parameters.begin.js
+22	26	source.js	meta.function.js	meta.parameters.js	variable.parameter.js
+26	27	source.js	meta.function.js	meta.parameters.js	punctuation.definition.parameters.end.js
+27	28	source.js	meta.function.js
+28	29	source.js	meta.function.js	meta.block.js	punctuation.definition.block.js
+29	30	source.js	meta.function.js	meta.block.js
+30	36	source.js	meta.function.js	meta.block.js	keyword.control.flow.js
+36	37	source.js	meta.function.js	meta.block.js
+37	41	source.js	meta.function.js	meta.block.js	variable.other.readwrite.js
+41	42	source.js	meta.function.js	meta.block.js	punctuation.terminator.statement.js
+42	43	source.js	meta.function.js	meta.block.js
+43	44	source.js	meta.function.js	meta.block.js	punctuation.definition.block.js
+45	50	source.js	meta.var.expr.js	storage.type.js
+50	51	source.js	meta.var.expr.js
+51	56	source.js	meta.var.expr.js	meta.var-single-variable.expr.js	meta.definition.variable.js	variable.other.constant.js
+56	57	source.js	meta.var.expr.js	meta.var-single-variable.expr.js
+57	58	source.js	meta.var.expr.js	keyword.operator.assignment.js
+58	59	source.js	meta.var.expr.js
+59	64	source.js	meta.var.expr.js	meta.function-call.js	entity.name.function.js
+64	65	source.js	meta.var.expr.js	meta.brace.round.js
+65	66	source.js	meta.var.expr.js	string.quoted.double.js	punctuation.definition.string.begin.js
+66	70	source.js	meta.var.expr.js	string.quoted.double.js
+70	71	source.js	meta.var.expr.js	string.quoted.double.js	punctuation.definition.string.end.js
+71	72	source.js	meta.var.expr.js	meta.brace.round.js
+72	73	source.js	punctuation.terminator.statement.js
+74	79	source.js	meta.var.expr.js	storage.type.js
+79	80	source.js	meta.var.expr.js
+80	86	source.js	meta.var.expr.js	meta.var-single-variable.expr.js	meta.definition.variable.js	variable.other.constant.js
+86	87	source.js	meta.var.expr.js	meta.var-single-variable.expr.js
+87	88	source.js	meta.var.expr.js	keyword.operator.assignment.js
+88	89	source.js	meta.var.expr.js
+89	90	source.js	meta.var.expr.js	meta.objectliteral.js	punctuation.definition.block.js
+90	91	source.js	meta.var.expr.js	meta.objectliteral.js
+91	96	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js	meta.object-literal.key.js
+96	97	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js	meta.object-literal.key.js	punctuation.separator.key-value.js
+97	98	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js
+98	103	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js	variable.other.readwrite.js
+103	104	source.js	meta.var.expr.js	meta.objectliteral.js	punctuation.separator.comma.js
+104	105	source.js	meta.var.expr.js	meta.objectliteral.js
+105	110	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js	meta.object-literal.key.js
+110	111	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js	meta.object-literal.key.js	punctuation.separator.key-value.js
+111	112	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js
+112	113	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js	constant.numeric.decimal.js
+113	114	source.js	meta.var.expr.js	meta.objectliteral.js	meta.object.member.js
+114	115	source.js	meta.var.expr.js	meta.objectliteral.js	punctuation.definition.block.js
+115	116	source.js	punctuation.terminator.statement.js
+117	123	source.js	variable.other.object.js
+123	124	source.js	punctuation.accessor.js
+124	129	source.js	variable.other.property.js
+129	130	source.js	punctuation.terminator.statement.js

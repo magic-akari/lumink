@@ -1,0 +1,53 @@
+# {"rootScope":"source.ts","source":{"sha256":"8aebf8a84b7203e3a0066ec123e306dceb7f7c0de65744b278244747fd8d0fdc","byteLength":205}}
+0	2	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+2	43	source.ts	comment.line.double-slash.ts
+45	47	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+47	63	source.ts	comment.line.double-slash.ts
+65	67	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+67	80	source.ts	comment.line.double-slash.ts
+82	84	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+84	109	source.ts	comment.line.double-slash.ts
+113	114	source.ts	meta.block.ts	punctuation.definition.block.ts
+116	120	source.ts	meta.block.ts
+120	125	source.ts	meta.block.ts	meta.var.expr.ts	storage.type.ts
+125	126	source.ts	meta.block.ts	meta.var.expr.ts
+126	128	source.ts	meta.block.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.definition.variable.ts	variable.other.constant.ts
+128	129	source.ts	meta.block.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts
+129	130	source.ts	meta.block.ts	meta.var.expr.ts	keyword.operator.assignment.ts
+130	131	source.ts	meta.block.ts	meta.var.expr.ts
+131	132	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	punctuation.definition.block.ts
+132	133	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts
+133	134	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	meta.brace.square.ts
+134	140	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	variable.other.object.ts
+140	141	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	punctuation.accessor.ts
+141	148	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	variable.other.property.ts
+148	149	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	meta.brace.square.ts
+149	150	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.parameters.ts	punctuation.definition.parameters.begin.ts
+150	151	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.parameters.ts	punctuation.definition.parameters.end.ts
+151	152	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts
+152	153	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.block.ts	punctuation.definition.block.ts
+153	154	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.block.ts	punctuation.definition.block.ts
+154	155	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts
+155	156	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	punctuation.definition.block.ts
+156	157	source.ts	meta.block.ts	meta.var.expr.ts	punctuation.separator.comma.ts
+159	169	source.ts	meta.block.ts	meta.var.expr.ts
+169	171	source.ts	meta.block.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.definition.variable.ts	variable.other.constant.ts
+171	172	source.ts	meta.block.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts
+172	173	source.ts	meta.block.ts	meta.var.expr.ts	keyword.operator.assignment.ts
+173	174	source.ts	meta.block.ts	meta.var.expr.ts
+174	175	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	punctuation.definition.block.ts
+175	176	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts
+176	177	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	meta.brace.square.ts
+177	183	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	variable.other.object.ts
+183	184	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	punctuation.accessor.ts
+184	191	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	variable.other.property.ts
+191	192	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.array.literal.ts	meta.brace.square.ts
+192	193	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.parameters.ts	punctuation.definition.parameters.begin.ts
+193	194	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.parameters.ts	punctuation.definition.parameters.end.ts
+194	195	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts
+195	196	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.block.ts	punctuation.definition.block.ts
+196	197	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	meta.method.declaration.ts	meta.block.ts	punctuation.definition.block.ts
+197	198	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts
+198	199	source.ts	meta.block.ts	meta.var.expr.ts	meta.objectliteral.ts	punctuation.definition.block.ts
+199	200	source.ts	meta.block.ts	punctuation.terminator.statement.ts
+202	203	source.ts	meta.block.ts	punctuation.definition.block.ts

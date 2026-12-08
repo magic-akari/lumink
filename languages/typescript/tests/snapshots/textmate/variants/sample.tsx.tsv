@@ -1,0 +1,71 @@
+# {"rootScope":"source.tsx","source":{"sha256":"5953ca93d5629cdd725c94f58bfca4ff2172c71b98facf7f12ea049701c1f1b2","byteLength":163}}
+0	9	source.tsx	meta.interface.tsx	storage.type.interface.tsx
+9	10	source.tsx	meta.interface.tsx
+10	15	source.tsx	meta.interface.tsx	entity.name.type.interface.tsx
+15	16	source.tsx	meta.interface.tsx
+16	17	source.tsx	meta.interface.tsx	punctuation.definition.block.tsx
+17	18	source.tsx	meta.interface.tsx	meta.field.declaration.tsx
+18	22	source.tsx	meta.interface.tsx	meta.field.declaration.tsx	meta.definition.property.tsx	variable.object.property.tsx
+22	23	source.tsx	meta.interface.tsx	meta.field.declaration.tsx	meta.type.annotation.tsx	keyword.operator.type.annotation.tsx
+23	24	source.tsx	meta.interface.tsx	meta.field.declaration.tsx	meta.type.annotation.tsx
+24	30	source.tsx	meta.interface.tsx	meta.field.declaration.tsx	meta.type.annotation.tsx	support.type.primitive.tsx
+30	31	source.tsx	meta.interface.tsx	meta.field.declaration.tsx	meta.type.annotation.tsx
+31	32	source.tsx	meta.interface.tsx	punctuation.definition.block.tsx
+33	41	source.tsx	meta.function.tsx	storage.type.function.tsx
+41	42	source.tsx	meta.function.tsx
+42	46	source.tsx	meta.function.tsx	meta.definition.function.tsx	entity.name.function.tsx
+46	47	source.tsx	meta.function.tsx	meta.parameters.tsx	punctuation.definition.parameters.begin.tsx
+47	52	source.tsx	meta.function.tsx	meta.parameters.tsx	variable.parameter.tsx
+52	53	source.tsx	meta.function.tsx	meta.parameters.tsx	meta.type.annotation.tsx	keyword.operator.type.annotation.tsx
+53	54	source.tsx	meta.function.tsx	meta.parameters.tsx	meta.type.annotation.tsx
+54	59	source.tsx	meta.function.tsx	meta.parameters.tsx	meta.type.annotation.tsx	entity.name.type.tsx
+59	60	source.tsx	meta.function.tsx	meta.parameters.tsx	punctuation.definition.parameters.end.tsx
+60	61	source.tsx	meta.function.tsx
+61	62	source.tsx	meta.function.tsx	meta.block.tsx	punctuation.definition.block.tsx
+62	63	source.tsx	meta.function.tsx	meta.block.tsx
+63	69	source.tsx	meta.function.tsx	meta.block.tsx	keyword.control.flow.tsx
+69	70	source.tsx	meta.function.tsx	meta.block.tsx
+70	71	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	punctuation.definition.tag.begin.tsx
+71	74	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	entity.name.tag.tsx
+74	75	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx
+75	80	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx	entity.other.attribute-name.tsx
+80	81	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx	keyword.operator.assignment.tsx
+81	82	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx	punctuation.section.embedded.begin.tsx
+82	87	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx	meta.embedded.expression.tsx	variable.other.object.tsx
+87	88	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx	meta.embedded.expression.tsx	punctuation.accessor.tsx
+88	92	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx	meta.embedded.expression.tsx	variable.other.property.tsx
+92	93	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.tag.attributes.tsx	punctuation.section.embedded.end.tsx
+93	94	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	punctuation.definition.tag.end.tsx
+94	100	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx
+100	101	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	constant.character.entity.tsx	punctuation.definition.entity.tsx
+101	104	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	constant.character.entity.tsx
+104	105	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	constant.character.entity.tsx	punctuation.definition.entity.tsx
+105	106	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx
+106	107	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	punctuation.section.embedded.begin.tsx
+107	112	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	meta.embedded.expression.tsx	variable.other.object.tsx
+112	113	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	meta.embedded.expression.tsx	punctuation.accessor.tsx
+113	117	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	meta.embedded.expression.tsx	variable.other.property.tsx
+117	118	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	meta.jsx.children.tsx	punctuation.section.embedded.end.tsx
+118	120	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	punctuation.definition.tag.begin.tsx
+120	123	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	entity.name.tag.tsx
+123	124	source.tsx	meta.function.tsx	meta.block.tsx	meta.tag.tsx	punctuation.definition.tag.end.tsx
+124	125	source.tsx	meta.function.tsx	meta.block.tsx	punctuation.terminator.statement.tsx
+125	126	source.tsx	meta.function.tsx	meta.block.tsx
+126	127	source.tsx	meta.function.tsx	meta.block.tsx	punctuation.definition.block.tsx
+128	133	source.tsx	meta.var.expr.tsx	storage.type.tsx
+133	134	source.tsx	meta.var.expr.tsx
+134	138	source.tsx	meta.var.expr.tsx	meta.var-single-variable.expr.tsx	meta.definition.variable.tsx	variable.other.constant.tsx
+138	139	source.tsx	meta.var.expr.tsx	meta.var-single-variable.expr.tsx
+139	140	source.tsx	meta.var.expr.tsx	keyword.operator.assignment.tsx
+140	141	source.tsx	meta.var.expr.tsx
+141	142	source.tsx	meta.var.expr.tsx	meta.tag.tsx	punctuation.definition.tag.begin.tsx
+142	146	source.tsx	meta.var.expr.tsx	meta.tag.tsx	entity.name.tag.tsx	support.class.component.tsx
+146	147	source.tsx	meta.var.expr.tsx	meta.tag.tsx	meta.tag.attributes.tsx
+147	151	source.tsx	meta.var.expr.tsx	meta.tag.tsx	meta.tag.attributes.tsx	entity.other.attribute-name.tsx
+151	152	source.tsx	meta.var.expr.tsx	meta.tag.tsx	meta.tag.attributes.tsx	keyword.operator.assignment.tsx
+152	153	source.tsx	meta.var.expr.tsx	meta.tag.tsx	meta.tag.attributes.tsx	string.quoted.double.tsx	punctuation.definition.string.begin.tsx
+153	157	source.tsx	meta.var.expr.tsx	meta.tag.tsx	meta.tag.attributes.tsx	string.quoted.double.tsx
+157	158	source.tsx	meta.var.expr.tsx	meta.tag.tsx	meta.tag.attributes.tsx	string.quoted.double.tsx	punctuation.definition.string.end.tsx
+158	159	source.tsx	meta.var.expr.tsx	meta.tag.tsx	meta.tag.attributes.tsx
+159	161	source.tsx	meta.var.expr.tsx	meta.tag.tsx	punctuation.definition.tag.end.tsx
+161	162	source.tsx	punctuation.terminator.statement.tsx

@@ -1,0 +1,12 @@
+export {};
+type Callback = () => void;
+const cache = new WeakMap<object, Callback>();
+const callback = cache.get({});
+callback?.();
+declare const readonlyCache: ReadonlyMap<object, Callback>;
+const readonlyCallback = readonlyCache.get({});
+readonlyCallback?.();
+declare function factory(): Callback;
+let projected: ReturnType<typeof factory>;
+projected();
+Reflect.ownKeys({});

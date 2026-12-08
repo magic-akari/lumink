@@ -1,0 +1,46 @@
+# {"rootScope":"source.ts","source":{"sha256":"48f31b1a0fb4654c45c7712f1349997846ea23b8c31294cab10d4eff2764f347","byteLength":145}}
+0	2	source.ts	comment.line.double-slash.ts	punctuation.definition.comment.ts
+2	13	source.ts	comment.line.double-slash.ts
+14	22	source.ts	meta.function.ts	storage.type.function.ts
+22	23	source.ts	meta.function.ts
+23	29	source.ts	meta.function.ts	meta.definition.function.ts	entity.name.function.ts
+29	30	source.ts	meta.function.ts	meta.parameters.ts	punctuation.definition.parameters.begin.ts
+30	33	source.ts	meta.function.ts	meta.parameters.ts	variable.parameter.ts
+33	34	source.ts	meta.function.ts	meta.parameters.ts	meta.type.annotation.ts	keyword.operator.type.annotation.ts
+34	35	source.ts	meta.function.ts	meta.parameters.ts	meta.type.annotation.ts
+35	41	source.ts	meta.function.ts	meta.parameters.ts	meta.type.annotation.ts	support.type.primitive.ts
+41	42	source.ts	meta.function.ts	meta.parameters.ts	punctuation.definition.parameters.end.ts
+42	43	source.ts	meta.function.ts
+43	44	source.ts	meta.function.ts	meta.block.ts	punctuation.definition.block.ts
+45	47	source.ts	meta.function.ts	meta.block.ts
+47	49	source.ts	meta.function.ts	meta.block.ts	comment.block.ts	punctuation.definition.comment.ts
+49	55	source.ts	meta.function.ts	meta.block.ts	comment.block.ts
+56	72	source.ts	meta.function.ts	meta.block.ts	comment.block.ts
+72	74	source.ts	meta.function.ts	meta.block.ts	comment.block.ts	punctuation.definition.comment.ts
+75	77	source.ts	meta.function.ts	meta.block.ts
+77	82	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	storage.type.ts
+82	83	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts
+83	88	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts	meta.definition.variable.ts	variable.other.constant.ts
+88	89	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	meta.var-single-variable.expr.ts
+89	90	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	keyword.operator.assignment.ts
+90	91	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts
+91	92	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	string.quoted.double.ts	punctuation.definition.string.begin.ts
+92	96	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	string.quoted.double.ts
+96	105	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	string.quoted.double.ts	constant.character.escape.ts
+105	106	source.ts	meta.function.ts	meta.block.ts	meta.var.expr.ts	string.quoted.double.ts	punctuation.definition.string.end.ts
+106	107	source.ts	meta.function.ts	meta.block.ts	punctuation.terminator.statement.ts
+108	110	source.ts	meta.function.ts	meta.block.ts
+110	116	source.ts	meta.function.ts	meta.block.ts	keyword.control.flow.ts
+116	117	source.ts	meta.function.ts	meta.block.ts
+117	118	source.ts	meta.function.ts	meta.block.ts	string.template.ts	punctuation.definition.string.template.begin.ts
+118	125	source.ts	meta.function.ts	meta.block.ts	string.template.ts
+125	127	source.ts	meta.function.ts	meta.block.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.begin.ts
+127	130	source.ts	meta.function.ts	meta.block.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	variable.other.readwrite.ts
+130	131	source.ts	meta.function.ts	meta.block.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.end.ts
+131	132	source.ts	meta.function.ts	meta.block.ts	string.template.ts
+132	134	source.ts	meta.function.ts	meta.block.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.begin.ts
+134	139	source.ts	meta.function.ts	meta.block.ts	string.template.ts	meta.template.expression.ts	meta.embedded.line.ts	variable.other.readwrite.ts
+139	140	source.ts	meta.function.ts	meta.block.ts	string.template.ts	meta.template.expression.ts	punctuation.definition.template-expression.end.ts
+140	141	source.ts	meta.function.ts	meta.block.ts	string.template.ts	punctuation.definition.string.template.end.ts
+141	142	source.ts	meta.function.ts	meta.block.ts	punctuation.terminator.statement.ts
+143	144	source.ts	meta.function.ts	meta.block.ts	punctuation.definition.block.ts
