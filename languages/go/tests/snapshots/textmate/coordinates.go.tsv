@@ -1,0 +1,40 @@
+# {"rootScope":"source.go","source":{"sha256":"b703a1a0cae09140774da880328acdbd9c8a5db539494df33c142864d13d0993","byteLength":164}}
+0	7	source.go	keyword.package.go
+7	8	source.go
+8	19	source.go	entity.name.type.package.go
+23	25	source.go	comment.line.double-slash.go	punctuation.definition.comment.go
+25	49	source.go	comment.line.double-slash.go
+51	53	source.go	comment.line.double-slash.go	punctuation.definition.comment.go
+53	64	source.go	comment.line.double-slash.go
+66	70	source.go	keyword.function.go
+70	71	source.go
+71	77	source.go	entity.name.function.go
+77	78	source.go	punctuation.definition.begin.bracket.round.go
+78	84	source.go	variable.parameter.go
+84	85	source.go
+85	91	source.go	storage.type.string.go
+91	92	source.go	punctuation.definition.end.bracket.round.go
+92	93	source.go
+93	99	source.go	storage.type.string.go
+99	100	source.go
+100	101	source.go	punctuation.definition.begin.bracket.curly.go
+103	104	source.go
+104	108	source.go	variable.other.assignment.go
+108	109	source.go
+109	111	source.go	keyword.operator.assignment.go
+111	112	source.go
+112	113	source.go	string.quoted.raw.go	punctuation.definition.string.begin.go
+113	123	source.go	string.quoted.raw.go
+125	131	source.go	string.quoted.raw.go
+131	132	source.go	string.quoted.raw.go	punctuation.definition.string.end.go
+134	135	source.go
+135	136	source.go	variable.other.assignment.go
+136	137	source.go
+137	138	source.go	keyword.operator.assignment.go
+138	139	source.go
+139	143	source.go	variable.other.go
+145	146	source.go
+146	152	source.go	keyword.control.go
+152	153	source.go
+153	159	source.go	variable.other.go
+161	162	source.go	punctuation.definition.end.bracket.curly.go

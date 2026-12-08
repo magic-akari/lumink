@@ -1,0 +1,163 @@
+# {"rootScope":"source.go","source":{"sha256":"ce251e024fd9c54d73492d60f1776a1b35a1e08558064cf138f320ef3e4d95a0","byteLength":478}}
+0	2	source.go	comment.block.go	punctuation.definition.comment.go
+2	35	source.go	comment.block.go
+36	52	source.go	comment.block.go
+52	54	source.go	comment.block.go	punctuation.definition.comment.go
+55	62	source.go	keyword.package.go
+62	63	source.go
+63	71	source.go	entity.name.type.package.go
+73	75	source.go	comment.line.double-slash.go	punctuation.definition.comment.go
+75	100	source.go	comment.line.double-slash.go
+101	104	source.go	keyword.var.go
+104	105	source.go
+105	111	source.go	variable.other.assignment.go
+111	112	source.go
+112	113	source.go	keyword.operator.assignment.go
+113	114	source.go
+114	115	source.go	string.quoted.double.go	punctuation.definition.string.begin.go
+115	121	source.go	string.quoted.double.go
+121	123	source.go	string.quoted.double.go	constant.character.escape.go
+123	125	source.go	string.quoted.double.go	constant.character.escape.go
+125	129	source.go	string.quoted.double.go	constant.character.escape.go
+129	135	source.go	string.quoted.double.go	constant.character.escape.go
+135	145	source.go	string.quoted.double.go	constant.character.escape.go
+145	149	source.go	string.quoted.double.go	constant.character.escape.go
+149	151	source.go	string.quoted.double.go	constant.character.escape.go
+151	153	source.go	string.quoted.double.go	constant.character.escape.go
+153	154	source.go	string.quoted.double.go
+154	158	source.go	string.quoted.double.go	constant.other.placeholder.go
+158	159	source.go	string.quoted.double.go
+159	161	source.go	string.quoted.double.go	constant.other.placeholder.go
+161	162	source.go	string.quoted.double.go
+162	164	source.go	string.quoted.double.go	constant.other.placeholder.go
+164	165	source.go	string.quoted.double.go	punctuation.definition.string.end.go
+166	169	source.go	keyword.var.go
+169	170	source.go
+170	173	source.go	variable.other.assignment.go
+173	174	source.go
+174	175	source.go	keyword.operator.assignment.go
+175	176	source.go
+176	177	source.go	string.quoted.raw.go	punctuation.definition.string.begin.go
+177	186	source.go	string.quoted.raw.go
+186	188	source.go	string.quoted.raw.go	constant.other.placeholder.go
+189	208	source.go	string.quoted.raw.go
+208	219	source.go	string.quoted.raw.go	constant.other.placeholder.go
+219	220	source.go	string.quoted.raw.go	punctuation.definition.string.end.go
+221	224	source.go	keyword.var.go
+224	225	source.go
+225	234	source.go	variable.other.assignment.go
+234	235	source.go
+235	236	source.go	keyword.operator.assignment.go
+236	237	source.go
+237	238	source.go	string.quoted.rune.go	punctuation.definition.string.begin.go
+238	241	source.go	string.quoted.rune.go	constant.other.rune.go
+241	242	source.go	string.quoted.rune.go	punctuation.definition.string.end.go
+243	246	source.go	keyword.var.go
+246	247	source.go
+247	258	source.go	variable.other.assignment.go
+258	259	source.go
+259	260	source.go	keyword.operator.assignment.go
+260	261	source.go
+261	262	source.go	string.quoted.rune.go	punctuation.definition.string.begin.go
+262	268	source.go	string.quoted.rune.go	constant.other.rune.go
+268	269	source.go	string.quoted.rune.go	punctuation.definition.string.end.go
+270	273	source.go	keyword.var.go
+273	274	source.go
+274	281	source.go	variable.other.assignment.go
+281	282	source.go
+282	283	source.go	keyword.operator.assignment.go
+283	284	source.go
+284	285	source.go	constant.numeric.decimal.go
+285	286	source.go	constant.numeric.decimal.go	punctuation.separator.constant.numeric.go
+286	289	source.go	constant.numeric.decimal.go
+289	290	source.go	constant.numeric.decimal.point.go
+290	292	source.go	constant.numeric.decimal.go
+292	293	source.go	keyword.other.unit.exponent.decimal.go
+293	294	source.go	keyword.operator.minus.exponent.decimal.go
+294	295	source.go	constant.numeric.exponent.decimal.go
+296	299	source.go	keyword.var.go
+299	300	source.go
+300	307	source.go	variable.other.assignment.go
+307	308	source.go
+308	309	source.go	keyword.operator.assignment.go
+309	310	source.go
+310	311	source.go	punctuation.other.period.go
+311	313	source.go	constant.numeric.decimal.go
+314	317	source.go	keyword.var.go
+317	318	source.go
+318	324	source.go	variable.other.assignment.go
+324	325	source.go
+325	326	source.go	keyword.operator.assignment.go
+326	327	source.go
+327	329	source.go	keyword.other.unit.binary.go
+329	333	source.go	constant.numeric.binary.go
+333	334	source.go	constant.numeric.binary.go	punctuation.separator.constant.numeric.go
+334	338	source.go	constant.numeric.binary.go
+339	342	source.go	keyword.var.go
+342	343	source.go
+343	348	source.go	variable.other.assignment.go
+348	349	source.go
+349	350	source.go	keyword.operator.assignment.go
+350	351	source.go
+351	353	source.go	keyword.other.unit.octal.go
+353	354	source.go	constant.numeric.octal.go
+354	355	source.go	constant.numeric.octal.go	punctuation.separator.constant.numeric.go
+355	357	source.go	constant.numeric.octal.go
+358	361	source.go	keyword.var.go
+361	362	source.go
+362	368	source.go	variable.other.assignment.go
+368	369	source.go
+369	370	source.go	keyword.operator.assignment.go
+370	371	source.go
+371	375	source.go	constant.numeric.decimal.go
+376	379	source.go	keyword.var.go
+379	380	source.go
+380	391	source.go	variable.other.assignment.go
+391	392	source.go
+392	393	source.go	keyword.operator.assignment.go
+393	394	source.go
+394	396	source.go	keyword.other.unit.hexadecimal.go
+396	398	source.go	constant.numeric.hexadecimal.go
+398	399	source.go	constant.numeric.hexadecimal.go	punctuation.separator.constant.numeric.go
+399	401	source.go	constant.numeric.hexadecimal.go
+402	405	source.go	keyword.var.go
+405	406	source.go
+406	414	source.go	variable.other.assignment.go
+414	415	source.go
+415	416	source.go	keyword.operator.assignment.go
+416	417	source.go
+417	419	source.go	keyword.other.unit.hexadecimal.go
+419	420	source.go	constant.numeric.hexadecimal.go
+420	421	source.go	constant.numeric.hexadecimal.go
+421	422	source.go	constant.numeric.hexadecimal.go
+422	423	source.go	keyword.other.unit.exponent.hexadecimal.go
+423	424	source.go	keyword.operator.plus.exponent.hexadecimal.go
+424	425	source.go	constant.numeric.exponent.hexadecimal.go
+426	429	source.go	keyword.var.go
+429	430	source.go
+430	439	source.go	variable.other.assignment.go
+439	440	source.go
+440	441	source.go	keyword.operator.assignment.go
+441	442	source.go
+442	443	source.go	constant.numeric.decimal.go
+443	444	source.go	constant.numeric.decimal.point.go
+444	445	source.go	constant.numeric.decimal.go
+445	446	source.go	keyword.other.unit.exponent.decimal.go
+446	447	source.go	keyword.operator.plus.exponent.decimal.go
+447	448	source.go	constant.numeric.exponent.decimal.go
+448	449	source.go	keyword.other.unit.imaginary.go
+450	453	source.go	keyword.var.go
+453	454	source.go
+454	458	source.go	variable.other.assignment.go
+458	459	source.go
+459	460	source.go	keyword.operator.assignment.go
+460	461	source.go
+461	462	source.go	constant.numeric.decimal.go
+463	466	source.go	keyword.var.go
+466	467	source.go
+467	472	source.go	variable.other.assignment.go
+472	473	source.go
+473	474	source.go	keyword.operator.assignment.go
+474	475	source.go
+475	476	source.go	string.quoted.double.go	punctuation.definition.string.begin.go
+476	477	source.go	string.quoted.double.go	punctuation.definition.string.end.go

@@ -1,0 +1,1685 @@
+//! Declaration identities and shallow type constructors, following gopls v0.24.0.
+//!
+//! This is a single-file scope analysis, not an assignability checker. Types
+//! retain only the constructors, local members and results needed to classify
+//! occurrences. No filesystem or language server is used during collection.
+
+use std::collections::{HashMap, HashSet};
+use std::ops::Range;
+
+use gosyn::ast::{self, Expression as E, Statement as S};
+use gosyn::token::{LitKind, Operator};
+use lumink_core::Legend;
+
+use crate::context::TypeContext;
+
+mod members;
+mod substitution;
+mod tokens;
+
+pub(super) use tokens::Projection;
+
+pub(super) const LEGEND: Legend = Legend {
+    token_types: &[
+        "namespace",
+        "type",
+        "typeParameter",
+        "parameter",
+        "property",
+        "variable",
+        "function",
+        "method",
+        "macro",
+        "keyword",
+        "comment",
+        "string",
+        "number",
+        "operator",
+        "label",
+    ],
+    token_modifiers: &[
+        "definition",
+        "readonly",
+        "defaultLibrary",
+        "static",
+        "array",
+        "bool",
+        "chan",
+        "format",
+        "interface",
+        "map",
+        "number",
+        "pointer",
+        "signature",
+        "slice",
+        "string",
+        "struct",
+        "shadowing",
+    ],
+};
+
+const DEFINITION: u32 = 1;
+const READONLY: u32 = 1 << 1;
+const STATIC: u32 = 1 << 3;
+const ARRAY: u32 = 1 << 4;
+const BOOL: u32 = 1 << 5;
+const CHAN: u32 = 1 << 6;
+const INTERFACE: u32 = 1 << 8;
+const MAP: u32 = 1 << 9;
+const NUMBER: u32 = 1 << 10;
+const POINTER: u32 = 1 << 11;
+const SIGNATURE: u32 = 1 << 12;
+const SLICE: u32 = 1 << 13;
+const STRING: u32 = 1 << 14;
+const STRUCT: u32 = 1 << 15;
+const SHADOWING: u32 = 1 << 16;
+
+type TypeId = usize;
+type SymbolId = usize;
+type Scope<'a> = HashMap<&'a str, SymbolId>;
+
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Namespace = 0,
+    Type = 1,
+    TypeParameter = 2,
+    Parameter = 3,
+    Property = 4,
+    Variable = 5,
+    Function = 6,
+    Method = 7,
+    Label = 14,
+}
+
+enum Type<'a> {
+    Unknown,
+    Basic(u32),
+    Untyped(u32),
+    Parameter,
+    Symbol(SymbolId),
+    Named {
+        underlying: TypeId,
+        params: Vec<TypeId>,
+    },
+    Instance {
+        base: TypeId,
+        arguments: Vec<TypeId>,
+    },
+    Pointer(TypeId),
+    Array(TypeId),
+    Slice(TypeId),
+    Map(TypeId, TypeId),
+    Channel(TypeId),
+    Struct(Scope<'a>),
+    Interface(Scope<'a>),
+    Signature {
+        params: Vec<TypeId>,
+        results: Vec<TypeId>,
+        generics: Vec<TypeId>,
+        variadic: bool,
+    },
+    Namespace(Scope<'a>),
+    Tuple(Vec<TypeId>),
+}
+
+struct Symbol<'a> {
+    name: &'a str,
+    kind: Kind,
+    typ: TypeId,
+    modifiers: u32,
+    builtin: bool,
+}
+
+struct Occurrence {
+    symbol: SymbolId,
+    typ: Option<TypeId>,
+    modifiers: u32,
+}
+
+#[derive(Clone, Copy)]
+struct Classification {
+    kind: Kind,
+    modifiers: u32,
+    builtin: bool,
+}
+
+#[derive(Default)]
+pub(super) struct Facts {
+    marks: HashMap<usize, Classification>,
+    doc_links: HashMap<String, Vec<Classification>>,
+    import_strings: HashSet<usize>,
+    suppressed_operators: HashSet<usize>,
+    operators: HashSet<usize>,
+    formats: HashMap<usize, Vec<Range<usize>>>,
+    import_names: HashMap<usize, (usize, usize)>,
+}
+
+impl Facts {
+    // Read-only declaration queries shared by both output projections. Keep
+    // lookup on the original fact index instead of materializing filtered sets.
+    pub(super) fn is_builtin(&self, position: usize) -> bool {
+        self.marks.get(&position).is_some_and(|mark| mark.builtin)
+    }
+
+    pub(super) fn is_type(&self, position: usize) -> bool {
+        self.marks
+            .get(&position)
+            .is_some_and(|mark| matches!(mark.kind, Kind::Type | Kind::TypeParameter))
+    }
+}
+
+pub(super) fn analyze(file: &ast::File) -> (Facts, TypeContext) {
+    Analysis::new().file(file)
+}
+
+struct Analysis<'a> {
+    type_context: TypeContext,
+    scopes: Vec<Scope<'a>>,
+    bindings: HashMap<&'a str, Vec<SymbolId>>,
+    symbols: Vec<Symbol<'a>>,
+    types: Vec<Type<'a>>,
+    occurrences: HashMap<usize, Occurrence>,
+    fallback: HashMap<usize, Classification>,
+    methods: HashMap<TypeId, Scope<'a>>,
+    embedded: HashMap<TypeId, Vec<TypeId>>,
+    signatures: HashMap<usize, Scope<'a>>,
+    labels: Vec<Scope<'a>>,
+    import_strings: HashSet<usize>,
+    suppressed_operators: HashSet<usize>,
+    operators: HashSet<usize>,
+    formats: HashMap<usize, Vec<Range<usize>>>,
+    import_names: HashMap<usize, (usize, usize)>,
+}
+
+impl<'a> Analysis<'a> {
+    fn new() -> Self {
+        let mut result = Self {
+            type_context: TypeContext::default(),
+            scopes: vec![HashMap::new()],
+            bindings: HashMap::new(),
+            symbols: Vec::new(),
+            types: vec![Type::Unknown],
+            occurrences: HashMap::new(),
+            fallback: HashMap::new(),
+            methods: HashMap::new(),
+            embedded: HashMap::new(),
+            signatures: HashMap::new(),
+            labels: Vec::new(),
+            import_strings: HashSet::new(),
+            suppressed_operators: HashSet::new(),
+            operators: HashSet::new(),
+            formats: HashMap::new(),
+            import_names: HashMap::new(),
+        };
+        for (name, flag) in [
+            ("bool", BOOL),
+            ("string", STRING),
+            ("byte", NUMBER),
+            ("rune", NUMBER),
+            ("int", NUMBER),
+            ("int8", NUMBER),
+            ("int16", NUMBER),
+            ("int32", NUMBER),
+            ("int64", NUMBER),
+            ("uint", NUMBER),
+            ("uint8", NUMBER),
+            ("uint16", NUMBER),
+            ("uint32", NUMBER),
+            ("uint64", NUMBER),
+            ("uintptr", NUMBER),
+            ("float32", NUMBER),
+            ("float64", NUMBER),
+            ("complex64", NUMBER),
+            ("complex128", NUMBER),
+            ("any", INTERFACE),
+            ("comparable", INTERFACE),
+            ("error", INTERFACE),
+        ] {
+            let typ = result.add_type(Type::Basic(flag));
+            let symbol = result.add_builtin(name, Kind::Type, typ, 0);
+            result.bind(name, symbol);
+        }
+        let string = result.add_type(Type::Basic(STRING));
+        let error_method = result.add_type(Type::Signature {
+            params: Vec::new(),
+            results: vec![string],
+            generics: Vec::new(),
+            variadic: false,
+        });
+        let error_method = result.add_builtin("Error", Kind::Method, error_method, 0);
+        let error_type = result.add_type(Type::Interface(HashMap::from([("Error", error_method)])));
+        if let Some(symbol) = result.lookup("error") {
+            result.symbols[symbol].typ = error_type;
+        }
+        for name in [
+            "append", "cap", "clear", "close", "complex", "copy", "delete", "imag", "len", "make",
+            "max", "min", "new", "panic", "print", "println", "real", "recover",
+        ] {
+            let symbol = result.add_builtin(name, Kind::Function, 0, 0);
+            result.bind(name, symbol);
+        }
+        for (name, flag) in [
+            ("true", BOOL),
+            ("false", BOOL),
+            ("nil", 0),
+            ("iota", NUMBER),
+        ] {
+            let typ = result.add_type(Type::Untyped(flag));
+            let symbol = result.add_builtin(name, Kind::Variable, typ, READONLY);
+            result.bind(name, symbol);
+        }
+        result.enter(HashMap::new());
+        result
+    }
+
+    fn add_type(&mut self, typ: Type<'a>) -> TypeId {
+        let id = self.types.len();
+        self.types.push(typ);
+        id
+    }
+
+    fn add_symbol(&mut self, name: &'a str, kind: Kind, typ: TypeId, modifiers: u32) -> SymbolId {
+        let id = self.symbols.len();
+        self.symbols.push(Symbol {
+            name,
+            kind,
+            typ,
+            modifiers,
+            builtin: false,
+        });
+        id
+    }
+
+    fn add_builtin(&mut self, name: &'a str, kind: Kind, typ: TypeId, modifiers: u32) -> SymbolId {
+        let id = self.add_symbol(name, kind, typ, modifiers);
+        self.symbols[id].builtin = true;
+        id
+    }
+
+    fn bind(&mut self, name: &'a str, id: SymbolId) {
+        if name == "_" {
+            return;
+        }
+        let scope = self
+            .scopes
+            .last_mut()
+            .expect("the universe scope remains present");
+        if scope.insert(name, id).is_some() {
+            self.bindings.get_mut(name).and_then(|stack| stack.pop());
+        }
+        self.bindings.entry(name).or_default().push(id);
+    }
+
+    fn lookup(&self, name: &str) -> Option<SymbolId> {
+        self.bindings.get(name).and_then(|ids| ids.last()).copied()
+    }
+
+    fn enter(&mut self, scope: Scope<'a>) {
+        for (&name, &id) in &scope {
+            self.bindings.entry(name).or_default().push(id);
+        }
+        self.scopes.push(scope);
+    }
+
+    fn leave(&mut self) -> Scope<'a> {
+        let scope = self.scopes.pop().expect("a matching scope was entered");
+        for name in scope.keys() {
+            self.bindings.get_mut(name).and_then(|stack| stack.pop());
+        }
+        scope
+    }
+
+    fn mark(&mut self, name: &ast::Ident, symbol: SymbolId, modifiers: u32) {
+        if modifiers == 0
+            && self
+                .occurrences
+                .get(&name.pos)
+                .is_some_and(|o| o.modifiers & DEFINITION != 0)
+        {
+            return;
+        }
+        self.occurrences.insert(
+            name.pos,
+            Occurrence {
+                symbol,
+                typ: None,
+                modifiers,
+            },
+        );
+    }
+
+    fn define(
+        &mut self,
+        name: &'a ast::Ident,
+        kind: Kind,
+        typ: TypeId,
+        modifiers: u32,
+        shadow: bool,
+    ) -> SymbolId {
+        let shadowing = shadow && self.lookup(&name.name).is_some();
+        let id = self.add_symbol(&name.name, kind, typ, modifiers);
+        self.bind(&name.name, id);
+        self.mark(name, id, DEFINITION | if shadowing { SHADOWING } else { 0 });
+        id
+    }
+
+    fn mark_fallback(&mut self, position: usize, kind: Kind, modifiers: u32) {
+        self.fallback.insert(
+            position,
+            Classification {
+                kind,
+                modifiers,
+                builtin: false,
+            },
+        );
+    }
+
+    fn use_ident(&mut self, name: &'a ast::Ident, fallback: Kind) -> TypeId {
+        if let Some(id) = self.lookup(&name.name) {
+            self.mark(name, id, 0);
+            self.add_type(Type::Symbol(id))
+        } else {
+            self.mark_fallback(name.pos, fallback, 0);
+            0
+        }
+    }
+
+    fn file(mut self, file: &'a ast::File) -> (Facts, TypeContext) {
+        self.mark_fallback(file.pkg_name.pos, Kind::Namespace, 0);
+        // Package names are in scope throughout the package, including forward
+        // references and mutually recursive function bodies.
+        for decl in &file.decl {
+            match decl {
+                ast::Declaration::Function(f) => {
+                    let shadowing = f.recv.is_none() && self.lookup(&f.name.name).is_some();
+                    let id = self.add_symbol(
+                        &f.name.name,
+                        if f.recv.is_some() {
+                            Kind::Method
+                        } else {
+                            Kind::Function
+                        },
+                        0,
+                        0,
+                    );
+                    if f.recv.is_none() {
+                        self.bind(&f.name.name, id);
+                    }
+                    self.mark(
+                        &f.name,
+                        id,
+                        DEFINITION | if shadowing { SHADOWING } else { 0 },
+                    );
+                }
+                ast::Declaration::Type(group) => {
+                    for spec in &group.specs {
+                        let typ = self.add_type(Type::Named {
+                            underlying: 0,
+                            params: Vec::new(),
+                        });
+                        self.define(&spec.name, Kind::Type, typ, 0, true);
+                    }
+                }
+                ast::Declaration::Variable(group) => {
+                    for spec in &group.specs {
+                        for name in &spec.name {
+                            self.define(name, Kind::Variable, 0, STATIC, true);
+                        }
+                    }
+                }
+                ast::Declaration::Const(group) => {
+                    for spec in &group.specs {
+                        for name in &spec.name {
+                            self.define(name, Kind::Variable, 0, READONLY, true);
+                        }
+                    }
+                }
+            }
+        }
+        self.enter(HashMap::new());
+        for import in &file.imports {
+            self.import_strings.insert(import.path.pos);
+            let path = import.path.value.trim_matches(['"', '`']);
+            let known = self.standard_package(path);
+            if let Some(name) = &import.name {
+                if name.name == "_" {
+                    continue;
+                }
+                if name.name == "." {
+                    if let Some((_, typ)) = known
+                        && let Type::Namespace(members) = &self.types[typ]
+                    {
+                        let members: Vec<_> =
+                            members.iter().map(|(&name, &id)| (name, id)).collect();
+                        for (name, id) in members {
+                            self.bind(name, id);
+                        }
+                    }
+                } else {
+                    let symbol = self.add_symbol(
+                        &name.name,
+                        Kind::Namespace,
+                        known.map_or(0, |(_, typ)| typ),
+                        0,
+                    );
+                    self.bind(&name.name, symbol);
+                    self.mark(name, symbol, 0);
+                }
+            } else if let Some((name, typ)) = known {
+                let symbol = self.add_symbol(name, Kind::Namespace, typ, 0);
+                self.bind(name, symbol);
+                if let Some(byte) = import.path.value.rfind(name) {
+                    let start = import.path.pos + import.path.value[..byte].chars().count();
+                    self.import_names
+                        .insert(import.path.pos, (start, start + name.chars().count()));
+                }
+            }
+        }
+        for decl in &file.decl {
+            if let ast::Declaration::Type(group) = decl {
+                for spec in &group.specs {
+                    self.type_spec(spec, true);
+                }
+            }
+        }
+        for decl in &file.decl {
+            if let ast::Declaration::Function(f) = decl {
+                self.function_signature(f);
+            }
+        }
+        for decl in &file.decl {
+            match decl {
+                ast::Declaration::Variable(group) => {
+                    for spec in &group.specs {
+                        self.values(&spec.name, spec.typ.as_ref(), &spec.values, false, true);
+                    }
+                }
+                ast::Declaration::Const(group) => {
+                    let mut inherited = 0;
+                    for spec in &group.specs {
+                        let current =
+                            self.values(&spec.name, spec.typ.as_ref(), &spec.values, true, true);
+                        if !spec.values.is_empty() {
+                            inherited = current.unwrap_or(0);
+                        }
+                        if spec.values.is_empty() {
+                            for name in &spec.name {
+                                if let Some(id) = self.occurrences.get(&name.pos).map(|o| o.symbol)
+                                {
+                                    self.symbols[id].typ = inherited;
+                                }
+                            }
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        for decl in &file.decl {
+            if let ast::Declaration::Function(f) = decl
+                && let Some(body) = &f.body
+            {
+                let scope = self.signatures.remove(&f.name.pos).unwrap_or_default();
+                self.enter(scope);
+                self.function_body(body);
+                self.leave();
+            }
+        }
+        self.finish()
+    }
+
+    fn type_spec(&mut self, spec: &'a ast::TypeSpec, package: bool) {
+        let symbol = if package {
+            self.occurrences[&spec.name.pos].symbol
+        } else {
+            let typ = self.add_type(Type::Named {
+                underlying: 0,
+                params: Vec::new(),
+            });
+            self.define(&spec.name, Kind::Type, typ, 0, true)
+        };
+        self.enter(HashMap::new());
+        let params = self.type_parameters(&spec.params);
+        let underlying = self.type_expr(&spec.typ);
+        let typ = self.symbols[symbol].typ;
+        self.types[typ] = Type::Named { underlying, params };
+        self.leave();
+    }
+
+    fn standard_package(&mut self, path: &str) -> Option<(&'static str, TypeId)> {
+        // Selected declarations from Go 1.27.3 src/fmt/print.go and errors.go.
+        // This explicit catalog does not infer package names from import paths.
+        if path != "fmt" {
+            return None;
+        }
+        let string = self.add_type(Type::Basic(STRING));
+        let number = self.add_type(Type::Basic(NUMBER));
+        let interface = self.add_type(Type::Basic(INTERFACE));
+        let error = self
+            .lookup("error")
+            .map_or(interface, |id| self.symbols[id].typ);
+        let any_slice = self.add_type(Type::Slice(interface));
+        let mut members = HashMap::new();
+        for name in [
+            "Print", "Println", "Printf", "Sprint", "Sprintln", "Sprintf", "Errorf",
+        ] {
+            let formatted = matches!(name, "Printf" | "Sprintf" | "Errorf");
+            let params = if formatted {
+                vec![string, any_slice]
+            } else {
+                vec![any_slice]
+            };
+            let results = match name {
+                "Sprint" | "Sprintln" | "Sprintf" => vec![string],
+                "Errorf" => vec![error],
+                _ => vec![number, error],
+            };
+            let typ = self.add_type(Type::Signature {
+                params,
+                results,
+                generics: Vec::new(),
+                variadic: true,
+            });
+            let id = self.add_symbol(name, Kind::Function, typ, 0);
+            members.insert(name, id);
+        }
+        let typ = self.add_type(Type::Namespace(members));
+        Some(("fmt", typ))
+    }
+
+    fn type_parameters(&mut self, fields: &'a ast::FieldList) -> Vec<TypeId> {
+        let mut params = Vec::new();
+        for field in &fields.list {
+            for name in &field.name {
+                let typ = self.add_type(Type::Parameter);
+                self.define(name, Kind::TypeParameter, typ, 0, true);
+                params.push(typ);
+            }
+        }
+        for field in &fields.list {
+            self.type_expr(&field.typ);
+        }
+        params
+    }
+
+    fn function_signature(&mut self, f: &'a ast::FuncDecl) {
+        self.enter(HashMap::new());
+        if let Some(recv) = &f.recv {
+            for field in &recv.list {
+                self.receiver_parameters(&field.typ);
+            }
+        }
+        let generics = self.type_parameters(&f.typ.typ_params);
+        let (receiver, mut params, mut results) =
+            self.signature_fields(f.recv.as_ref(), &f.typ, true);
+        if let Some(receiver) = receiver {
+            let mut receiver = self.base(receiver);
+            if let Type::Pointer(inner) = self.types[receiver] {
+                receiver = self.base(inner);
+            }
+            if let Type::Instance { base, arguments } = &self.types[receiver] {
+                let base = self.base(*base);
+                let arguments = arguments.clone();
+                if let Type::Named {
+                    params: owner_params,
+                    ..
+                } = &self.types[base]
+                {
+                    let substitutions = arguments
+                        .into_iter()
+                        .map(|arg| self.base(arg))
+                        .zip(owner_params.iter().copied())
+                        .collect();
+                    params = params
+                        .into_iter()
+                        .map(|t| self.substitute(t, &substitutions))
+                        .collect();
+                    results = results
+                        .into_iter()
+                        .map(|t| self.substitute(t, &substitutions))
+                        .collect();
+                }
+            }
+        }
+        let typ = self.add_type(Type::Signature {
+            params,
+            results,
+            generics,
+            variadic: is_variadic(&f.typ),
+        });
+        let symbol = self.occurrences[&f.name.pos].symbol;
+        self.symbols[symbol].typ = typ;
+        if let Some(receiver) = receiver {
+            let receiver = self.receiver_owner(receiver);
+            self.methods
+                .entry(receiver)
+                .or_default()
+                .insert(&f.name.name, symbol);
+        }
+        let scope = self.leave();
+        self.signatures.insert(f.name.pos, scope);
+    }
+
+    fn receiver_parameters(&mut self, expr: &'a E) {
+        match expr {
+            E::Star(x) => self.receiver_parameters(&x.right),
+            E::TypePointer(x) => self.receiver_parameters(&x.typ),
+            E::Paren(x) => self.receiver_parameters(&x.expr),
+            E::Index(x) => self.receiver_parameter(&x.index),
+            E::IndexList(x) => {
+                for arg in &x.indices {
+                    self.receiver_parameter(arg);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn receiver_parameter(&mut self, expr: &'a E) {
+        if let E::Ident(name) = expr {
+            let typ = self.add_type(Type::Parameter);
+            self.define(name, Kind::TypeParameter, typ, 0, true);
+        }
+    }
+
+    fn bind_fields(
+        &mut self,
+        fields: &'a [ast::Field],
+        field_types: Vec<TypeId>,
+        kind: Kind,
+        shadow: bool,
+    ) -> Vec<TypeId> {
+        let mut types = Vec::new();
+        for (field, typ) in fields.iter().zip(field_types) {
+            if field.name.is_empty() {
+                types.push(typ);
+            }
+            for name in &field.name {
+                self.define(name, kind, typ, 0, shadow);
+                types.push(typ);
+            }
+        }
+        types
+    }
+
+    fn signature_fields(
+        &mut self,
+        receiver: Option<&'a ast::FieldList>,
+        f: &'a ast::FuncType,
+        shadow: bool,
+    ) -> (Option<TypeId>, Vec<TypeId>, Vec<TypeId>) {
+        // Receiver, parameter and result names start at the function body, so
+        // none can hide a type used elsewhere in the same signature.
+        let receiver_fields = receiver.map_or(&[][..], |r| r.list.as_slice());
+        let receiver_types = receiver_fields
+            .iter()
+            .map(|field| self.type_expr(&field.typ))
+            .collect();
+        let param_types = f
+            .params
+            .list
+            .iter()
+            .map(|field| self.type_expr(&field.typ))
+            .collect();
+        let result_types = f
+            .result
+            .list
+            .iter()
+            .map(|field| self.type_expr(&field.typ))
+            .collect();
+        let receiver = self
+            .bind_fields(receiver_fields, receiver_types, Kind::Parameter, shadow)
+            .first()
+            .copied();
+        let params = self.bind_fields(&f.params.list, param_types, Kind::Parameter, shadow);
+        let results = self.bind_fields(&f.result.list, result_types, Kind::Variable, shadow);
+        (receiver, params, results)
+    }
+
+    fn type_expr(&mut self, expr: &'a E) -> TypeId {
+        match expr {
+            E::Ident(name) => self.use_ident(name, Kind::Type),
+            E::Paren(x) => self.type_expr(&x.expr),
+            E::TypePointer(x) => {
+                self.operators.insert(x.pos);
+                let t = self.type_expr(&x.typ);
+                self.add_type(Type::Pointer(t))
+            }
+            E::Star(x) => {
+                self.operators.insert(x.pos);
+                let t = self.type_expr(&x.right);
+                self.add_type(Type::Pointer(t))
+            }
+            E::TypeArray(x) => {
+                self.expr(&x.len);
+                let t = self.type_expr(&x.typ);
+                self.add_type(Type::Array(t))
+            }
+            E::TypeSlice(x) => {
+                let t = self.type_expr(&x.typ);
+                self.add_type(Type::Slice(t))
+            }
+            E::TypeMap(x) => {
+                let k = self.type_expr(&x.key);
+                let v = self.type_expr(&x.val);
+                self.add_type(Type::Map(k, v))
+            }
+            E::TypeChannel(x) => {
+                if x.dir.is_some() {
+                    self.operators.insert(x.pos.1);
+                }
+                let t = self.type_expr(&x.typ);
+                self.add_type(Type::Channel(t))
+            }
+            E::Ellipsis(x) => {
+                self.operators.insert(x.pos);
+                let t = x.elt.as_ref().map_or(0, |t| self.type_expr(t));
+                self.add_type(Type::Slice(t))
+            }
+            E::TypeStruct(x) => {
+                let mut members = HashMap::new();
+                let mut embedded = Vec::new();
+                for field in &x.fields {
+                    let typ = self.type_expr(&field.typ);
+                    for name in &field.name {
+                        let id = self.add_symbol(&name.name, Kind::Property, typ, 0);
+                        self.mark(name, id, DEFINITION);
+                        members.insert(name.name.as_str(), id);
+                    }
+                    if field.name.is_empty()
+                        && let Some(name) = embedded_ident(&field.typ)
+                    {
+                        let id = self.add_symbol(&name.name, Kind::Property, typ, 0);
+                        self.mark(name, id, DEFINITION);
+                        members.insert(name.name.as_str(), id);
+                        embedded.push(typ);
+                    }
+                }
+                let typ = self.add_type(Type::Struct(members));
+                self.embedded.insert(typ, embedded);
+                typ
+            }
+            E::TypeInterface(x) => {
+                let mut methods = HashMap::new();
+                let mut embedded = Vec::new();
+                for field in &x.methods.list {
+                    let typ = self.type_expr(&field.typ);
+                    for name in &field.name {
+                        let id = self.add_symbol(&name.name, Kind::Method, typ, 0);
+                        self.mark(name, id, DEFINITION);
+                        methods.insert(name.name.as_str(), id);
+                    }
+                    if field.name.is_empty() {
+                        embedded.push(typ);
+                    }
+                }
+                let typ = self.add_type(Type::Interface(methods));
+                self.embedded.insert(typ, embedded);
+                typ
+            }
+            E::TypeFunction(f) => {
+                self.enter(HashMap::new());
+                let generics = self.type_parameters(&f.typ_params);
+                let (_, params, results) = self.signature_fields(None, f, false);
+                self.leave();
+                self.add_type(Type::Signature {
+                    params,
+                    results,
+                    generics,
+                    variadic: is_variadic(f),
+                })
+            }
+            E::Index(x) => {
+                let base = self.type_expr(&x.left);
+                let arg = self.type_expr(&x.index);
+                self.add_type(Type::Instance {
+                    base,
+                    arguments: vec![arg],
+                })
+            }
+            E::IndexList(x) => {
+                let base = self.type_expr(&x.left);
+                let arguments = x.indices.iter().map(|e| self.type_expr(e)).collect();
+                self.add_type(Type::Instance { base, arguments })
+            }
+            _ => self.expr(expr),
+        }
+    }
+
+    fn values(
+        &mut self,
+        names: &'a [ast::Ident],
+        annotation: Option<&'a E>,
+        values: &'a [E],
+        constant: bool,
+        package: bool,
+    ) -> Option<TypeId> {
+        let annotation = annotation.map(|e| self.type_expr(e));
+        let mut types: Vec<_> = values.iter().map(|e| self.expr(e)).collect();
+        if types.len() == 1
+            && let Type::Tuple(tuple) = &self.types[types[0]]
+        {
+            types = tuple.clone();
+        }
+        let mut first = None;
+        for (i, name) in names.iter().enumerate() {
+            let typ = annotation.unwrap_or_else(|| types.get(i).copied().unwrap_or(0));
+            let typ = if constant {
+                typ
+            } else {
+                self.default_type(typ)
+            };
+            first.get_or_insert(typ);
+            if package {
+                if let Some(occurrence) = self.occurrences.get(&name.pos) {
+                    self.symbols[occurrence.symbol].typ = typ;
+                }
+            } else {
+                self.define(
+                    name,
+                    Kind::Variable,
+                    typ,
+                    if constant { READONLY } else { 0 },
+                    true,
+                );
+            }
+        }
+        first
+    }
+
+    fn default_type(&mut self, typ: TypeId) -> TypeId {
+        let base = self.base(typ);
+        if let Type::Untyped(flag) = self.types[base] {
+            self.add_type(Type::Basic(flag))
+        } else {
+            typ
+        }
+    }
+
+    fn base(&self, mut typ: TypeId) -> TypeId {
+        let mut remaining = self.types.len();
+        while remaining > 0 {
+            typ = match &self.types[typ] {
+                Type::Symbol(id) => self.symbols[*id].typ,
+                _ => return typ,
+            };
+            remaining -= 1;
+        }
+        0
+    }
+
+    fn underlying(&self, mut typ: TypeId) -> TypeId {
+        for _ in 0..self.types.len() {
+            typ = self.base(typ);
+            match &self.types[typ] {
+                Type::Named { underlying, .. } => typ = *underlying,
+                Type::Instance { base, .. } => typ = *base,
+                _ => return typ,
+            }
+        }
+        0
+    }
+
+    fn receiver_owner(&self, typ: TypeId) -> TypeId {
+        let typ = self.base(typ);
+        match &self.types[typ] {
+            Type::Pointer(t) => self.receiver_owner(*t),
+            Type::Instance { base, .. } => self.receiver_owner(*base),
+            _ => typ,
+        }
+    }
+
+    fn expr(&mut self, expr: &'a E) -> TypeId {
+        match expr {
+            E::Ident(name) => self.use_ident(name, Kind::Variable),
+            E::BasicLit(lit) => self.add_type(Type::Untyped(if lit.kind == LitKind::String {
+                STRING
+            } else {
+                NUMBER
+            })),
+            E::Paren(x) => self.expr(&x.expr),
+            E::Selector(x) => {
+                let receiver = self.expr(&x.x);
+                if let Some((symbol, typ)) = self.member(receiver, &x.sel.name) {
+                    self.occurrences.insert(
+                        x.sel.pos,
+                        Occurrence {
+                            symbol,
+                            typ: Some(typ),
+                            modifiers: 0,
+                        },
+                    );
+                    typ
+                } else {
+                    self.mark_fallback(x.sel.pos, Kind::Variable, 0);
+                    0
+                }
+            }
+            E::Call(call) => self.call(call),
+            E::Index(x) => {
+                let left = self.expr(&x.left);
+                let base = self.base(left);
+                if matches!(
+                    self.types[base],
+                    Type::Named { .. } | Type::Signature { .. }
+                ) {
+                    let arg = self.type_expr(&x.index);
+                    self.add_type(Type::Instance {
+                        base: left,
+                        arguments: vec![arg],
+                    })
+                } else {
+                    self.expr(&x.index);
+                    self.element_type(left)
+                }
+            }
+            E::IndexList(x) => {
+                let base = self.expr(&x.left);
+                let arguments = x.indices.iter().map(|e| self.type_expr(e)).collect();
+                self.add_type(Type::Instance { base, arguments })
+            }
+            E::Slice(x) => {
+                let left = self.expr(&x.left);
+                for e in x.index.iter().flatten() {
+                    self.expr(e);
+                }
+                let t = self.underlying(left);
+                match self.types[t] {
+                    Type::Array(element) => self.add_type(Type::Slice(element)),
+                    _ => left,
+                }
+            }
+            E::Star(x) => self.pointer_expression(x.pos, &x.right),
+            E::TypePointer(x) => self.pointer_expression(x.pos, &x.typ),
+            E::Operation(x) if x.op == Operator::Star && x.y.is_none() => {
+                self.pointer_expression(x.pos, &x.x)
+            }
+            E::Operation(x) => {
+                self.operators.insert(x.pos);
+                let left = self.expr(&x.x);
+                let right = x.y.as_ref().map(|e| self.expr(e));
+                match x.op {
+                    Operator::Equal
+                    | Operator::NotEqual
+                    | Operator::Less
+                    | Operator::Greater
+                    | Operator::LessEqual
+                    | Operator::GreaterEqual => self.add_type(Type::Untyped(BOOL)),
+                    Operator::And if right.is_none() => self.add_type(Type::Pointer(left)),
+                    Operator::Arrow if right.is_none() => self.element_type(left),
+                    _ => {
+                        if left == 0 {
+                            right.unwrap_or(0)
+                        } else {
+                            left
+                        }
+                    }
+                }
+            }
+            E::TypeAssert(x) => {
+                self.expr(&x.left);
+                x.right.as_ref().map_or(0, |t| self.type_expr(t))
+            }
+            E::CompositeLit(x) => {
+                let t = self.type_expr(&x.typ);
+                self.literal(&x.val, t);
+                t
+            }
+            E::FuncLit(f) => {
+                self.enter(HashMap::new());
+                let generics = self.type_parameters(&f.typ.typ_params);
+                let (_, params, results) = self.signature_fields(None, &f.typ, true);
+                let typ = self.add_type(Type::Signature {
+                    params,
+                    results,
+                    generics,
+                    variadic: is_variadic(&f.typ),
+                });
+                self.function_body(&f.body);
+                self.leave();
+                typ
+            }
+            E::Range(x) => self.expr(&x.right),
+            E::List(items) => {
+                let ts = items.iter().map(|e| self.expr(e)).collect();
+                self.add_type(Type::Tuple(ts))
+            }
+            E::Ellipsis(_)
+            | E::TypeMap(_)
+            | E::TypeArray(_)
+            | E::TypeSlice(_)
+            | E::TypeFunction(_)
+            | E::TypeStruct(_)
+            | E::TypeChannel(_)
+            | E::TypeInterface(_) => self.type_expr(expr),
+        }
+    }
+
+    fn is_type_expression(&mut self, expression: &E) -> bool {
+        let occurrences = &self.occurrences;
+        let symbols = &self.symbols;
+        self.type_context.is_type(expression, |position| {
+            occurrences.get(&position).is_some_and(|occurrence| {
+                matches!(
+                    symbols[occurrence.symbol].kind,
+                    Kind::Type | Kind::TypeParameter
+                )
+            })
+        })
+    }
+
+    fn pointer_expression(&mut self, pos: usize, operand: &'a E) -> TypeId {
+        self.operators.insert(pos);
+        let typ = self.expr(operand);
+        if self.is_type_expression(operand) {
+            self.add_type(Type::Pointer(typ))
+        } else if let Type::Pointer(element) = self.types[self.underlying(typ)] {
+            element
+        } else {
+            0
+        }
+    }
+
+    fn call(&mut self, call: &'a ast::Call) -> TypeId {
+        if let Some(pos) = call.dots {
+            self.operators.insert(pos);
+        }
+        let function = self.expr(&call.func);
+        let conversion = self.is_type_expression(&call.func);
+        if let E::Ident(name) = call.func.as_ref()
+            && !self.occurrences.contains_key(&name.pos)
+        {
+            self.mark_fallback(name.pos, Kind::Function, 0);
+        }
+        if let E::Selector(sel) = call.func.as_ref()
+            && !self.occurrences.contains_key(&sel.sel.pos)
+        {
+            self.mark_fallback(sel.sel.pos, Kind::Function, 0);
+        }
+        let args: Vec<_> = call.args.iter().map(|e| self.expr(e)).collect();
+        if conversion {
+            return function;
+        }
+        let signature = self.base(function);
+        let signature = if let Type::Instance { base, .. } = &self.types[signature] {
+            self.base(*base)
+        } else {
+            signature
+        };
+        if let Type::Signature {
+            params,
+            variadic: true,
+            ..
+        } = &self.types[signature]
+            && let Some(index) = params.len().checked_sub(2)
+            && let Some(E::BasicLit(literal)) = call.args.get(index)
+            && literal.kind == LitKind::String
+            && let Some(ranges) = crate::format::ranges(&literal.value)
+        {
+            self.formats.insert(literal.pos, ranges);
+        }
+        if let E::Ident(name) = call.func.as_ref()
+            && let Some(id) = self.lookup(&name.name)
+        {
+            let symbol = &self.symbols[id];
+            if symbol.builtin {
+                let first = args.first().copied().unwrap_or(0);
+                return match symbol.name {
+                    "new" => self.add_type(Type::Pointer(first)),
+                    "make" | "append" => first,
+                    "len" | "cap" | "copy" => self.add_type(Type::Basic(NUMBER)),
+                    "complex" | "real" | "imag" | "min" | "max" => self.default_type(first),
+                    "recover" => self.add_type(Type::Basic(INTERFACE)),
+                    _ => 0,
+                };
+            }
+        }
+        let base = self.base(function);
+        match &self.types[base] {
+            Type::Named { .. } => function,
+            Type::Signature {
+                params,
+                results,
+                generics,
+                ..
+            } => {
+                let params = params.clone();
+                let results = results.clone();
+                let generics = generics.clone();
+                let generics: HashSet<_> = generics.into_iter().collect();
+                let mut substitutions = HashMap::new();
+                for (param, arg) in params.into_iter().zip(args) {
+                    let param = self.base(param);
+                    if generics.contains(&param) {
+                        substitutions.insert(param, self.default_type(arg));
+                    }
+                }
+                let results: Vec<_> = results
+                    .into_iter()
+                    .map(|t| self.substitute(t, &substitutions))
+                    .collect();
+                if results.len() == 1 {
+                    results[0]
+                } else {
+                    self.add_type(Type::Tuple(results))
+                }
+            }
+            Type::Instance { base, arguments } => {
+                let base = self.base(*base);
+                let arguments = arguments.clone();
+                if let Type::Signature {
+                    results, generics, ..
+                } = &self.types[base]
+                {
+                    let substitutions: HashMap<_, _> =
+                        generics.iter().copied().zip(arguments).collect();
+                    let results = results.clone();
+                    let results: Vec<_> = results
+                        .into_iter()
+                        .map(|t| self.substitute(t, &substitutions))
+                        .collect();
+                    if results.len() == 1 {
+                        results[0]
+                    } else {
+                        self.add_type(Type::Tuple(results))
+                    }
+                } else {
+                    function
+                }
+            }
+            _ => 0,
+        }
+    }
+
+    fn element_type(&self, typ: TypeId) -> TypeId {
+        match self.types[self.underlying(typ)] {
+            Type::Array(t) | Type::Slice(t) | Type::Channel(t) | Type::Map(_, t) => t,
+            _ => 0,
+        }
+    }
+
+    fn substitute(&mut self, typ: TypeId, substitutions: &HashMap<TypeId, TypeId>) -> TypeId {
+        substitution::apply(&mut self.types, &self.symbols, typ, substitutions)
+    }
+
+    fn literal(&mut self, value: &'a ast::LiteralValue, typ: TypeId) {
+        for item in &value.values {
+            if let Some(key) = &item.key {
+                if let ast::Element::Expr(E::Ident(name)) = key {
+                    if let Some((symbol, typ)) = self.member(typ, &name.name) {
+                        self.occurrences.insert(
+                            name.pos,
+                            Occurrence {
+                                symbol,
+                                typ: Some(typ),
+                                modifiers: 0,
+                            },
+                        );
+                    } else {
+                        self.expr_element(key, 0);
+                    }
+                } else {
+                    self.expr_element(key, 0);
+                }
+            }
+            self.expr_element(&item.val, self.element_type(typ));
+        }
+    }
+
+    fn expr_element(&mut self, e: &'a ast::Element, typ: TypeId) {
+        match e {
+            ast::Element::Expr(e) => {
+                self.expr(e);
+            }
+            ast::Element::LitValue(v) => self.literal(v, typ),
+        }
+    }
+
+    fn function_body(&mut self, body: &'a ast::BlockStmt) {
+        self.labels.push(HashMap::new());
+        self.collect_labels(&body.list);
+        for stmt in &body.list {
+            self.stmt(stmt);
+        }
+        self.labels.pop();
+    }
+
+    fn collect_labels(&mut self, statements: &'a [S]) {
+        for stmt in statements {
+            match stmt {
+                S::Label(x) => {
+                    let id = self.add_symbol(&x.name.name, Kind::Label, 0, 0);
+                    self.labels
+                        .last_mut()
+                        .expect("function label scope exists")
+                        .insert(&x.name.name, id);
+                    self.collect_labels(std::slice::from_ref(&x.stmt));
+                }
+                S::Block(x) => self.collect_labels(&x.list),
+                S::If(x) => {
+                    self.collect_labels(&x.body.list);
+                    if let Some(s) = &x.else_ {
+                        self.collect_labels(std::slice::from_ref(s));
+                    }
+                }
+                S::For(x) => self.collect_labels(&x.body.list),
+                S::Range(x) => self.collect_labels(&x.body.list),
+                S::Switch(x) => {
+                    for c in &x.block.body {
+                        self.collect_labels(&c.body);
+                    }
+                }
+                S::TypeSwitch(x) => {
+                    for c in &x.block.body {
+                        self.collect_labels(&c.body);
+                    }
+                }
+                S::Select(x) => {
+                    for c in &x.body.body {
+                        self.collect_labels(&c.body);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    fn block(&mut self, body: &'a ast::BlockStmt) {
+        self.enter(HashMap::new());
+        for stmt in &body.list {
+            self.stmt(stmt);
+        }
+        self.leave();
+    }
+
+    fn assignment(&mut self, stmt: &'a ast::AssignStmt) {
+        self.operators.insert(stmt.pos);
+        let mut types: Vec<_> = stmt.right.iter().map(|e| self.expr(e)).collect();
+        if types.len() == 1
+            && let Type::Tuple(tuple) = &self.types[types[0]]
+        {
+            types = tuple.clone();
+        }
+        if types.len() == 1
+            && stmt.left.len() == 2
+            && stmt.right.first().is_some_and(|e| {
+                matches!(e, E::TypeAssert(_) | E::Index(_))
+                    || matches!(e, E::Operation(x) if x.op == Operator::Arrow)
+            })
+        {
+            types.push(self.add_type(Type::Basic(BOOL)));
+        }
+        for (i, e) in stmt.left.iter().enumerate() {
+            if stmt.op == Operator::Define
+                && let E::Ident(name) = e
+            {
+                if let Some(id) = self
+                    .scopes
+                    .last()
+                    .and_then(|scope| scope.get(name.name.as_str()))
+                    .copied()
+                {
+                    self.mark(name, id, 0);
+                } else {
+                    let typ = self.default_type(types.get(i).copied().unwrap_or(0));
+                    self.define(name, Kind::Variable, typ, 0, true);
+                }
+            } else {
+                self.expr(e);
+            }
+        }
+    }
+
+    fn stmt(&mut self, stmt: &'a S) {
+        match stmt {
+            S::Block(body) => self.block(body),
+            S::Expr(x) => {
+                self.expr(&x.expr);
+            }
+            S::Assign(x) => self.assignment(x),
+            S::Return(x) => {
+                for expr in &x.ret {
+                    self.expr(expr);
+                }
+            }
+            S::IncDec(x) => {
+                self.operators.insert(x.pos);
+                self.expr(&x.expr);
+            }
+            S::Send(x) => {
+                self.operators.insert(x.pos);
+                self.expr(&x.chan);
+                self.expr(&x.value);
+            }
+            S::Go(x) => {
+                self.call(&x.call);
+            }
+            S::Defer(x) => {
+                self.call(&x.call);
+            }
+            S::If(x) => {
+                self.enter(HashMap::new());
+                if let Some(init) = &x.init {
+                    self.stmt(init);
+                }
+                self.expr(&x.cond);
+                self.block(&x.body);
+                if let Some(other) = &x.else_ {
+                    self.stmt(other);
+                }
+                self.leave();
+            }
+            S::For(x) => {
+                self.enter(HashMap::new());
+                if let Some(init) = &x.init {
+                    self.stmt(init);
+                }
+                if let Some(cond) = &x.cond {
+                    self.stmt(cond);
+                }
+                if let Some(post) = &x.post {
+                    self.stmt(post);
+                }
+                self.block(&x.body);
+                self.leave();
+            }
+            S::Range(x) => {
+                self.enter(HashMap::new());
+                let typ = self.expr(&x.expr);
+                let base = self.underlying(typ);
+                let numeric = self.add_type(Type::Basic(NUMBER));
+                let (key, value) = match self.types[base] {
+                    Type::Map(k, v) => (k, v),
+                    Type::Channel(t) => (t, 0),
+                    Type::Array(t) | Type::Slice(t) => (numeric, t),
+                    Type::Basic(STRING) | Type::Untyped(STRING) => (numeric, numeric),
+                    _ => (self.default_type(typ), 0),
+                };
+                if let Some((pos, _)) = x.op {
+                    self.suppressed_operators.insert(pos);
+                }
+                for (expr, typ) in [(x.key.as_ref(), key), (x.value.as_ref(), value)] {
+                    if let Some(expr) = expr {
+                        if x.op.is_some_and(|(_, op)| op == Operator::Define)
+                            && let E::Ident(name) = expr
+                        {
+                            self.define(name, Kind::Variable, typ, 0, true);
+                        } else {
+                            self.expr(expr);
+                        }
+                    }
+                }
+                self.block(&x.body);
+                self.leave();
+            }
+            S::Switch(x) => {
+                self.enter(HashMap::new());
+                if let Some(init) = &x.init {
+                    self.stmt(init);
+                }
+                if let Some(tag) = &x.tag {
+                    self.expr(tag);
+                }
+                for case in &x.block.body {
+                    for expr in &case.list {
+                        self.expr(expr);
+                    }
+                    self.enter(HashMap::new());
+                    for stmt in case.body.iter() {
+                        self.stmt(stmt);
+                    }
+                    self.leave();
+                }
+                self.leave();
+            }
+            S::TypeSwitch(x) => self.type_switch(x),
+            S::Select(x) => {
+                for clause in &x.body.body {
+                    self.enter(HashMap::new());
+                    if let Some(comm) = &clause.comm {
+                        self.stmt(comm);
+                    }
+                    for stmt in clause.body.iter() {
+                        self.stmt(stmt);
+                    }
+                    self.leave();
+                }
+            }
+            S::Label(x) => {
+                if let Some(id) = self
+                    .labels
+                    .last()
+                    .and_then(|m| m.get(x.name.name.as_str()))
+                    .copied()
+                {
+                    self.mark(&x.name, id, DEFINITION);
+                }
+                self.stmt(&x.stmt);
+            }
+            S::Branch(x) => {
+                if let Some(name) = &x.ident
+                    && let Some(id) = self
+                        .labels
+                        .last()
+                        .and_then(|m| m.get(name.name.as_str()))
+                        .copied()
+                {
+                    self.mark(name, id, 0);
+                }
+            }
+            S::Declaration(decl) => match decl {
+                ast::DeclStmt::Type(group) => {
+                    for spec in &group.specs {
+                        self.type_spec(spec, false);
+                    }
+                }
+                ast::DeclStmt::Variable(group) => {
+                    for spec in &group.specs {
+                        self.values(&spec.name, spec.typ.as_ref(), &spec.values, false, false);
+                    }
+                }
+                ast::DeclStmt::Const(group) => {
+                    let mut inherited = 0;
+                    for spec in &group.specs {
+                        let current =
+                            self.values(&spec.name, spec.typ.as_ref(), &spec.values, true, false);
+                        if !spec.values.is_empty() {
+                            inherited = current.unwrap_or(0);
+                        }
+                        if spec.values.is_empty() {
+                            for name in &spec.name {
+                                if let Some(id) = self.occurrences.get(&name.pos).map(|o| o.symbol)
+                                {
+                                    self.symbols[id].typ = inherited;
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            S::Empty(_) => {}
+        }
+    }
+
+    fn type_switch(&mut self, x: &'a ast::TypeSwitchStmt) {
+        self.enter(HashMap::new());
+        if let Some(init) = &x.init {
+            self.stmt(init);
+        }
+        let mut binding = None;
+        let mut source_type = 0;
+        if let Some(tag) = &x.tag {
+            if let S::Assign(assign) = tag.as_ref() {
+                self.operators.insert(assign.pos);
+                for expr in &assign.right {
+                    if let E::TypeAssert(assertion) = expr {
+                        source_type = self.expr(&assertion.left);
+                    } else {
+                        self.expr(expr);
+                    }
+                }
+                if let Some(E::Ident(name)) = assign.left.first() {
+                    binding = Some(name);
+                    let shadow = if self.lookup(&name.name).is_some() {
+                        SHADOWING
+                    } else {
+                        0
+                    };
+                    self.mark_fallback(name.pos, Kind::Variable, DEFINITION | shadow);
+                }
+            } else {
+                self.stmt(tag);
+            }
+        }
+        for clause in &x.block.body {
+            let types: Vec<_> = clause.list.iter().map(|e| self.type_expr(e)).collect();
+            let typ = if types.len() == 1
+                && !matches!(clause.list.first(), Some(E::Ident(id)) if id.name == "nil")
+            {
+                types[0]
+            } else {
+                source_type
+            };
+            self.enter(HashMap::new());
+            if let Some(name) = binding {
+                let id = self.add_symbol(&name.name, Kind::Variable, typ, 0);
+                self.bind(&name.name, id);
+            }
+            for stmt in clause.body.iter() {
+                self.stmt(stmt);
+            }
+            self.leave();
+        }
+        self.leave();
+    }
+
+    fn flags(&self, typ: TypeId, cache: &mut [Option<u32>], active: &mut HashSet<TypeId>) -> u32 {
+        let mut current = typ;
+        let mut path = Vec::new();
+        let flags = loop {
+            if let Some(flags) = cache[current] {
+                break flags;
+            }
+            if !active.insert(current) {
+                break 0;
+            }
+            path.push(current);
+            current = match &self.types[current] {
+                Type::Symbol(id) => self.symbols[*id].typ,
+                Type::Named { underlying, .. } => *underlying,
+                Type::Instance { base, .. } => *base,
+                Type::Basic(flags) => break *flags,
+                Type::Untyped(NUMBER) => break NUMBER,
+                Type::Pointer(_) => break POINTER,
+                Type::Array(_) => break ARRAY,
+                Type::Slice(_) => break SLICE,
+                Type::Map(_, _) => break MAP,
+                Type::Channel(_) => break CHAN,
+                Type::Struct(_) => break STRUCT,
+                Type::Interface(_) => break INTERFACE,
+                Type::Signature { .. } => break SIGNATURE,
+                _ => break 0,
+            };
+        };
+        for typ in path {
+            active.remove(&typ);
+            cache[typ] = Some(flags);
+        }
+        flags
+    }
+
+    fn finish(self) -> (Facts, TypeContext) {
+        let mut cache = vec![None; self.types.len()];
+        let mut active = HashSet::new();
+        let classifications: Vec<_> = self
+            .symbols
+            .iter()
+            .map(|symbol| Classification {
+                kind: symbol.kind,
+                modifiers: symbol.modifiers | self.flags(symbol.typ, &mut cache, &mut active),
+                builtin: symbol.builtin,
+            })
+            .collect();
+        let mut marks = HashMap::new();
+        for (pos, occurrence) in &self.occurrences {
+            let mut classification = classifications[occurrence.symbol];
+            if let Some(typ) = occurrence.typ {
+                classification.modifiers = self.symbols[occurrence.symbol].modifiers
+                    | self.flags(typ, &mut cache, &mut active);
+            }
+            classification.modifiers |= occurrence.modifiers;
+            marks.insert(*pos, classification);
+        }
+        let mut doc_links = HashMap::new();
+        if let Some(package) = self.scopes.get(1) {
+            for (&name, &symbol) in package {
+                if name.chars().next().is_some_and(char::is_uppercase) {
+                    doc_links.insert(name.to_owned(), vec![classifications[symbol]]);
+                }
+                if self.symbols[symbol].kind != Kind::Type {
+                    continue;
+                }
+                let typ = self.symbols[symbol].typ;
+                let underlying = self.underlying(typ);
+                let members = match &self.types[underlying] {
+                    Type::Struct(m) | Type::Interface(m) => Some(m),
+                    _ => None,
+                };
+                for (&member, &id) in members
+                    .into_iter()
+                    .flatten()
+                    .chain(self.methods.get(&typ).into_iter().flatten())
+                {
+                    doc_links.insert(
+                        format!("{name}.{member}"),
+                        vec![classifications[symbol], classifications[id]],
+                    );
+                }
+            }
+        }
+        if let Some(file) = self.scopes.get(2) {
+            for (&name, &symbol) in file {
+                let typ = self.base(self.symbols[symbol].typ);
+                if let Type::Namespace(members) = &self.types[typ] {
+                    for (&member, &id) in members {
+                        doc_links.insert(
+                            format!("{name}.{member}"),
+                            vec![classifications[symbol], classifications[id]],
+                        );
+                    }
+                }
+            }
+        }
+        marks.extend(self.fallback);
+        let facts = Facts {
+            marks,
+            doc_links,
+            import_strings: self.import_strings,
+            suppressed_operators: self.suppressed_operators,
+            operators: self.operators,
+            formats: self.formats,
+            import_names: self.import_names,
+        };
+        (facts, self.type_context)
+    }
+}
+
+fn embedded_ident(expr: &E) -> Option<&ast::Ident> {
+    match expr {
+        E::Ident(name) => Some(name),
+        E::Selector(x) => Some(&x.sel),
+        E::Star(x) => embedded_ident(&x.right),
+        E::TypePointer(x) => embedded_ident(&x.typ),
+        E::Index(x) => embedded_ident(&x.left),
+        E::IndexList(x) => embedded_ident(&x.left),
+        _ => None,
+    }
+}
+
+fn is_variadic(signature: &ast::FuncType) -> bool {
+    signature
+        .params
+        .list
+        .last()
+        .is_some_and(|field| matches!(field.typ, E::Ellipsis(_)))
+}
