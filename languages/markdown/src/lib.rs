@@ -1,13 +1,17 @@
 //! Native Markdown highlighting over the SWC Markdown parser.
 //!
 //! Zed captures and VS Code scope stacks are projections of the same structure.
-//! Markdown supplies no semantic tokens.
+//! Markdown supplies no semantic tokens. Opt-in collection reports borrowed
+//! fence bodies; the high-level dispatcher chooses and invokes child languages.
 
-use lumink_core::{Language, LanguageMetadata, Legend, Mode, SyntaxMode, TokenStreams};
+use lumink_core::{
+    Language, LanguageMetadata, LanguageOutput, Legend, Mode, SyntaxMode, TokenStreams,
+};
 
 use parser::{Dialect, ParseOptions};
 pub use swc_next_markdown_parser as parser;
 
+mod embedded;
 mod vscode;
 mod zed;
 
@@ -59,29 +63,45 @@ impl std::error::Error for MarkdownError {
     }
 }
 
-fn collect(source: &str, mode: Mode, syntax: SyntaxMode) -> Result<TokenStreams, MarkdownError> {
+fn collect(
+    source: &str,
+    mode: Mode,
+    syntax: SyntaxMode,
+    include_fences: bool,
+) -> Result<LanguageOutput<'_>, MarkdownError> {
     u32::try_from(source.len()).map_err(|_| MarkdownError::SourceTooLarge)?;
-    if mode == Mode::Standalone {
-        return Ok(TokenStreams::Standalone {
+    let mut output = LanguageOutput {
+        tokens: TokenStreams::Standalone {
             semantic: Vec::new(),
-        });
+        },
+        embedded: Vec::new(),
+    };
+    if mode == Mode::Standalone && !include_fences {
+        return Ok(output);
     }
+
     let options = ParseOptions {
         dialect: Dialect::Extended,
         ..ParseOptions::default()
     };
     let document = parser::parse_with_options(source, options);
-    let root = document.syntax();
-    Ok(match syntax {
-        SyntaxMode::Zed => TokenStreams::Combined {
-            captures: zed::project(source, &root),
-            semantic: Vec::new(),
-        },
-        SyntaxMode::Vscode => TokenStreams::Vscode {
-            syntax: vscode::project(source, &root).map_err(MarkdownError::Syntax)?,
-            semantic: Vec::new(),
-        },
-    })
+    if mode == Mode::Combined {
+        let root = document.syntax();
+        output.tokens = match syntax {
+            SyntaxMode::Zed => TokenStreams::Combined {
+                captures: zed::project(source, &root),
+                semantic: Vec::new(),
+            },
+            SyntaxMode::Vscode => TokenStreams::Vscode {
+                syntax: vscode::project(source, &root).map_err(MarkdownError::Syntax)?,
+                semantic: Vec::new(),
+            },
+        };
+    }
+    if include_fences {
+        embedded::collect(source, &document.blocks, &mut output.embedded);
+    }
+    Ok(output)
 }
 
 impl Language for Markdown {
@@ -92,10 +112,19 @@ impl Language for Markdown {
     }
 
     fn collect_tokens(&mut self, source: &str, mode: Mode) -> Result<TokenStreams, Self::Error> {
-        collect(source, mode, SyntaxMode::Zed)
+        collect(source, mode, SyntaxMode::Zed, false).map(|output| output.tokens)
     }
 
     fn collect_vscode_tokens(&mut self, source: &str) -> Option<Result<TokenStreams, Self::Error>> {
-        Some(collect(source, Mode::Combined, SyntaxMode::Vscode))
+        Some(collect(source, Mode::Combined, SyntaxMode::Vscode, false).map(|output| output.tokens))
+    }
+
+    fn collect_embedded_tokens<'source>(
+        &mut self,
+        source: &'source str,
+        mode: Mode,
+        syntax: SyntaxMode,
+    ) -> Option<Result<LanguageOutput<'source>, Self::Error>> {
+        Some(collect(source, mode, syntax, true))
     }
 }
