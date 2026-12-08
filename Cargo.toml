@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/*"]
+members = ["crates/*", "tests/support"]
 default-members = ["crates/*"]
 
 [workspace.package]
@@ -12,9 +12,13 @@ publish = false
 repository = "https://github.com/magic-akari/lumink"
 
 [workspace.dependencies]
+insta = { version = "1", default-features = false }
+serde_json = "1"
+sha2 = "0.11.3"
 lumink-core = { path = "crates/lumink-core", version = "0.0.0" }
 lumink-theme-compiler = { path = "crates/lumink-theme-compiler", version = "0.0.0", default-features = false }
 lumink-themes = { path = "crates/lumink-themes", version = "0.0.0" }
+lumink-test-support = { path = "tests/support" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
