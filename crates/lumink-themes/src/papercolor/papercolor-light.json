@@ -1,0 +1,79 @@
+{
+  "name": "PaperColor Light",
+  "document": {
+    "foreground": "#444444",
+    "background": "#eeeeee"
+  },
+  "syntax": {
+    "attribute": "#008700",
+    "boolean": {
+      "foreground": "#008700",
+      "bold": true
+    },
+    "comment": {
+      "foreground": "#878787",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#878787",
+      "italic": true
+    },
+    "constant": "#d75f00",
+    "constructor": {
+      "foreground": "#005faf",
+      "bold": true
+    },
+    "embedded": "#444444",
+    "emphasis": {
+      "italic": true
+    },
+    "emphasis.strong": {
+      "bold": true
+    },
+    "enum": {
+      "foreground": "#d70087",
+      "bold": true
+    },
+    "function": "#444444",
+    "hint": {
+      "foreground": "#00af5f",
+      "bold": true
+    },
+    "keyword": "#005faf",
+    "label": "#005faf",
+    "link_text": {
+      "foreground": "#005faf",
+      "italic": true
+    },
+    "link_uri": "#005faf",
+    "number": "#d75f00",
+    "operator": "#0087af",
+    "predictive": {
+      "foreground": "#878787",
+      "italic": true
+    },
+    "preproc": "#005faf",
+    "primary": "#444444",
+    "property": "#444444",
+    "punctuation": "#0087af",
+    "punctuation.bracket": "#0087af",
+    "punctuation.delimiter": "#0087af",
+    "punctuation.list_marker": "#0087af",
+    "punctuation.special": "#0087af",
+    "string": "#5f8700",
+    "string.escape": "#0087af",
+    "string.regex": "#5f8700",
+    "string.special": "#8700af",
+    "string.special.symbol": "#af0000",
+    "tag": "#008700",
+    "text.literal": "#5f8700",
+    "title": "#878787",
+    "type": {
+      "foreground": "#d70087",
+      "bold": true
+    },
+    "variable": "#005f87",
+    "variable.special": "#8700af",
+    "variant": "#008700"
+  }
+}

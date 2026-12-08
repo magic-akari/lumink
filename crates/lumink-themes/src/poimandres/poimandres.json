@@ -1,0 +1,137 @@
+{
+  "name": "Poimandres",
+  "document": {
+    "foreground": "#a6accd",
+    "background": "#1b1e28"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#91b4d5",
+      "italic": true
+    },
+    "boolean": "#d0679d",
+    "comment": {
+      "foreground": "#767c9db0",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#767c9db0",
+      "italic": true
+    },
+    "comment.documentation": {
+      "foreground": "#767c9db0",
+      "italic": true
+    },
+    "comment.error": {
+      "foreground": "#d0679d",
+      "italic": true
+    },
+    "comment.warning": {
+      "foreground": "#fffac2",
+      "italic": true
+    },
+    "constant": "#5de4c7",
+    "constant.builtin": "#d0679d",
+    "constant.macro": "#5de4c7",
+    "constructor": "#add7ff",
+    "diff.minus": "#d0679d",
+    "diff.plus": "#5fb3a1",
+    "embedded": "#e4f0fb",
+    "emphasis": {
+      "foreground": "#7390aa",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#7390aa",
+      "bold": true
+    },
+    "enum": "#fffac2",
+    "error": "#d0679d",
+    "function": "#add7ff",
+    "function.builtin": "#add7ff",
+    "function.call": "#e4f0fbd0",
+    "function.macro": {
+      "foreground": "#42675a",
+      "italic": true
+    },
+    "function.method": {
+      "foreground": "#91b4d5",
+      "italic": true
+    },
+    "function.method.call": {
+      "foreground": "#91b4d5",
+      "italic": true
+    },
+    "hint": "#7390aa",
+    "keyword": "#a6accd",
+    "keyword.conditional": "#5de4c7",
+    "keyword.directive": "#5de4c7",
+    "keyword.function": "#5de4c7",
+    "keyword.import": "#5de4c7",
+    "keyword.modifier": "#5de4c7",
+    "keyword.operator": "#91b4d5",
+    "keyword.repeat": "#5de4c7",
+    "keyword.return": "#5de4c7",
+    "keyword.type": "#91b4d5",
+    "label": "#add7ff",
+    "link_text": "#add7ff",
+    "link_uri": "#5de4c7",
+    "module": "#add7ff",
+    "namespace": "#add7ff",
+    "number": "#5de4c7",
+    "number.float": "#5de4c7",
+    "operator": "#91b4d5",
+    "predictive": "#7390aa",
+    "preproc": {
+      "foreground": "#42675a",
+      "italic": true
+    },
+    "primary": "#e4f0fb",
+    "property": "#e4f0fb",
+    "punctuation": "#a6accd",
+    "punctuation.bracket": "#a6accd",
+    "punctuation.delimiter": "#a6accd",
+    "punctuation.list_marker": "#e4f0fb",
+    "punctuation.special": {
+      "foreground": "#5de4c7",
+      "italic": true
+    },
+    "string": "#5de4c7",
+    "string.escape": "#5fb3a1",
+    "string.regex": "#5fb3a1",
+    "string.regexp": "#5fb3a1",
+    "string.special": "#5fb3a1",
+    "string.special.symbol": "#5de4c7",
+    "tag": "#5de4c7",
+    "tag.attribute": {
+      "foreground": "#91b4d5",
+      "italic": true
+    },
+    "tag.delimiter": "#a6accd",
+    "tag.doctype": "#767c9d",
+    "text.literal": {
+      "foreground": "#add7ff",
+      "italic": true
+    },
+    "title": {
+      "foreground": "#e4f0fb",
+      "bold": true
+    },
+    "type": "#a6accd",
+    "type.builtin": "#91b4d5",
+    "type.definition": "#add7ff",
+    "variable": "#e4f0fb",
+    "variable.builtin": {
+      "foreground": "#add7ff",
+      "italic": true
+    },
+    "variable.member": "#e4f0fb",
+    "variable.parameter": "#e4f0fb",
+    "variable.special": {
+      "foreground": "#add7ff",
+      "italic": true
+    },
+    "variant": "#5de4c7",
+    "warning": "#fffac2"
+  }
+}

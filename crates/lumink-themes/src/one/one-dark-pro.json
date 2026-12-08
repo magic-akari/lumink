@@ -1,0 +1,56 @@
+{
+  "name": "One Dark Pro",
+  "document": {
+    "foreground": "#abb2bf",
+    "background": "#282c34"
+  },
+  "syntax": {
+    "attribute": "#d19a66",
+    "boolean": "#d19a66",
+    "comment": "#7f838c",
+    "comment.doc": "#7f848e",
+    "constant": "#d19a66",
+    "constructor": "#e06c75",
+    "embedded": "#abb2bf",
+    "emphasis": "#c678dd",
+    "enum": "#56b6c2",
+    "function": "#61afef",
+    "keyword": "#c678dd",
+    "keyword.operator": "#c678dd",
+    "link_text": "#61afef",
+    "link_uri": "#61afef",
+    "number": "#d19a66",
+    "operator": "#abb2bf",
+    "predictive": {
+      "foreground": "#4d5970",
+      "italic": true
+    },
+    "property": "#e06c75",
+    "punctuation": "#abb2bf",
+    "punctuation.list_marker": "#d07277",
+    "string": "#98c379",
+    "string.escape": "#56b6c2",
+    "string.regex": "#e06c75",
+    "string.special": "#e06c75",
+    "string.special.symbol": "#e06c75",
+    "tag": "#e06c75",
+    "text.literal": "#98c379",
+    "title": "#d07277",
+    "type": "#e5c07b",
+    "variable": "#e06c75",
+    "variable.special": "#e5c07b",
+    "variant": "#61afef"
+  },
+  "semantic": {
+    "annotation:dart": "#d19a66",
+    "enumMember": "#56b6c2",
+    "macro": "#d19a66",
+    "memberOperatorOverload": "#c678dd",
+    "parameter.label:dart": "#abb2bf",
+    "property:dart": "#d19a66",
+    "tomlArrayKey": "#e5c07b",
+    "variable:dart": "#d19a66",
+    "variable.constant": "#d19a66",
+    "variable.defaultLibrary": "#e5c07b"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Flexoki Light",
+  "document": {
+    "foreground": "#100f0f",
+    "background": "#fffcf0"
+  },
+  "syntax": {
+    "attribute": "#205ea6",
+    "boolean": "#ad8301",
+    "comment": "#b7b5ac",
+    "comment.doc": "#b7b5ac",
+    "constant": "#bc5215",
+    "constructor": "#205ea6",
+    "emphasis": {
+      "foreground": "#24837b",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#24837b",
+      "bold": true
+    },
+    "enum": "#ad8301",
+    "function": "#bc5215",
+    "hint": "#b7b5ac",
+    "keyword": "#66800b",
+    "label": "#205ea6",
+    "link_text": "#24837b",
+    "link_uri": "#24837b",
+    "number": "#5e409d",
+    "operator": "#6f6e69",
+    "predictive": "#b7b5ac",
+    "preproc": "#a02f6f",
+    "primary": "#24837b",
+    "property": "#bc5215",
+    "punctuation": "#6f6e69",
+    "punctuation.bracket": "#6f6e69",
+    "punctuation.delimiter": "#6f6e69",
+    "punctuation.list_marker": "#6f6e69",
+    "punctuation.special": "#6f6e69",
+    "string": "#24837b",
+    "string.escape": "#24837b",
+    "string.regex": "#24837b",
+    "string.special": "#24837b",
+    "string.special.symbol": "#24837b",
+    "tag": "#205ea6",
+    "tag.doctype": "#205ea6",
+    "text.literal": "#24837b",
+    "title": "#ad8301",
+    "type": "#ad8301",
+    "variable": "#205ea6",
+    "variable.special": "#205ea6",
+    "variant": "#24837b"
+  }
+}

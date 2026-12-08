@@ -1,0 +1,86 @@
+{
+  "name": "Gruvbox Light Soft",
+  "document": {
+    "foreground": "#3c3836",
+    "background": "#f2e5bc"
+  },
+  "syntax": {
+    "attribute": "#0b6678",
+    "boolean": "#8f3e71",
+    "comment": "#7c6f64",
+    "comment.doc": "#5d544e",
+    "constant": "#b57613",
+    "constructor": "#0b6678",
+    "diff.minus": "#9d0006",
+    "diff.plus": "#79740e",
+    "embedded": "#427b58",
+    "emphasis": "#0b6678",
+    "emphasis.strong": {
+      "foreground": "#0b6678",
+      "bold": true
+    },
+    "enum": "#af3a02",
+    "function": "#79740e",
+    "function.builtin": "#9d0006",
+    "hint": "#677562",
+    "keyword": "#9d0006",
+    "label": "#0b6678",
+    "link_text": {
+      "foreground": "#427b58",
+      "italic": true
+    },
+    "link_uri": "#8f3e71",
+    "namespace": "#066578",
+    "number": "#8f3e71",
+    "operator": "#427b58",
+    "predictive": {
+      "foreground": "#7c9780",
+      "italic": true
+    },
+    "preproc": "#9d0006",
+    "primary": "#282828",
+    "property": "#282828",
+    "punctuation": "#3c3836",
+    "punctuation.bracket": "#665c54",
+    "punctuation.delimiter": "#413d3a",
+    "punctuation.list_marker": "#282828",
+    "punctuation.markup": "#066578",
+    "punctuation.special": "#413d3a",
+    "selector": "#b57613",
+    "selector.pseudo": "#0b6678",
+    "string": "#79740e",
+    "string.escape": "#5d544e",
+    "string.regex": "#af3a02",
+    "string.special": "#8f3e71",
+    "string.special.symbol": "#427b58",
+    "tag": "#427b58",
+    "text.literal": "#066578",
+    "title": {
+      "foreground": "#79740e",
+      "bold": true
+    },
+    "type": "#b57613",
+    "variable": "#282828",
+    "variable.parameter": "#282828",
+    "variable.special": "#066578",
+    "variant": "#0b6678"
+  },
+  "semantic": {
+    "constant.builtin": "#8f3f71",
+    "property": "#076678",
+    "property:python": "#3c3836",
+    "parameter": "#076678",
+    "variable": "#3c3836",
+    "function": "#427b58",
+    "function.builtin": "#af3a03",
+    "method": "#427b58",
+    "component": "#af3a03",
+    "namespace:python": "#d79921",
+    "keyword:csharp": "#af3a03",
+    "controlKeyword:csharp": "#9d0006",
+    "method:csharp": "#79740e",
+    "extensionMethod:csharp": "#79740e",
+    "namespace:csharp": "#79740e",
+    "variable:csharp": "#427b58"
+  }
+}

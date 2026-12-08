@@ -1,0 +1,64 @@
+{
+  "name": "Plastic",
+  "document": {
+    "foreground": "#a9b2c3",
+    "background": "#21252b"
+  },
+  "syntax": {
+    "attribute": "#d19a66",
+    "boolean": "#56b6c2",
+    "comment": "#5f6672",
+    "comment.doc": "#5f6672",
+    "constant": "#56b6c2",
+    "constructor": "#61afef",
+    "embedded": "#a9b2c3",
+    "emphasis": "#e06c75",
+    "emphasis.strong": {
+      "foreground": "#d19a66",
+      "bold": true
+    },
+    "enum": "#e5c07b",
+    "function": "#b57edc",
+    "hint": "#5f6672",
+    "keyword": "#e06c75",
+    "label": "#e5c07b",
+    "link_text": {
+      "foreground": "#61afef",
+      "italic": false
+    },
+    "link_uri": "#56b6c2",
+    "namespace": "#61afef",
+    "number": "#56b6c2",
+    "operator": "#a9b2c3",
+    "predictive": {
+      "foreground": "#5f6672",
+      "italic": true
+    },
+    "preproc": "#e06c75",
+    "primary": "#a9b2c3",
+    "property": "#c6ccd7",
+    "punctuation": "#a9b2c3",
+    "punctuation.bracket": "#a9b2c3",
+    "punctuation.delimiter": "#a9b2c3",
+    "punctuation.list_marker": "#e06c75",
+    "punctuation.markup": "#e06c75",
+    "punctuation.special": "#e06c75",
+    "selector": "#e5c07b",
+    "selector.pseudo": "#61afef",
+    "string": "#98c379",
+    "string.escape": "#56b6c2",
+    "string.regex": "#56b6c2",
+    "string.special": "#d19a66",
+    "string.special.symbol": "#d19a66",
+    "tag": "#e5c07b",
+    "text.literal": "#98c379",
+    "title": {
+      "foreground": "#e5c07b",
+      "bold": false
+    },
+    "type": "#e5c07b",
+    "variable": "#c6ccd7",
+    "variable.special": "#e06c75",
+    "variant": "#61afef"
+  }
+}

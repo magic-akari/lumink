@@ -1,0 +1,72 @@
+{
+  "name": "GitHub Light Default",
+  "document": {
+    "foreground": "#1f2328",
+    "background": "#ffffff"
+  },
+  "syntax": {
+    "attribute": "#0550ae",
+    "boolean": "#0550ae",
+    "comment": "#59636e",
+    "comment.doc": "#59636e",
+    "constant": "#0550ae",
+    "constructor": "#cf222e",
+    "embedded": "#cf222e",
+    "emphasis": {
+      "italic": true
+    },
+    "emphasis.strong": {
+      "bold": true
+    },
+    "enum": "#953800",
+    "function": "#8250df",
+    "function.method": "#8250df",
+    "function.special.definition": "#8250df",
+    "hint": {
+      "foreground": "#59636e",
+      "bold": true
+    },
+    "keyword": "#cf222e",
+    "keyword.operator": "#cf222e",
+    "label": "#0550ae",
+    "link_text": {
+      "foreground": "#0a3069",
+      "italic": true
+    },
+    "link_uri": "#0550ae",
+    "number": "#0550ae",
+    "operator": "#cf222e",
+    "predictive": {
+      "foreground": "#59636e",
+      "italic": true
+    },
+    "preproc": "#cf222e",
+    "primary": "#1f2328",
+    "property": "#1f2328",
+    "property.json_key": "#116329",
+    "punctuation": "#cf222e",
+    "punctuation.bracket": "#1f2328",
+    "punctuation.delimiter": "#1f2328",
+    "punctuation.delimiter.jsx": "#cf222e",
+    "punctuation.list_marker": "#953800",
+    "punctuation.special": "#cf222e",
+    "string": "#0a3069",
+    "string.escape": "#cf222e",
+    "string.regex": "#0a3069",
+    "string.special": "#0550ae",
+    "string.special.symbol": "#0550ae",
+    "tag": "#116329",
+    "text.literal": "#0550ae",
+    "title": {
+      "foreground": "#0550ae",
+      "bold": true
+    },
+    "type": "#953800",
+    "type.builtin": "#0550ae",
+    "variable": "#1f2328",
+    "variable.builtin": "#0550ae",
+    "variable.parameter": "#953800",
+    "variable.special": "#0550ae",
+    "variant": "#953800"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "Serendipity Midnight",
+  "document": {
+    "foreground": "#dee0ef",
+    "background": "#151726"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "boolean": "#f8d2c9",
+    "comment": {
+      "foreground": "#6b6d7c",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#6b6d7c",
+      "italic": true
+    },
+    "constant": "#5ba2d0",
+    "constructor": "#94b8ff",
+    "embedded": "#dee0ef",
+    "emphasis": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#dee0ef",
+      "italic": false
+    },
+    "enum": "#94b8ff",
+    "function": {
+      "foreground": "#f8d2c9",
+      "italic": true
+    },
+    "function.method": {
+      "foreground": "#f8d2c9",
+      "italic": true
+    },
+    "hint": {
+      "foreground": "#94b8ff",
+      "background": "#232534"
+    },
+    "keyword": "#5ba2d0",
+    "label": "#5ba2d0",
+    "lifetime": "#94b8ff",
+    "link_text": {
+      "foreground": "#f8d2c9",
+      "italic": true
+    },
+    "link_uri": "#a78bfa",
+    "number": "#f8d2c9",
+    "operator": "#5ba2d0",
+    "predictive": "#56586a",
+    "preproc": "#5ba2d0",
+    "primary": "#dee0ef",
+    "property": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "punctuation": "#8d8f9e",
+    "punctuation.bracket": "#8d8f9e",
+    "punctuation.delimiter": "#8d8f9e",
+    "punctuation.list_marker": "#5ba2d0",
+    "punctuation.special": "#5ba2d0",
+    "string": "#a78bfa",
+    "string.escape": "#f8d2c9",
+    "string.regex": "#a78bfa",
+    "string.special": "#5ba2d0",
+    "string.special.symbol": "#5ba2d0",
+    "tag": "#94b8ff",
+    "text.literal": "#a78bfa",
+    "title": {
+      "foreground": "#ee8679",
+      "italic": false
+    },
+    "type": "#94b8ff",
+    "variable": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "variable.parameter": {
+      "foreground": "#9ccfd8",
+      "italic": true
+    },
+    "variable.special": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "variant": "#94b8ff"
+  }
+}

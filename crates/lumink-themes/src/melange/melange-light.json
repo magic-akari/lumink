@@ -1,0 +1,47 @@
+{
+  "name": "Melange Light",
+  "document": {
+    "foreground": "#423324",
+    "background": "#f1f1f1"
+  },
+  "syntax": {
+    "attribute": "#739797",
+    "boolean": "#6e9b72",
+    "comment": "#9d8576",
+    "comment.doc": "#9d8576",
+    "constant": "#be79bb",
+    "constructor": "#a06d00",
+    "embedded": "#c77b8b",
+    "emphasis": {
+      "foreground": "#54433a",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#54433a",
+      "bold": true
+    },
+    "function": "#a06d00",
+    "keyword": "#3a684a",
+    "link_text": "#465aa4",
+    "link_uri": "#465aa4",
+    "number": "#904180",
+    "operator": "#bf0021",
+    "preproc": "#3a684a",
+    "property": "#54433a",
+    "punctuation": "#cca478",
+    "punctuation.bracket": "#cca478",
+    "punctuation.delimiter": "#c77b8b",
+    "punctuation.list_marker": "#cca478",
+    "punctuation.special": "#cca478",
+    "string": "#465aa4",
+    "string.escape": "#7892bd",
+    "string.regex": "#465aa4",
+    "string.special": "#3d6568",
+    "string.special.symbol": "#3d6568",
+    "tag": "#bc5c00",
+    "text.literal": "#465aa4",
+    "type": "#739797",
+    "variable": "#54433a",
+    "variable.special": "#bc5c00"
+  }
+}

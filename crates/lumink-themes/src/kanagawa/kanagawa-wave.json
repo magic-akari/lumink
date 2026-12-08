@@ -1,0 +1,103 @@
+{
+  "name": "Kanagawa Wave",
+  "document": {
+    "foreground": "#dcd7ba",
+    "background": "#1f1f28"
+  },
+  "syntax": {
+    "attribute": "#dca561",
+    "boolean": "#ff9e3b",
+    "comment": {
+      "foreground": "#727169",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#727169",
+      "italic": true
+    },
+    "constant": "#ffa066",
+    "constructor": "#7e9cd8",
+    "embedded": "#e82424",
+    "emphasis": {
+      "foreground": "#e82424",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#e82424",
+      "bold": true
+    },
+    "enum": {
+      "foreground": "#6a9589",
+      "bold": true
+    },
+    "function": {
+      "foreground": "#7e9cd8",
+      "italic": true
+    },
+    "hint": {
+      "foreground": "#6a9589",
+      "italic": true
+    },
+    "keyword": "#957fb8",
+    "link_text": "#7e9cd8",
+    "link_uri": "#7e9cd8",
+    "number": "#d27e99",
+    "operator": "#c0a36e",
+    "predictive": "#4f4f66",
+    "predoc": "#e82424",
+    "primary": "#e46876",
+    "property": "#7e9cd8",
+    "punctuation": "#6a9589",
+    "punctuation.bracket": "#6a9589",
+    "punctuation.delimiter": "#4f4f66",
+    "punctuation.list_marker": "#6a9589",
+    "punctuation.special": "#6a9589",
+    "punctuation.special.symbol": "#e82424",
+    "string": "#98bb6c",
+    "string.escape": "#e46876",
+    "string.regex": "#e46876",
+    "string.special": "#e46876",
+    "string.special.symbol": "#ff5d62",
+    "tag": "#7e9cd8",
+    "text.literal": "#98bb6c",
+    "title": {
+      "foreground": "#dcd7ba",
+      "bold": true
+    },
+    "type": "#6a9589",
+    "type.interface": "#6a9589",
+    "type.super": "#6a9589",
+    "variable": "#dcd7ba",
+    "variable.member": "#dcd7ba",
+    "variable.parameter": {
+      "foreground": "#b8b4d0",
+      "italic": true
+    },
+    "variable.special": {
+      "foreground": "#957fb8",
+      "italic": true
+    },
+    "variant": "#e82424"
+  },
+  "semantic": {
+    "parameter": "#b8b4d0",
+    "variable": "#dcd7ba",
+    "arithmetic": "#c0a36e",
+    "method": "#7fb4ca",
+    "function": "#7e9cd8",
+    "operator": "#c0a36e",
+    "parameter.declaration": "#b8b4d0",
+    "parameter.definition": "#b8b4d0",
+    "variable.readonly": "#dcd7ba",
+    "variable.readonly.local": "#dcd7ba",
+    "variable.readonly.defaultLibrary": "#dcd7ba",
+    "macro": "#e46876",
+    "keyword.controlFlow": {
+      "foreground": "#957fb8",
+      "bold": true,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Rosé Pine Moon",
+  "document": {
+    "foreground": "#e0def4",
+    "background": "#232136"
+  },
+  "syntax": {
+    "attribute": "#c4a7e7",
+    "boolean": "#ea9a97",
+    "comment": {
+      "foreground": "#6e6a86",
+      "italic": true
+    },
+    "comment.doc": "#908caa",
+    "constant": "#f6c177",
+    "constructor": "#9ccfd8",
+    "embedded": "#e0def4",
+    "emphasis": {
+      "foreground": "#c4a7e7",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#9ccfd8",
+      "bold": true
+    },
+    "enum": "#3e8fb0",
+    "function": "#ea9a97",
+    "hint": "#c4a7e7",
+    "keyword": "#3e8fb0",
+    "label": "#9ccfd8",
+    "link_text": "#c4a7e7",
+    "link_uri": "#3e8fb0",
+    "number": "#f6c177",
+    "operator": "#908caa",
+    "predictive": "#908caa",
+    "preproc": "#f6c177",
+    "primary": "#c4a7e7",
+    "property": "#9ccfd8",
+    "punctuation": "#908caa",
+    "punctuation.bracket": "#908caa",
+    "punctuation.delimiter": "#908caa",
+    "punctuation.list_marker": {
+      "foreground": "#908caa",
+      "bold": true
+    },
+    "punctuation.special": "#908caa",
+    "string": "#f6c177",
+    "string.escape": "#3e8fb0",
+    "string.regex": "#c4a7e7",
+    "string.special": "#3e8fb0",
+    "string.special.symbol": "#3e8fb0",
+    "tag": "#9ccfd8",
+    "text.literal": "#f6c177",
+    "title": {
+      "foreground": "#eb6f92",
+      "bold": true
+    },
+    "type": "#9ccfd8",
+    "variable": "#e0def4",
+    "variable.special": "#eb6f92",
+    "variant": "#ea9a97"
+  }
+}

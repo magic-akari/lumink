@@ -1,0 +1,45 @@
+{
+  "name": "Material Theme Lighter",
+  "document": {
+    "foreground": "#90a4ae",
+    "background": "#fafafa"
+  },
+  "syntax": {
+    "attribute": "#9c3eda",
+    "comment": {
+      "foreground": "#90a4ae",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#90a4ae",
+      "italic": true
+    },
+    "constructor": "#e53935",
+    "emphasis": {
+      "foreground": "#e53935",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#e53935",
+      "bold": true
+    },
+    "function": "#6182b8",
+    "keyword": {
+      "foreground": "#39adb5",
+      "italic": true
+    },
+    "number": "#f76d47",
+    "punctuation": "#39adb5",
+    "punctuation.bracket": "#39adb5",
+    "punctuation.delimiter": "#39adb5",
+    "punctuation.list_marker": "#39adb5",
+    "punctuation.special": "#39adb5",
+    "string": "#91b859",
+    "string.escape": "#91b859",
+    "string.regex": "#91b859",
+    "string.special": "#91b859",
+    "string.special.symbol": "#91b859",
+    "tag": "#e53935",
+    "text.literal": "#91b859"
+  }
+}

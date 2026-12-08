@@ -1,0 +1,50 @@
+{
+  "name": "Sonokai Atlantis",
+  "document": {
+    "foreground": "#e1e3e4",
+    "background": "#2a2f38"
+  },
+  "syntax": {
+    "boolean": "#ba9cf3",
+    "comment": {
+      "foreground": "#828a9a",
+      "italic": true
+    },
+    "constant": "#ba9cf3",
+    "constant.builtin": "#ba9cf3",
+    "function": "#9dd274",
+    "function.builtin": "#9dd274",
+    "function.method": "#9dd274",
+    "keyword": "#ff6578",
+    "keyword.control": "#ff6578",
+    "keyword.modifier": "#ff6578",
+    "keyword.operator": "#ff6578",
+    "number": "#ba9cf3",
+    "property": "#e1e3e4",
+    "punctuation": "#828a9a",
+    "punctuation.bracket": "#828a9a",
+    "punctuation.delimiter": "#828a9a",
+    "string": "#eacb64",
+    "string.escape": "#ba9cf3",
+    "string.regexp": "#eacb64",
+    "tag": "#ff6578",
+    "tag.attribute": {
+      "foreground": "#72cce8",
+      "italic": true
+    },
+    "type": {
+      "foreground": "#72cce8",
+      "italic": true
+    },
+    "type.builtin": {
+      "foreground": "#72cce8",
+      "italic": true
+    },
+    "variable": "#e1e3e4",
+    "variable.builtin": "#ff6578",
+    "variable.parameter": {
+      "foreground": "#f69c5e",
+      "italic": true
+    }
+  }
+}

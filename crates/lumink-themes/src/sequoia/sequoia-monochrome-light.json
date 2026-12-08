@@ -1,0 +1,31 @@
+{
+  "name": "Sequoia Monochrome Light",
+  "document": {
+    "foreground": "#282930",
+    "background": "#edeef2"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#525666",
+      "italic": true
+    },
+    "comment": {
+      "foreground": "#9da2ad",
+      "italic": true
+    },
+    "constant": "#2e3038",
+    "function": {
+      "foreground": "#525666",
+      "italic": true
+    },
+    "keyword": "#2e3038",
+    "punctuation": "#42434e",
+    "string": "#50535e",
+    "tag": "#5f6370",
+    "type": "#5f6370",
+    "variable": {
+      "foreground": "#454752",
+      "italic": true
+    }
+  }
+}

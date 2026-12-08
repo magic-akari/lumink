@@ -1,0 +1,137 @@
+{
+  "name": "Poimandres White",
+  "document": {
+    "foreground": "#969cbd",
+    "background": "#fefeff"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#91b4d5",
+      "italic": true
+    },
+    "boolean": "#ff2090",
+    "comment": {
+      "foreground": "#969cbdb0",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#969cbdb0",
+      "italic": true
+    },
+    "comment.documentation": {
+      "foreground": "#969cbdb0",
+      "italic": true
+    },
+    "comment.error": {
+      "foreground": "#ff2090",
+      "italic": true
+    },
+    "comment.warning": {
+      "foreground": "#ffd467",
+      "italic": true
+    },
+    "constant": "#01dab2",
+    "constant.builtin": "#ff2090",
+    "constant.macro": "#01dab2",
+    "constructor": "#eb8394",
+    "diff.minus": "#ff2090",
+    "diff.plus": "#62aa9b",
+    "embedded": "#3b3e48",
+    "emphasis": {
+      "foreground": "#7390aa",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#7390aa",
+      "bold": true
+    },
+    "enum": "#ffd467",
+    "error": "#ff2090",
+    "function": "#eb8394",
+    "function.builtin": "#eb8394",
+    "function.call": "#cf9b9a",
+    "function.macro": {
+      "foreground": "#42675a",
+      "italic": true
+    },
+    "function.method": {
+      "foreground": "#91b4d5",
+      "italic": true
+    },
+    "function.method.call": {
+      "foreground": "#91b4d5",
+      "italic": true
+    },
+    "hint": "#7390aa",
+    "keyword": "#969cbd",
+    "keyword.conditional": "#01dab2",
+    "keyword.directive": "#01dab2",
+    "keyword.function": "#01dab2",
+    "keyword.import": "#01dab2",
+    "keyword.modifier": "#01dab2",
+    "keyword.operator": "#0ebfff",
+    "keyword.repeat": "#01dab2",
+    "keyword.return": "#01dab2",
+    "keyword.type": "#0ebfff",
+    "label": "#0ebfff",
+    "link_text": "#0ebfff",
+    "link_uri": "#01dab2",
+    "module": "#0ebfff",
+    "namespace": "#0ebfff",
+    "number": "#01dab2",
+    "number.float": "#01dab2",
+    "operator": "#0ebfff",
+    "predictive": "#7390aa",
+    "preproc": {
+      "foreground": "#42675a",
+      "italic": true
+    },
+    "primary": "#3b3e48",
+    "property": "#3b3e48",
+    "punctuation": "#969cbd",
+    "punctuation.bracket": "#969cbd",
+    "punctuation.delimiter": "#969cbd",
+    "punctuation.list_marker": "#3b3e48",
+    "punctuation.special": {
+      "foreground": "#01dab2",
+      "italic": true
+    },
+    "string": "#01dab2",
+    "string.escape": "#62aa9b",
+    "string.regex": "#62aa9b",
+    "string.regexp": "#62aa9b",
+    "string.special": "#62aa9b",
+    "string.special.symbol": "#01dab2",
+    "tag": "#cf9b9a",
+    "tag.attribute": {
+      "foreground": "#62aa9b",
+      "italic": true
+    },
+    "tag.delimiter": "#969cbd",
+    "tag.doctype": "#969cbd",
+    "text.literal": {
+      "foreground": "#0ebfff",
+      "italic": true
+    },
+    "title": {
+      "foreground": "#3b3e48",
+      "bold": true
+    },
+    "type": "#969cbd",
+    "type.builtin": "#0ebfff",
+    "type.definition": "#0ebfff",
+    "variable": "#3b3e48",
+    "variable.builtin": {
+      "foreground": "#eb8394",
+      "italic": true
+    },
+    "variable.member": "#3b3e48",
+    "variable.parameter": "#3b3e48",
+    "variable.special": {
+      "foreground": "#eb8394",
+      "italic": true
+    },
+    "variant": "#eb8394",
+    "warning": "#ffd467"
+  }
+}

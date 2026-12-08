@@ -1,0 +1,86 @@
+{
+  "name": "Serendipity Midnight Electric",
+  "document": {
+    "foreground": "#acb9d9",
+    "background": "#0a0e15"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#acb9d9",
+      "italic": true
+    },
+    "boolean": "#f29e74",
+    "comment": {
+      "foreground": "#5c6773",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#5c6773",
+      "italic": true
+    },
+    "constant": "#f29e74",
+    "constructor": "#73d0ff",
+    "embedded": "#acb9d9",
+    "emphasis": {
+      "foreground": "#acb9d9",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#f28779",
+      "italic": false
+    },
+    "enum": "#73d0ff",
+    "function": {
+      "foreground": "#9df0f0",
+      "italic": true
+    },
+    "function.method": {
+      "foreground": "#9df0f0",
+      "italic": true
+    },
+    "hint": {
+      "foreground": "#73d0ff",
+      "background": "#1c2230"
+    },
+    "keyword": "#9e81c9",
+    "label": "#9e81c9",
+    "lifetime": "#73d0ff",
+    "link_text": {
+      "foreground": "#78a9ff",
+      "italic": true
+    },
+    "link_uri": "#78a9ff",
+    "number": "#f29e74",
+    "operator": "#9e81c9",
+    "predictive": "#525a69",
+    "preproc": "#9e81c9",
+    "primary": "#acb9d9",
+    "property": "#f28779",
+    "punctuation": "#acb9d9",
+    "punctuation.bracket": "#acb9d9",
+    "punctuation.delimiter": "#acb9d9",
+    "punctuation.list_marker": "#9df0f0",
+    "punctuation.special": "#f29e74",
+    "string": "#9e81c9",
+    "string.escape": "#95e6cb",
+    "string.regex": "#95e6cb",
+    "string.special": "#95e6cb",
+    "string.special.symbol": "#9e81c9",
+    "tag": "#78a9ff",
+    "text.literal": "#f29e74",
+    "title": {
+      "foreground": "#9e81c9",
+      "italic": false
+    },
+    "type": "#73d0ff",
+    "variable": {
+      "foreground": "#acb9d9",
+      "italic": true
+    },
+    "variable.special": {
+      "foreground": "#78a9ff",
+      "italic": true
+    },
+    "variant": "#73d0ff"
+  }
+}

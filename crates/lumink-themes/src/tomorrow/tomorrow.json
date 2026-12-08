@@ -1,0 +1,44 @@
+{
+  "name": "Tomorrow",
+  "document": {
+    "foreground": "#60605f",
+    "background": "#ffffff"
+  },
+  "syntax": {
+    "boolean": "#f39929",
+    "comment": "#9fa19e",
+    "constant": "#f39929",
+    "constant.builtin": {
+      "foreground": "#f39929",
+      "bold": false
+    },
+    "function": {
+      "foreground": "#4ba9af",
+      "bold": false
+    },
+    "keyword": {
+      "foreground": "#9c71b7",
+      "bold": false
+    },
+    "lifetime": "#5286bc",
+    "number": "#f39929",
+    "operator": "#60605f",
+    "property": "#60605f",
+    "punctuation": "#60605f",
+    "punctuation.bracket": "#60605f",
+    "punctuation.delimiter": "#60605f",
+    "punctuation.list_marker": "#f39929",
+    "punctuation.special": "#60605f",
+    "string": "#849b00",
+    "tag": "#5286bc",
+    "title": {
+      "foreground": "#9c71b7",
+      "bold": false
+    },
+    "type": {
+      "foreground": "#f39929",
+      "bold": false
+    },
+    "variable": "#60605f"
+  }
+}

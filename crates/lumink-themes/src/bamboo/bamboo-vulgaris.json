@@ -1,0 +1,87 @@
+{
+  "name": "Bamboo Vulgaris",
+  "document": {
+    "foreground": "#f1e9d2",
+    "background": "#1c1e1b"
+  },
+  "syntax": {
+    "attribute": "#70c2be",
+    "boolean": "#ff9966",
+    "comment": "#e2c792",
+    "comment.doc": "#e2c792",
+    "constant": "#ff9966",
+    "constructor": "#dbb671",
+    "embedded": "#fff8f0",
+    "emphasis": {
+      "foreground": "#70c2be",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#8fb573",
+      "bold": true
+    },
+    "enum": "#ff9966",
+    "function": "#57a5e5",
+    "hint": {
+      "foreground": "#57a5e5",
+      "bold": true
+    },
+    "keyword": "#aaaaff",
+    "label": "#ff9966",
+    "link_text": {
+      "foreground": "#57a5e5",
+      "italic": false
+    },
+    "link_uri": "#70c2be",
+    "markup.table": "#f08080",
+    "number": "#ff9966",
+    "operator": "#ccccff",
+    "predictive": {
+      "foreground": "#aaaaff",
+      "italic": true
+    },
+    "preproc": "#aaaaff",
+    "primary": "#f1e9d2",
+    "property": "#70c2be",
+    "punctuation": "#f1e9d2",
+    "punctuation.bracket": "#f1e9d2",
+    "punctuation.delimiter": "#f1e9d2",
+    "punctuation.list_marker": "#5b5e5a",
+    "punctuation.special": "#f08080",
+    "string": "#8fb573",
+    "string.escape": "#f08080",
+    "string.regex": "#ff9966",
+    "string.special": "#ff9966",
+    "string.special.symbol": "#ff9966",
+    "tag": "#aaaaff",
+    "text.literal": "#8fb573",
+    "title": {
+      "foreground": "#ff9966",
+      "bold": false
+    },
+    "type": "#dbb671",
+    "variable": "#f1e9d2",
+    "variable.builtin": "#ff9966",
+    "variable.env": "#ff9966",
+    "variable.parameter": {
+      "foreground": "#f08080",
+      "italic": true
+    },
+    "variable.readonly": "#ff9966",
+    "variable.special": "#ff9966",
+    "variant": "#dbb671"
+  },
+  "semantic": {
+    "parameter": {
+      "foreground": "#f08080",
+      "bold": false,
+      "italic": true,
+      "underline": false,
+      "strikethrough": false
+    },
+    "property": "#70c2be",
+    "variable.constant": "#ff9966",
+    "variable.readonly": "#ff9966",
+    "variable.defaultLibrary": "#e75a7c"
+  }
+}

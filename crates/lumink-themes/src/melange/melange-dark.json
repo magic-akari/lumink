@@ -1,0 +1,47 @@
+{
+  "name": "Melange Dark",
+  "document": {
+    "foreground": "#ece1d7",
+    "background": "#292522"
+  },
+  "syntax": {
+    "attribute": "#7b9695",
+    "boolean": "#78997a",
+    "comment": "#867462",
+    "comment.doc": "#867462",
+    "constant": "#b380b0",
+    "constructor": "#ebc06d",
+    "embedded": "#bd8183",
+    "emphasis": {
+      "foreground": "#ece1d7",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#ece1d7",
+      "bold": true
+    },
+    "function": "#ebc06d",
+    "keyword": "#85b695",
+    "link_text": "#a3a9ce",
+    "link_uri": "#a3a9ce",
+    "number": "#cf9bc2",
+    "operator": "#d47766",
+    "preproc": "#85b695",
+    "property": "#ece1d7",
+    "punctuation": "#8b7449",
+    "punctuation.bracket": "#8b7449",
+    "punctuation.delimiter": "#bd8183",
+    "punctuation.list_marker": "#8b7449",
+    "punctuation.special": "#8b7449",
+    "string": "#a3a9ce",
+    "string.escape": "#7f91b2",
+    "string.regex": "#a3a9ce",
+    "string.special": "#89b3b6",
+    "string.special.symbol": "#89b3b6",
+    "tag": "#e49b5d",
+    "text.literal": "#a3a9ce",
+    "type": "#7b9695",
+    "variable": "#ece1d7",
+    "variable.special": "#ebc06d"
+  }
+}

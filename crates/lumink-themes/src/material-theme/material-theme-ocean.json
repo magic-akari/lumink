@@ -1,0 +1,45 @@
+{
+  "name": "Material Theme Ocean",
+  "document": {
+    "foreground": "#babed8",
+    "background": "#0f111a"
+  },
+  "syntax": {
+    "attribute": "#c792ea",
+    "comment": {
+      "foreground": "#464b5d",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#464b5d",
+      "italic": true
+    },
+    "constructor": "#f07178",
+    "emphasis": {
+      "foreground": "#f07178",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#f07178",
+      "bold": true
+    },
+    "function": "#82aaff",
+    "keyword": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "number": "#f78c6c",
+    "punctuation": "#89ddff",
+    "punctuation.bracket": "#89ddff",
+    "punctuation.delimiter": "#89ddff",
+    "punctuation.list_marker": "#89ddff",
+    "punctuation.special": "#89ddff",
+    "string": "#c3e88d",
+    "string.escape": "#c3e88d",
+    "string.regex": "#c3e88d",
+    "string.special": "#c3e88d",
+    "string.special.symbol": "#c3e88d",
+    "tag": "#f07178",
+    "text.literal": "#c3e88d"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Nord",
+  "document": {
+    "foreground": "#d8dee9",
+    "background": "#2e3440"
+  },
+  "syntax": {
+    "attribute": "#8fbcbb",
+    "boolean": "#81a1c1",
+    "comment": {
+      "foreground": "#4c566a",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#4c566a",
+      "italic": true
+    },
+    "constant": "#d8dee9",
+    "constructor": "#81a1c1",
+    "function": "#88c0d0",
+    "keyword": "#81a1c1",
+    "number": "#b48ead",
+    "operator": "#81a1c1",
+    "preproc": "#5e81ac",
+    "property": "#88c0d0",
+    "punctuation": "#eceff4",
+    "punctuation.bracket": "#eceff4",
+    "punctuation.delimiter": "#81a1c1",
+    "punctuation.list_marker": "#eceff4",
+    "punctuation.special": "#eceff4",
+    "string": "#a3be8c",
+    "string.escape": "#ebcb8b",
+    "string.regex": "#a3be8c",
+    "string.special": "#a3be8c",
+    "string.special.symbol": "#a3be8c",
+    "tag": "#81a1c1",
+    "text.literal": "#a3be8c",
+    "type": "#8fbcbb",
+    "variable": "#d8dee9",
+    "variable.special": "#d8dee9"
+  }
+}

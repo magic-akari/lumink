@@ -1,0 +1,50 @@
+{
+  "name": "Sonokai Maia",
+  "document": {
+    "foreground": "#e1e2e3",
+    "background": "#273136"
+  },
+  "syntax": {
+    "boolean": "#baa0f8",
+    "comment": {
+      "foreground": "#82878b",
+      "italic": true
+    },
+    "constant": "#baa0f8",
+    "constant.builtin": "#baa0f8",
+    "function": "#9cd57b",
+    "function.builtin": "#9cd57b",
+    "function.method": "#9cd57b",
+    "keyword": "#f76c7c",
+    "keyword.control": "#f76c7c",
+    "keyword.modifier": "#f76c7c",
+    "keyword.operator": "#f76c7c",
+    "number": "#baa0f8",
+    "property": "#e1e2e3",
+    "punctuation": "#82878b",
+    "punctuation.bracket": "#82878b",
+    "punctuation.delimiter": "#82878b",
+    "string": "#e3d367",
+    "string.escape": "#baa0f8",
+    "string.regexp": "#e3d367",
+    "tag": "#f76c7c",
+    "tag.attribute": {
+      "foreground": "#78cee9",
+      "italic": true
+    },
+    "type": {
+      "foreground": "#78cee9",
+      "italic": true
+    },
+    "type.builtin": {
+      "foreground": "#78cee9",
+      "italic": true
+    },
+    "variable": "#e1e2e3",
+    "variable.builtin": "#f76c7c",
+    "variable.parameter": {
+      "foreground": "#f3a96a",
+      "italic": true
+    }
+  }
+}

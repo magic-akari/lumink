@@ -1,0 +1,330 @@
+{
+  "name": "Synthwave '84",
+  "document": {
+    "foreground": "#bbbbbb",
+    "background": "#262335"
+  },
+  "syntax": {
+    "JSXAttribute": "#fede5d",
+    "JSXClosingElement": "#ff7edb",
+    "JSXOpeningElement": "#ff7edb",
+    "ai.suggestion": {
+      "foreground": "#36f9f6",
+      "italic": true
+    },
+    "ai.suggestion.hover": {
+      "foreground": "#03edf9",
+      "italic": true
+    },
+    "assistant": "#72f1b8",
+    "assistant.background": "#72f1b815",
+    "assistant.border": "#72f1b840",
+    "attribute": "#fede5d",
+    "boolean": {
+      "foreground": "#f97e72",
+      "bold": true
+    },
+    "brackethighlighter.tag": "#fede5d",
+    "brackethighlighter.unmatched": "#fe4450",
+    "comment": {
+      "foreground": "#848bbd",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#848bbd",
+      "italic": true
+    },
+    "constant": "#f97e72",
+    "constant.character.escape": "#72f1b8",
+    "constant.language": {
+      "foreground": "#f97e72",
+      "bold": true
+    },
+    "constant.numeric": "#f97e72",
+    "constant.other.key.yaml": "#ff7edb",
+    "constructor": "#36f9f6",
+    "copilot.suggestion": {
+      "foreground": "#36f9f6",
+      "italic": true
+    },
+    "copilot.suggestion.hover": {
+      "foreground": "#03edf9",
+      "italic": true
+    },
+    "embedded": {
+      "foreground": "#ffffff",
+      "italic": false
+    },
+    "emphasis": {
+      "foreground": "#ff7edb",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#ff7edb",
+      "bold": true
+    },
+    "entity.name.function": "#36f9f6",
+    "entity.name.function.async": "#36f9f6",
+    "entity.name.function.decorator.python": "#36f9f6",
+    "entity.name.function.generator": "#36f9f6",
+    "entity.name.function.go": "#36f9f6",
+    "entity.name.lifetime.rust": "#ff7edb",
+    "entity.name.macro": "#72f1b8",
+    "entity.name.section": "#36f9f6",
+    "entity.name.section.toml": "#36f9f6",
+    "entity.name.tag": "#ff7edb",
+    "entity.name.tag.html": "#ff7edb",
+    "entity.name.tag.toml": "#ff7edb",
+    "entity.name.tag.yaml": "#ff7edb",
+    "entity.name.type": "#ff7edb",
+    "entity.name.type.class": {
+      "foreground": "#72f1b8",
+      "bold": true
+    },
+    "entity.name.type.class.cpp": {
+      "foreground": "#72f1b8",
+      "bold": true
+    },
+    "entity.name.type.class.java": {
+      "foreground": "#72f1b8",
+      "bold": true
+    },
+    "entity.name.type.class.python": {
+      "foreground": "#72f1b8",
+      "bold": true
+    },
+    "entity.name.type.class.ruby": {
+      "foreground": "#72f1b8",
+      "bold": true
+    },
+    "entity.name.type.conditional": "#fede5d",
+    "entity.name.type.cpp": "#72f1b8",
+    "entity.name.type.enum.cpp": "#72f1b8",
+    "entity.name.type.enum.java": "#72f1b8",
+    "entity.name.type.enum.rust": "#72f1b8",
+    "entity.name.type.generic": "#72f1b8",
+    "entity.name.type.go": "#72f1b8",
+    "entity.name.type.interface": "#72f1b8",
+    "entity.name.type.interface.go": "#ff7edb",
+    "entity.name.type.interface.java": "#ff7edb",
+    "entity.name.type.intersection": "#ff7edb",
+    "entity.name.type.mapped": "#36f9f6",
+    "entity.name.type.module": "#ff7edb",
+    "entity.name.type.module.ruby": "#ff7edb",
+    "entity.name.type.namespace.cpp": "#ff7edb",
+    "entity.name.type.option": "#72f1b8",
+    "entity.name.type.result": "#36f9f6",
+    "entity.name.type.rust": "#72f1b8",
+    "entity.name.type.struct.rust": "#72f1b8",
+    "entity.name.type.trait.rust": "#ff7edb",
+    "entity.name.type.union": "#36f9f6",
+    "entity.other.attribute-name": "#fede5d",
+    "entity.other.attribute-name.class.css": "#72f1b8",
+    "entity.other.attribute-name.html": "#fede5d",
+    "entity.other.attribute-name.id.css": "#fede5d",
+    "entity.other.attribute-name.jsx": "#fede5d",
+    "entity.other.attribute-name.pseudo-class.css": "#36f9f6",
+    "entity.other.attribute-name.pseudo-element.css": "#36f9f6",
+    "entity.other.attribute-name.tsx": "#fede5d",
+    "entity.other.inherited-class": "#72f1b8",
+    "enum": "#ff7edb",
+    "function": "#36f9f6",
+    "ghost_text": {
+      "foreground": "#36f9f6",
+      "italic": true
+    },
+    "ghost_text.background": "#36f9f615",
+    "ghost_text.border": "#36f9f640",
+    "hint": {
+      "foreground": "#03edf9",
+      "italic": true
+    },
+    "inlay_hint": {
+      "foreground": "#848bbd",
+      "italic": true
+    },
+    "inlay_hint.background": "#262335",
+    "inlay_hint.parameter": {
+      "foreground": "#ff7edb",
+      "italic": true
+    },
+    "inlay_hint.type": {
+      "foreground": "#72f1b8",
+      "italic": true
+    },
+    "inline_completion": {
+      "foreground": "#36f9f6",
+      "italic": true
+    },
+    "inline_completion.highlight": "#ff7edb",
+    "invalid": "#ffffff",
+    "invalid.deprecated": "#ffffff",
+    "keyword": "#fede5d",
+    "keyword.channel.go": "#fede5d",
+    "keyword.control": "#fede5d",
+    "keyword.control.conditional": "#fede5d",
+    "keyword.control.go": "#fede5d",
+    "keyword.control.import": "#ff7edb",
+    "keyword.function": "#ff7edb",
+    "keyword.function.go": "#ff7edb",
+    "keyword.operator": "#fede5d",
+    "keyword.operator.in": "#fede5d",
+    "keyword.operator.is": "#fede5d",
+    "keyword.operator.keyof": "#ff7edb",
+    "keyword.operator.logical.python": "#fede5d",
+    "keyword.operator.type": "#fede5d",
+    "keyword.operator.typeof": "#ff7edb",
+    "keyword.other": "#fede5d",
+    "keyword.other.DDL.sql": "#ff7edb",
+    "keyword.other.DML.sql": "#ff7edb",
+    "keyword.other.abstract": "#ff7edb",
+    "keyword.other.as": "#fede5d",
+    "keyword.other.async.rust": "#ff7edb",
+    "keyword.other.const": "#fede5d",
+    "keyword.other.dyn": "#ff7edb",
+    "keyword.other.impl": "#fede5d",
+    "keyword.other.macro": "#72f1b8",
+    "keyword.other.override": "#ff7edb",
+    "keyword.other.readonly": "#fede5d",
+    "keyword.other.satisfies": "#fede5d",
+    "keyword.other.special-method.ruby": "#36f9f6",
+    "keyword.other.sql": "#fede5d",
+    "keyword.other.trait": "#ff7edb",
+    "keyword.other.unsafe.rust": "#fe4450",
+    "keyword.other.using": "#ff7edb",
+    "keyword.other.where": "#fede5d",
+    "label": "#ff7edb",
+    "link_text": "#03edf9",
+    "link_uri": "#72f1b8",
+    "markup.bold": {
+      "foreground": "#ff7edb",
+      "bold": true
+    },
+    "markup.bold.markdown": {
+      "foreground": "#ff7edb",
+      "bold": true
+    },
+    "markup.heading": "#36f9f6",
+    "markup.heading.markdown": "#36f9f6",
+    "markup.italic": {
+      "foreground": "#ff7edb",
+      "italic": true
+    },
+    "markup.italic.markdown": {
+      "foreground": "#ff7edb",
+      "italic": true
+    },
+    "markup.list": "#ff7edb",
+    "markup.quote": {
+      "foreground": "#848bbd",
+      "italic": true
+    },
+    "markup.raw": {
+      "foreground": "#72f1b8",
+      "italic": true
+    },
+    "markup.raw.inline": {
+      "foreground": "#72f1b8",
+      "italic": true
+    },
+    "markup.raw.inline.markdown": {
+      "foreground": "#72f1b8",
+      "italic": true
+    },
+    "markup.underline": "#72f1b8",
+    "markup.underline.link.markdown": "#72f1b8",
+    "meta.attribute.rust": "#fede5d",
+    "meta.diff.header": "#36f9f6",
+    "meta.function-call.python": "#36f9f6",
+    "meta.jsx.children": "#ffffff",
+    "meta.output": {
+      "foreground": "#848bbd",
+      "italic": true
+    },
+    "meta.separator": {
+      "foreground": "#848bbd",
+      "italic": true
+    },
+    "meta.tag.jsx": "#ff7edb",
+    "number": "#f97e72",
+    "operator": "#fede5d",
+    "predictive": {
+      "foreground": "#36f9f6",
+      "italic": true
+    },
+    "preproc": "#ff7edb",
+    "primary": "#ffffff",
+    "property": "#ff7edb",
+    "punctuation": "#ffffff",
+    "punctuation.bracket": "#ffffff",
+    "punctuation.definition.list.begin.markdown": "#ff7edb",
+    "punctuation.delimiter": "#ffffff",
+    "punctuation.list_marker": "#ff7edb",
+    "punctuation.special": "#fede5d",
+    "source.c": "#ffffff",
+    "source.cpp": "#ffffff",
+    "source.css": "#ffffff",
+    "source.go": "#ffffff",
+    "source.html": "#ffffff",
+    "source.java": "#ffffff",
+    "source.js": "#ffffff",
+    "source.json": "#ffffff",
+    "source.jsx": "#ffffff",
+    "source.markdown": "#ffffff",
+    "source.python": "#ffffff",
+    "source.ruby": "#ffffff",
+    "source.rust": "#ffffff",
+    "source.shell": "#ffffff",
+    "source.sql": "#ffffff",
+    "source.toml": "#ffffff",
+    "source.ts": "#ffffff",
+    "source.tsx": "#ffffff",
+    "source.yaml": "#ffffff",
+    "storage": "#fede5d",
+    "storage.modifier": "#fede5d",
+    "storage.modifier.async": "#ff7edb",
+    "storage.modifier.java": "#fede5d",
+    "storage.type": "#ff7edb",
+    "storage.type.annotation.java": "#ff7edb",
+    "string": "#ff8b39",
+    "string.escape": "#72f1b8",
+    "string.regex": "#72f1b8",
+    "string.special": {
+      "foreground": "#72f1b8",
+      "italic": true
+    },
+    "string.special.symbol": "#ff8b39",
+    "support.class": {
+      "foreground": "#72f1b8",
+      "bold": true
+    },
+    "support.constant": "#f97e72",
+    "support.function": "#72f1b8",
+    "support.other.namespace": "#ff7edb",
+    "support.type": "#72f1b8",
+    "support.type.property-name": "#ff7edb",
+    "support.type.property-name.css": "#ff7edb",
+    "support.type.property-name.json": "#ff7edb",
+    "tag": "#ff7edb",
+    "text.literal": "#ff8b39",
+    "title": "#36f9f6",
+    "type": "#ff7edb",
+    "type.builtin": "#ff7edb",
+    "variable": "#ff7edb",
+    "variable.function": "#36f9f6",
+    "variable.language": "#ff7edb",
+    "variable.other.bracket.shell": "#ff7edb",
+    "variable.other.member": "#ff7edb",
+    "variable.other.normal.shell": "#ff7edb",
+    "variable.other.readwrite.class.ruby": "#ff7edb",
+    "variable.other.readwrite.instance.ruby": "#ff7edb",
+    "variable.parameter": {
+      "foreground": "#f97e72",
+      "italic": true
+    },
+    "variable.parameter.function.language.special.cls.python": "#ff7edb",
+    "variable.parameter.function.language.special.self.python": "#ff7edb",
+    "variable.special": "#ff7edb",
+    "variant": "#36f9f6"
+  }
+}

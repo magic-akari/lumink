@@ -1,0 +1,31 @@
+{
+  "name": "Sequoia Moonlight Light",
+  "document": {
+    "foreground": "#282930",
+    "background": "#edeef2"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#c94da8",
+      "italic": true
+    },
+    "comment": {
+      "foreground": "#565760",
+      "italic": true
+    },
+    "constant": "#4a85d4",
+    "function": {
+      "foreground": "#c94da8",
+      "italic": true
+    },
+    "keyword": "#4a85d4",
+    "punctuation": "#42434e",
+    "string": "#6a6a78",
+    "tag": "#9a5fd9",
+    "type": "#9a5fd9",
+    "variable": {
+      "foreground": "#d9884a",
+      "italic": true
+    }
+  }
+}

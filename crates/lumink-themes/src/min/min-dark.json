@@ -1,0 +1,57 @@
+{
+  "name": "Min Dark",
+  "document": {
+    "foreground": "#b392f0",
+    "background": "#1f1f1f"
+  },
+  "syntax": {
+    "attribute": "#b392f1",
+    "boolean": "#79b8ff",
+    "comment": "#888888",
+    "comment.doc": "#888888",
+    "constant": "#79b8ff",
+    "enum": "#b392f1",
+    "function": "#b392f1",
+    "keyword": "#fa7584",
+    "number": "#f8f8f8",
+    "operator": "#fa7584",
+    "property": "#bbbbbb",
+    "punctuation": "#d1d1d1",
+    "string": "#ffab70",
+    "string.escape": {
+      "foreground": "#fa7584",
+      "bold": false,
+      "italic": false
+    },
+    "tag": {
+      "foreground": "#ffab70",
+      "bold": false,
+      "italic": false
+    },
+    "text.literal": {
+      "foreground": "#e394dc",
+      "bold": false,
+      "italic": false
+    },
+    "type": {
+      "foreground": "#79b8ff",
+      "bold": false,
+      "italic": false
+    },
+    "type.builtin": {
+      "foreground": "#79b8ff",
+      "bold": false,
+      "italic": false
+    },
+    "variable": {
+      "foreground": "#bbbbbb",
+      "bold": false,
+      "italic": false
+    },
+    "variable.special": {
+      "foreground": "#79b8ff",
+      "bold": false,
+      "italic": false
+    }
+  }
+}

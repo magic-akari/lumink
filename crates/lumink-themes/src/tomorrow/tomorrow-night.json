@@ -1,0 +1,30 @@
+{
+  "name": "Tomorrow Night",
+  "document": {
+    "foreground": "#c5c8c6",
+    "background": "#1e1f21"
+  },
+  "syntax": {
+    "boolean": "#de935f",
+    "comment": "#969896",
+    "constant": "#de935f",
+    "constant.builtin": "#de935f",
+    "function": "#85b7b1",
+    "keyword": "#b294bb",
+    "lifetime": "#81a2be",
+    "method": "#85b7b1",
+    "number": "#de935f",
+    "operator": "#c5c8c6",
+    "property": "#c5c8c6",
+    "punctuation": "#c5c8c6",
+    "punctuation.bracket": "#c5c8c6",
+    "punctuation.delimiter": "#c5c8c6",
+    "punctuation.list_marker": "#de935f",
+    "punctuation.special": "#c5c8c6",
+    "string": "#b5bd68",
+    "tag": "#92b2ca",
+    "title": "#b294bb",
+    "type": "#de935f",
+    "variable": "#c5c8c6"
+  }
+}

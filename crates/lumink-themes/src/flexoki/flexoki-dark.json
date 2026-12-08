@@ -1,0 +1,54 @@
+{
+  "name": "Flexoki Dark",
+  "document": {
+    "foreground": "#cecdc3",
+    "background": "#100f0f"
+  },
+  "syntax": {
+    "attribute": "#4385be",
+    "boolean": "#d0a215",
+    "comment": "#575653",
+    "comment.doc": "#575653",
+    "constant": "#da702c",
+    "constructor": "#4385be",
+    "emphasis": {
+      "foreground": "#3aa99f",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#3aa99f",
+      "bold": true
+    },
+    "enum": "#d0a215",
+    "function": "#da702c",
+    "hint": "#575653",
+    "keyword": "#879a39",
+    "label": "#4385be",
+    "link_text": "#3aa99f",
+    "link_uri": "#3aa99f",
+    "number": "#8b7ec8",
+    "operator": "#878580",
+    "predictive": "#878580",
+    "preproc": "#ce5d97",
+    "primary": "#3aa99f",
+    "property": "#da702c",
+    "punctuation": "#878580",
+    "punctuation.bracket": "#878580",
+    "punctuation.delimiter": "#878580",
+    "punctuation.list_marker": "#878580",
+    "punctuation.special": "#878580",
+    "string": "#3aa99f",
+    "string.escape": "#3aa99f",
+    "string.regex": "#3aa99f",
+    "string.special": "#3aa99f",
+    "string.special.symbol": "#3aa99f",
+    "tag": "#4385be",
+    "tag.doctype": "#4385be",
+    "text.literal": "#3aa99f",
+    "title": "#d0a215",
+    "type": "#d0a215",
+    "variable": "#4385be",
+    "variable.special": "#4385be",
+    "variant": "#3aa99f"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "name": "Houston",
+  "document": {
+    "foreground": "#eef0f9",
+    "background": "#17191e"
+  },
+  "syntax": {
+    "attribute": "#4bf3c8",
+    "boolean": "#ffd493",
+    "character": "#ffd493",
+    "character.special": "#eef0f9",
+    "comment": {
+      "foreground": "#eef0f98f",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#eef0f98f",
+      "italic": true
+    },
+    "comment.documentation": {
+      "foreground": "#eef0f98f",
+      "italic": true
+    },
+    "comment.error": "#f4587e",
+    "comment.note": "#00daef",
+    "comment.warning": "#fbc23b",
+    "concept": "#acafff",
+    "constant": "#ffd493",
+    "constant.builtin": "#ffd493",
+    "constructor": "#00daef",
+    "diff.minus": "#f06788",
+    "diff.plus": "#4bf3c8",
+    "embedded": "#eef0f9",
+    "emphasis": {
+      "foreground": "#54b9ff",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#ffd493",
+      "bold": true
+    },
+    "enum": "#acafff",
+    "field": "#eef0f9",
+    "function": "#00daef",
+    "function.builtin": "#00daef",
+    "function.call": "#00daef",
+    "function.decorator": "#acafff",
+    "function.macro": "#00daef",
+    "function.method": "#00daef",
+    "function.method.call": "#00daef",
+    "keyword": "#54b9ff",
+    "keyword.conditional": "#54b9ff",
+    "keyword.conditional.ternary": "#54b9ff",
+    "keyword.coroutine": "#54b9ff",
+    "keyword.debug": "#fbc23b",
+    "keyword.directive": "#acafff",
+    "keyword.directive.define": "#acafff",
+    "keyword.exception": "#54b9ff",
+    "keyword.export": "#00daef",
+    "keyword.function": "#54b9ff",
+    "keyword.import": "#00daef",
+    "keyword.modifier": "#54b9ff",
+    "keyword.operator": "#54b9ff",
+    "keyword.repeat": "#54b9ff",
+    "keyword.return": "#54b9ff",
+    "keyword.type": "#acafff",
+    "label": "#fbc23b",
+    "link_text": {
+      "foreground": "#00daef",
+      "italic": true
+    },
+    "link_uri": {
+      "foreground": "#00daef",
+      "italic": true
+    },
+    "module": "#acafff",
+    "namespace": "#acafff",
+    "number": "#ffd493",
+    "number.float": "#ffd493",
+    "operator": "#eef0f9",
+    "parameter": "#eef0f9",
+    "parent": "#eef0f9",
+    "predoc": "#acafff",
+    "preproc": "#acafff",
+    "primary": "#eef0f9",
+    "punctuation": "#eef0f9",
+    "punctuation.bracket": "#eef0f9",
+    "punctuation.delimiter": "#eef0f9",
+    "punctuation.list_marker": "#4bf3c8",
+    "punctuation.special": "#54b9ff",
+    "string": "#ffd493",
+    "string.doc": "#ffd493",
+    "string.documentation": "#ffd493",
+    "string.escape": "#eef0f9",
+    "string.regex": "#eef0f9",
+    "string.regexp": "#eef0f9",
+    "string.special": "#acafff",
+    "string.special.path": "#00daef",
+    "string.special.symbol": "#acafff",
+    "string.special.url": {
+      "foreground": "#00daef",
+      "italic": true
+    },
+    "symbol": "#acafff",
+    "tag": "#54b9ff",
+    "tag.attribute": "#acafff",
+    "tag.delimiter": "#eef0f9",
+    "tag.doctype": "#858b98",
+    "text.literal": "#ffd493",
+    "title": {
+      "foreground": "#4bf3c8",
+      "bold": true
+    },
+    "type": "#acafff",
+    "type.builtin": "#acafff",
+    "type.class.definition": "#acafff",
+    "type.definition": "#acafff",
+    "type.interface": "#acafff",
+    "type.super": "#acafff",
+    "variable": "#4bf3c8",
+    "variable.builtin": "#acafff",
+    "variable.member": "#4bf3c8",
+    "variable.parameter": "#eef0f9",
+    "variable.special": "#acafff",
+    "variant": "#eef0f9"
+  },
+  "semantic": {
+    "enumMember": "#eef0f9",
+    "variable.constant": "#ffd493",
+    "variable.defaultLibrary": "#acafff"
+  }
+}

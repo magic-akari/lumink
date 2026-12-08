@@ -1,0 +1,50 @@
+{
+  "name": "Sonokai Shusia",
+  "document": {
+    "foreground": "#e3e1e4",
+    "background": "#2d2a2e"
+  },
+  "syntax": {
+    "boolean": "#ab9df2",
+    "comment": {
+      "foreground": "#848089",
+      "italic": true
+    },
+    "constant": "#ab9df2",
+    "constant.builtin": "#ab9df2",
+    "function": "#9ecd6f",
+    "function.builtin": "#9ecd6f",
+    "function.method": "#9ecd6f",
+    "keyword": "#f85e84",
+    "keyword.control": "#f85e84",
+    "keyword.modifier": "#f85e84",
+    "keyword.operator": "#f85e84",
+    "number": "#ab9df2",
+    "property": "#e3e1e4",
+    "punctuation": "#848089",
+    "punctuation.bracket": "#848089",
+    "punctuation.delimiter": "#848089",
+    "string": "#e5c463",
+    "string.escape": "#ab9df2",
+    "string.regexp": "#e5c463",
+    "tag": "#f85e84",
+    "tag.attribute": {
+      "foreground": "#7accd7",
+      "italic": true
+    },
+    "type": {
+      "foreground": "#7accd7",
+      "italic": true
+    },
+    "type.builtin": {
+      "foreground": "#7accd7",
+      "italic": true
+    },
+    "variable": "#e3e1e4",
+    "variable.builtin": "#f85e84",
+    "variable.parameter": {
+      "foreground": "#ef9062",
+      "italic": true
+    }
+  }
+}

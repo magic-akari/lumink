@@ -1,0 +1,57 @@
+{
+  "name": "Min Light",
+  "document": {
+    "foreground": "#24292e",
+    "background": "#ffffff"
+  },
+  "syntax": {
+    "attribute": "#6f42c1",
+    "boolean": "#1976d2",
+    "comment": "#c2c3c5",
+    "comment.doc": "#c2c3c5",
+    "constant": "#1976d2",
+    "enum": "#6f42c1",
+    "function": "#6f42c1",
+    "keyword": "#d32f2f",
+    "number": "#212121",
+    "operator": "#d32f2f",
+    "property": "#212121",
+    "punctuation": "#424242",
+    "string": "#22863a",
+    "string.escape": {
+      "foreground": "#d32f2f",
+      "bold": false,
+      "italic": false
+    },
+    "tag": {
+      "foreground": "#22863a",
+      "bold": false,
+      "italic": false
+    },
+    "text.literal": {
+      "foreground": "#c2185b",
+      "bold": false,
+      "italic": false
+    },
+    "type": {
+      "foreground": "#1976d2",
+      "bold": false,
+      "italic": false
+    },
+    "type.builtin": {
+      "foreground": "#1976d2",
+      "bold": false,
+      "italic": false
+    },
+    "variable": {
+      "foreground": "#212121",
+      "bold": false,
+      "italic": false
+    },
+    "variable.special": {
+      "foreground": "#1976d2",
+      "bold": false,
+      "italic": false
+    }
+  }
+}

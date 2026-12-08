@@ -1,0 +1,63 @@
+{
+  "name": "Rosé Pine Dawn",
+  "document": {
+    "foreground": "#575279",
+    "background": "#faf4ed"
+  },
+  "syntax": {
+    "attribute": "#907aa9",
+    "boolean": "#d7827e",
+    "comment": {
+      "foreground": "#9893a5",
+      "italic": true
+    },
+    "comment.doc": "#797593",
+    "constant": "#ea9d34",
+    "constructor": "#56949f",
+    "embedded": "#575279",
+    "emphasis": {
+      "foreground": "#907aa9",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#56949f",
+      "bold": true
+    },
+    "enum": "#286983",
+    "function": "#d7827e",
+    "hint": "#907aa9",
+    "keyword": "#286983",
+    "label": "#56949f",
+    "link_text": "#907aa9",
+    "link_uri": "#286983",
+    "number": "#ea9d34",
+    "operator": "#797593",
+    "predictive": "#797593",
+    "preproc": "#ea9d34",
+    "primary": "#907aa9",
+    "property": "#56949f",
+    "punctuation": "#797593",
+    "punctuation.bracket": "#797593",
+    "punctuation.delimiter": "#797593",
+    "punctuation.list_marker": {
+      "foreground": "#797593",
+      "bold": true
+    },
+    "punctuation.special": "#797593",
+    "string": "#ea9d34",
+    "string.escape": "#286983",
+    "string.regex": "#907aa9",
+    "string.special": "#286983",
+    "string.special.symbol": "#286983",
+    "tag": "#56949f",
+    "text.literal": "#ea9d34",
+    "title": {
+      "foreground": "#b4637a",
+      "bold": true
+    },
+    "type": "#56949f",
+    "variable": "#575279",
+    "variable.special": "#b4637a",
+    "variant": "#d7827e"
+  }
+}

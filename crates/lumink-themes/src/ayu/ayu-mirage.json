@@ -1,0 +1,92 @@
+{
+  "name": "Ayu Mirage",
+  "document": {
+    "foreground": "#cccac2",
+    "background": "#1f2430"
+  },
+  "syntax": {
+    "attribute": "#72cffe",
+    "boolean": "#dfbfff",
+    "comment": "#5c6773",
+    "comment.doc": "#9b9b99",
+    "constant": "#dfbfff",
+    "constructor": "#72cffe",
+    "diff.minus": "#f07178",
+    "diff.plus": "#aad94c",
+    "embedded": "#cccac2",
+    "emphasis": "#72cffe",
+    "emphasis.strong": {
+      "foreground": "#72cffe",
+      "bold": true
+    },
+    "enum": "#fead66",
+    "function": "#ffd173",
+    "hint": "#7399a3",
+    "keyword": "#ffad65",
+    "label": "#72cffe",
+    "link_text": {
+      "foreground": "#fead66",
+      "italic": true
+    },
+    "link_uri": "#d5fe80",
+    "namespace": "#cccac2",
+    "number": "#dfbfff",
+    "operator": "#f29e74",
+    "predictive": {
+      "foreground": "#6d839b",
+      "italic": true
+    },
+    "preproc": "#ffad65",
+    "primary": "#cccac2",
+    "property": "#72cffe",
+    "punctuation": "#b4b3ae",
+    "punctuation.bracket": "#b4b3ae",
+    "punctuation.delimiter": "#b4b3ae",
+    "punctuation.list_marker": "#b4b3ae",
+    "punctuation.markup": "#b4b3ae",
+    "punctuation.special": "#dfbfff",
+    "selector": "#dfbfff",
+    "selector.pseudo": "#72cffe",
+    "string": "#d4fe7f",
+    "string.escape": "#9b9b99",
+    "string.regex": "#95e6cb",
+    "string.special": "#ffdfb3",
+    "string.special.symbol": "#fead66",
+    "tag": "#72cffe",
+    "text.literal": "#fead66",
+    "title": {
+      "foreground": "#cccac2",
+      "bold": true
+    },
+    "type": "#73cfff",
+    "variable": "#cccac2",
+    "variable.parameter": "#dfbfff",
+    "variant": "#72cffe"
+  },
+  "semantic": {
+    "class": "#73d0ff",
+    "class.defaultLibrary": "#5ccfe6",
+    "enum": "#73d0ff",
+    "enum.defaultLibrary": "#5ccfe6",
+    "interface": "#5ccfe6",
+    "interface.defaultLibrary": {
+      "foreground": "#5ccfe6",
+      "italic": true
+    },
+    "struct": "#73d0ff",
+    "struct.defaultLibrary": "#5ccfe6",
+    "type": "#73d0ff",
+    "type.defaultLibrary": "#5ccfe6",
+    "enumMember": "#95e6cb",
+    "event": "#f29e74",
+    "function": "#ffcd66",
+    "method": "#ffcd66",
+    "macro": "#d9be98",
+    "comment": "#6e7c8f",
+    "string": "#d5ff80",
+    "keyword": "#ffa659",
+    "number": "#dfbfff",
+    "regexp": "#95e6cb",
+    "operator": "#f29e74"
+  }
+}

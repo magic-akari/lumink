@@ -1,0 +1,42 @@
+{
+  "name": "Snazzy Light",
+  "document": {
+    "foreground": "#565869",
+    "background": "#fafbfc"
+  },
+  "syntax": {
+    "attribute": "#ff8380",
+    "boolean": "#2dae58",
+    "comment": {
+      "foreground": "#adb1c2",
+      "italic": true
+    },
+    "comment.doc": "#adb1c2",
+    "constant": "#2dae58",
+    "constant.builtin": "#2dae58",
+    "constant.macro": "#11658f",
+    "constructor": "#13bbb7",
+    "embedded": "#565869",
+    "function": "#09a1ed",
+    "function.builtin": "#11658f",
+    "function.constructor": "#09a1ed",
+    "function.method": "#09a1ed",
+    "keyword": "#f767bb",
+    "number": "#ff5c57",
+    "operator": "#adb1c2",
+    "property": "#11658f",
+    "punctuation": "#adb1c2",
+    "punctuation.bracket": "#adb1c2",
+    "punctuation.delimiter": "#adb1c2",
+    "string": "#cf9c00",
+    "string.escape": "#f5b900",
+    "string.regex": "#13bbb7",
+    "string.special": "#cf9c00",
+    "tag": "#13bbb7",
+    "type": "#2dae58",
+    "type.builtin": "#2dae58",
+    "variable": "#565869",
+    "variable.parameter": "#565869",
+    "variable.special": "#13bbb7"
+  }
+}

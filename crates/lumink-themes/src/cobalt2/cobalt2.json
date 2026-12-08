@@ -1,0 +1,93 @@
+{
+  "name": "Cobalt2",
+  "document": {
+    "foreground": "#ffffff",
+    "background": "#193549"
+  },
+  "syntax": {
+    "boolean": "#ff79c6",
+    "comment": {
+      "foreground": "#0088ff",
+      "italic": true
+    },
+    "comment.doc": "#0088ff",
+    "constant": "#ff628c",
+    "constructor": "#ff79c6",
+    "embedded": "#f8f8f2",
+    "emphasis": "#9effff",
+    "emphasis.strong": {
+      "foreground": "#9effff",
+      "bold": true
+    },
+    "entity": "#ffc600",
+    "enum": "#bd93f9",
+    "function": "#ffc600",
+    "hint": {
+      "foreground": "#bd93f9",
+      "bold": true
+    },
+    "interface": {
+      "foreground": "#ff68b8",
+      "italic": true
+    },
+    "invalid": "#f44542",
+    "keyword": "#ff9d00",
+    "label": {},
+    "link_text": {
+      "foreground": "#f8f8f2",
+      "italic": false
+    },
+    "link_uri": "#8be9fd",
+    "meta": "#9effff",
+    "number": "#bd93f9",
+    "operator": "#ff79c6",
+    "parameters": "#e1efff",
+    "preproc": "#f8f8f2",
+    "primary": {},
+    "property": "#ffb86c",
+    "punctuation": "#e1efff",
+    "punctuation.bracket": "#f8f8f2",
+    "punctuation.delimiter": "#ff79c6",
+    "punctuation.list_marker": {},
+    "punctuation.special": "#ff79c6",
+    "string": "#a5ff90",
+    "string.escape": "#ff79c6",
+    "string.regex": "#ff5555",
+    "string.special": "#ff79c6",
+    "string.special.symbol": "#bd93f9",
+    "tag": "#ff79c6",
+    "text.literal": "#f1fa8c",
+    "title": {
+      "foreground": "#c9a8f9",
+      "bold": false
+    },
+    "type": {
+      "foreground": "#ff68b8",
+      "italic": true
+    },
+    "type.super": {
+      "foreground": "#8be9fd",
+      "italic": true
+    },
+    "variable": "#ffffff",
+    "variable.parameter": {
+      "foreground": "#ffb86c",
+      "italic": true
+    },
+    "variable.special": "#ff79c6",
+    "variant": "#f8f8f2"
+  },
+  "semantic": {
+    "function": "#ffc600",
+    "variable": "#ffffff",
+    "interface": {
+      "foreground": "#ff68b8",
+      "italic": true
+    },
+    "type": {
+      "foreground": "#ff68b8",
+      "italic": true
+    },
+    "property": "#9effff"
+  }
+}

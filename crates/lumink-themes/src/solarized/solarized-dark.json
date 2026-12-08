@@ -1,0 +1,70 @@
+{
+  "name": "Solarized Dark",
+  "document": {
+    "foreground": "#839496",
+    "background": "#002b36"
+  },
+  "syntax": {
+    "attribute": "#93a1a1",
+    "boolean": "#b58900",
+    "comment": {
+      "foreground": "#586e75",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#586e75",
+      "italic": true
+    },
+    "constant": "#d33682",
+    "constant.builtin": "#b58900",
+    "constructor": "#268bd2",
+    "diff.minus": "#dc322f",
+    "diff.plus": "#859900",
+    "embedded": "#839496",
+    "emphasis": {
+      "italic": true
+    },
+    "emphasis.strong": {
+      "bold": true
+    },
+    "enum": "#cb4b16",
+    "function": "#268bd2",
+    "function.builtin": "#268bd2",
+    "hint": "#83949666",
+    "keyword": "#859900",
+    "label": "#268bd2",
+    "link_text": "#2aa198",
+    "link_uri": "#2aa19899",
+    "namespace": "#cb4b16",
+    "number": "#d33682",
+    "operator": "#859900",
+    "predictive": "#83949666",
+    "preproc": "#b58900",
+    "primary": "#839496",
+    "property": "#268bd2",
+    "punctuation": "#859900",
+    "punctuation.bracket": "#586e75",
+    "punctuation.delimiter": "#6c71c4",
+    "punctuation.list_marker": "#859900",
+    "punctuation.markup": "#859900",
+    "punctuation.special": "#dc322f",
+    "selector": "#268bd2",
+    "selector.pseudo": "#93a1a1",
+    "string": "#2aa198",
+    "string.escape": "#cb4b16",
+    "string.regex": "#dc322f",
+    "string.special": "#2aa198",
+    "string.special.symbol": "#cb4b16",
+    "tag": "#268bd2",
+    "text.literal": "#2aa198",
+    "title": {
+      "foreground": "#268bd2",
+      "bold": true
+    },
+    "type": "#cb4b16",
+    "type.builtin": "#859900",
+    "variable": "#839496",
+    "variable.special": "#268bd2",
+    "variant": "#268bd2"
+  }
+}

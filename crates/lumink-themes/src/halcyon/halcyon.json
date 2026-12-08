@@ -1,0 +1,56 @@
+{
+  "name": "Halcyon",
+  "document": {
+    "foreground": "#a2aabc",
+    "background": "#1d2433"
+  },
+  "syntax": {
+    "attribute": "#ffae57",
+    "boolean": "#c3a6ff",
+    "comment": "#8695b799",
+    "comment.doc": "#8695b799",
+    "constant": "#c3a6ff",
+    "constructor": "#5ccfe6",
+    "emphasis": "#ef6b73",
+    "emphasis.strong": {
+      "foreground": "#ef6b73",
+      "bold": true
+    },
+    "function": "#ffd580",
+    "keyword": "#ffae57",
+    "label": "#ffd580",
+    "number": "#c3a6ff",
+    "operator": "#ffae57",
+    "property": "#5ccfe6",
+    "punctuation": "#a2aabc",
+    "punctuation.bracket": "#a2aabc",
+    "punctuation.delimiter": "#a2aabc",
+    "punctuation.list_marker": "#a2aabc",
+    "punctuation.special": "#a2aabc",
+    "string": "#bae67e",
+    "string.escape": "#c3a6ff",
+    "string.regex": "#bae67e",
+    "string.special": "#bae67e",
+    "string.special.symbol": "#bae67e",
+    "tag": "#5ccfe6",
+    "text.literal": "#bae67e",
+    "title": "#ffd580",
+    "type": "#5ccfe6",
+    "variable": "#a2aabc",
+    "variable.special": "#5ccfe6"
+  },
+  "semantic": {
+    "function": {
+      "foreground": "#ffd580",
+      "italic": false
+    },
+    "variable": "#5ccfe6",
+    "variable.declaration": "#a2aabc",
+    "parameter": "#5ccfe6",
+    "interface": "#ffd580",
+    "type": "#ffd580",
+    "property": "#5ccfe6",
+    "property.readonly": "#a2aabc",
+    "selfParameter": "#ffd580"
+  }
+}

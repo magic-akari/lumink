@@ -1,0 +1,31 @@
+{
+  "name": "Sequoia Moonlight",
+  "document": {
+    "foreground": "#868690",
+    "background": "#0f1014"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#f58ee0",
+      "italic": true
+    },
+    "comment": {
+      "foreground": "#43444d",
+      "italic": true
+    },
+    "constant": "#8eb6f5",
+    "function": {
+      "foreground": "#f58ee0",
+      "italic": true
+    },
+    "keyword": "#8eb6f5",
+    "punctuation": "#575861",
+    "string": "#9898a6",
+    "tag": "#c58fff",
+    "type": "#c58fff",
+    "variable": {
+      "foreground": "#ffbb88",
+      "italic": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Sequoia Retro",
+  "document": {
+    "foreground": "#868690",
+    "background": "#0f1014"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#829fa7",
+      "italic": true
+    },
+    "comment": {
+      "foreground": "#43444d",
+      "italic": true
+    },
+    "constant": "#648f68",
+    "function": {
+      "foreground": "#829fa7",
+      "italic": true
+    },
+    "keyword": "#648f68",
+    "punctuation": "#575861",
+    "string": "#da674b",
+    "tag": "#5c87a4",
+    "type": "#5c87a4",
+    "variable": {
+      "foreground": "#a27e57",
+      "italic": true
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "Red",
+  "document": {
+    "foreground": "#f8f8f8",
+    "background": "#390000"
+  },
+  "syntax": {
+    "attribute": "#fec758",
+    "boolean": "#994646",
+    "comment": {
+      "foreground": "#e7c0c0",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#e7c0c0",
+      "italic": true
+    },
+    "constant": "#994646",
+    "constant.builtin": "#994646",
+    "constructor": "#fec758",
+    "diff.minus": "#ec9799",
+    "diff.plus": "#41a83e",
+    "embedded": "#f8f8f8",
+    "emphasis": {
+      "italic": true
+    },
+    "emphasis.strong": {
+      "bold": true
+    },
+    "enum": "#fec758",
+    "function": "#fec758",
+    "function.builtin": "#ffb454",
+    "hint": "#f8f8f866",
+    "keyword": "#f12727",
+    "label": "#fec758",
+    "link_text": "#cd8d8d",
+    "link_uri": "#883333",
+    "namespace": "#fec758",
+    "number": "#994646",
+    "operator": "#f12727",
+    "predictive": "#f8f8f866",
+    "preproc": "#fd6209",
+    "primary": "#f8f8f8",
+    "property": {
+      "foreground": "#fb9a4b",
+      "italic": true
+    },
+    "punctuation": "#aa5507",
+    "punctuation.bracket": "#aa5507",
+    "punctuation.delimiter": "#aa5507",
+    "punctuation.list_marker": "#aa5507",
+    "punctuation.markup": {
+      "foreground": "#fec758",
+      "bold": true
+    },
+    "punctuation.special": "#ec0d1e",
+    "selector": "#fec758",
+    "selector.pseudo": "#fec758",
+    "string": "#cd8d8d",
+    "string.escape": "#ffe862",
+    "string.regex": "#ffb454",
+    "string.special": "#cd8d8d",
+    "string.special.symbol": "#994646",
+    "tag": "#fec758",
+    "text.literal": "#cd8d8d",
+    "title": {
+      "foreground": "#fec758",
+      "bold": true
+    },
+    "type": "#fec758",
+    "type.builtin": "#96dd3b",
+    "variable": {
+      "foreground": "#fb9a4b",
+      "italic": true
+    },
+    "variable.parameter": {
+      "foreground": "#fb9a4b",
+      "italic": true
+    },
+    "variable.special": {
+      "foreground": "#fb9a4b",
+      "italic": true
+    },
+    "variant": {
+      "foreground": "#fb9a4b",
+      "italic": true
+    }
+  }
+}

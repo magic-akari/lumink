@@ -1,0 +1,79 @@
+{
+  "name": "PaperColor Dark",
+  "document": {
+    "foreground": "#d0d0d0",
+    "background": "#1c1c1c"
+  },
+  "syntax": {
+    "attribute": "#d7af00",
+    "boolean": {
+      "foreground": "#d7af00",
+      "bold": true
+    },
+    "comment": {
+      "foreground": "#808080",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#808080",
+      "italic": true
+    },
+    "constant": "#ff5faf",
+    "constructor": {
+      "foreground": "#00afaf",
+      "bold": true
+    },
+    "embedded": "#d0d0d0",
+    "emphasis": {
+      "italic": true
+    },
+    "emphasis.strong": {
+      "bold": true
+    },
+    "enum": {
+      "foreground": "#afd700",
+      "bold": true
+    },
+    "function": "#d0d0d0",
+    "hint": {
+      "foreground": "#ff8700",
+      "bold": true
+    },
+    "keyword": "#00afaf",
+    "label": "#00afaf",
+    "link_text": {
+      "foreground": "#00afaf",
+      "italic": true
+    },
+    "link_uri": "#00afaf",
+    "number": "#ff5faf",
+    "operator": "#5fafd7",
+    "predictive": {
+      "foreground": "#808080",
+      "italic": true
+    },
+    "preproc": "#00afaf",
+    "primary": "#d0d0d0",
+    "property": "#d0d0d0",
+    "punctuation": "#5fafd7",
+    "punctuation.bracket": "#5fafd7",
+    "punctuation.delimiter": "#5fafd7",
+    "punctuation.list_marker": "#5fafd7",
+    "punctuation.special": "#5fafd7",
+    "string": "#d7af5f",
+    "string.escape": "#5fafd7",
+    "string.regex": "#d7af5f",
+    "string.special": "#af87d7",
+    "string.special.symbol": "#af005f",
+    "tag": "#d7af00",
+    "text.literal": "#d7af5f",
+    "title": "#808080",
+    "type": {
+      "foreground": "#afd700",
+      "bold": true
+    },
+    "variable": "#d7875f",
+    "variable.special": "#af87d7",
+    "variant": "#d7af00"
+  }
+}

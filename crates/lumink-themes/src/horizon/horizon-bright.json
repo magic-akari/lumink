@@ -1,0 +1,49 @@
+{
+  "name": "Horizon Bright",
+  "document": {
+    "foreground": "#333333",
+    "background": "#fdf0ed"
+  },
+  "syntax": {
+    "attribute": "#dc3318",
+    "comment": {
+      "foreground": "#33333380",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#33333380",
+      "italic": true
+    },
+    "constant": "#dc3318",
+    "constructor": "#da103f",
+    "emphasis": {
+      "foreground": "#1d8991",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#8a31b9",
+      "bold": true
+    },
+    "function": "#1d8991",
+    "keyword": "#8a31b9",
+    "label": "#f77d26",
+    "link_text": "#f6661e",
+    "link_uri": "#f6661e",
+    "number": "#dc3318",
+    "operator": "#333333",
+    "property": "#da103f",
+    "punctuation": "#333333",
+    "punctuation.bracket": "#333333",
+    "punctuation.delimiter": "#333333",
+    "punctuation.list_marker": "#333333",
+    "punctuation.special": "#333333",
+    "tag": "#da103f",
+    "title": "#f77d26",
+    "type": "#f77d26",
+    "variable": "#da103f",
+    "variable.special": {
+      "foreground": "#f77d26",
+      "italic": true
+    }
+  }
+}

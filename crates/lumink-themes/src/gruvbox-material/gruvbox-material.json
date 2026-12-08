@@ -1,0 +1,101 @@
+{
+  "name": "Gruvbox Material",
+  "document": {
+    "foreground": "#d4be98",
+    "background": "#292828"
+  },
+  "syntax": {
+    "attribute": "#7daea3",
+    "boolean": "#ab6c7d",
+    "comment": {
+      "foreground": "#7c6f64",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#928374",
+      "italic": true,
+      "bold": true
+    },
+    "constant": "#d3869b",
+    "constructor": "#89b482",
+    "embedded": "#d4be98",
+    "emphasis": "#7daea3",
+    "emphasis.strong": {
+      "foreground": "#ab6c7d",
+      "bold": true
+    },
+    "enum": "#ea6962",
+    "function": "#89b482",
+    "hint": {
+      "foreground": "#68948a",
+      "bold": true
+    },
+    "keyword": {
+      "foreground": "#7daea3",
+      "italic": true
+    },
+    "label": "#7daea3",
+    "link_text": {
+      "foreground": "#89b482",
+      "italic": false
+    },
+    "link_uri": "#89b482",
+    "number": "#ab6c7d",
+    "operator": "#89b482",
+    "predictive": {
+      "foreground": "#d3869b",
+      "italic": true
+    },
+    "preproc": "#d4be98",
+    "primary": "#d4be98",
+    "property": "#ea6962",
+    "punctuation": "#d4be98",
+    "punctuation.bracket": "#c5b18d",
+    "punctuation.delimiter": "#c5b18d",
+    "punctuation.list_marker": "#ea6962",
+    "punctuation.special": "#c5b18d",
+    "string": "#a9b665",
+    "string.escape": "#928374",
+    "string.regex": "#ab6c7d",
+    "string.special": "#ab6c7d",
+    "string.special.symbol": "#ab6c7d",
+    "tag": "#7daea3",
+    "text.literal": "#a9b665",
+    "title": {
+      "foreground": "#ea6962",
+      "bold": false
+    },
+    "type": "#89b482",
+    "variable": "#d4be98",
+    "variable.special": "#ab6c7d",
+    "variant": "#89b482"
+  },
+  "semantic": {
+    "operatorOverload": "#e78a4e",
+    "memberOperatorOverload": "#e78a4e",
+    "variable.defaultLibrary:javascript": "#d3869b",
+    "property.defaultLibrary:javascript": "#d3869b",
+    "variable.defaultLibrary:javascriptreact": "#d3869b",
+    "property.defaultLibrary:javascriptreact": "#d3869b",
+    "class:typescript": "#89b482",
+    "interface:typescript": "#89b482",
+    "enum:typescript": "#d3869b",
+    "enumMember:typescript": "#7daea3",
+    "namespace:typescript": "#d3869b",
+    "variable.defaultLibrary:typescript": "#d3869b",
+    "property.defaultLibrary:typescript": "#d3869b",
+    "class:typescriptreact": "#89b482",
+    "interface:typescriptreact": "#89b482",
+    "enum:typescriptreact": "#d3869b",
+    "enumMember:typescriptreact": "#7daea3",
+    "namespace:typescriptreact": "#d3869b",
+    "variable.defaultLibrary:typescriptreact": "#d3869b",
+    "property.defaultLibrary:typescriptreact": "#d3869b",
+    "intrinsic:python": "#d3869b",
+    "module:python": "#7daea3",
+    "class:python": "#89b482",
+    "macro:rust": "#89b482",
+    "namespace:rust": "#d3869b",
+    "selfKeyword:rust": "#d3869b"
+  }
+}

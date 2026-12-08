@@ -1,0 +1,39 @@
+{
+  "name": "GitHub Dark Default",
+  "document": {
+    "foreground": "#e6edf3",
+    "background": "#0d1117"
+  },
+  "syntax": {
+    "boolean": "#79c0ff",
+    "comment": "#8b949e",
+    "comment.doc": "#8b949e",
+    "constant": "#79c0ff",
+    "constructor": "#7ee787",
+    "emphasis": {
+      "foreground": "#e6edf3",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#e6edf3",
+      "bold": true
+    },
+    "function": "#d2a8ff",
+    "keyword": "#ff7b72",
+    "label": "#ffa657",
+    "link_text": "#a5d6ff",
+    "link_uri": "#a5d6ff",
+    "number": "#79c0ff",
+    "string": "#a5d6ff",
+    "string.escape": "#ff7b72",
+    "string.regex": "#a5d6ff",
+    "string.special": "#a5d6ff",
+    "string.special.symbol": "#a5d6ff",
+    "tag": "#7ee787",
+    "text.literal": "#a5d6ff",
+    "title": "#ffa657",
+    "type": "#79c0ff",
+    "variable": "#e6edf3",
+    "variable.special": "#79c0ff"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Dracula Light (Alucard)",
+  "document": {
+    "foreground": "#1f1f1f",
+    "background": "#f5f5f5"
+  },
+  "syntax": {
+    "attribute": "#036a96",
+    "boolean": "#a3144d",
+    "comment": "#635d97",
+    "comment.doc": "#a3144d",
+    "constant": "#644ac9",
+    "constructor": "#a3144d",
+    "embedded": "#1f1f1f",
+    "emphasis": {
+      "foreground": "#846e15",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#a34d14",
+      "bold": true
+    },
+    "enum": "#644ac9",
+    "function": "#14710a",
+    "hint": {
+      "foreground": "#635d97",
+      "italic": true
+    },
+    "keyword": "#a3144d",
+    "label": "#1f1f1f",
+    "link_text": {
+      "foreground": "#a3144d",
+      "italic": false
+    },
+    "link_uri": "#036a96",
+    "number": "#644ac9",
+    "operator": "#a3144d",
+    "predictive": {
+      "foreground": "#191919",
+      "italic": true
+    },
+    "preproc": "#635d97",
+    "primary": "#1f1f1f",
+    "property": "#036a96",
+    "punctuation": "#a3144d",
+    "punctuation.bracket": "#1f1f1f",
+    "punctuation.delimiter": "#a3144d",
+    "punctuation.list_marker": "#036a96",
+    "punctuation.special": "#a3144d",
+    "string": "#846e15",
+    "string.escape": "#a3144d",
+    "string.regex": "#cb3a2a",
+    "string.special": "#a3144d",
+    "string.special.symbol": "#644ac9",
+    "tag": "#a3144d",
+    "text.literal": "#14710a",
+    "title": {
+      "foreground": "#644ac9",
+      "bold": false
+    },
+    "type": "#036a96",
+    "type.interface": {
+      "foreground": "#036a96",
+      "italic": true
+    },
+    "type.super": {
+      "foreground": "#036a96",
+      "italic": true
+    },
+    "variable": "#1f1f1f",
+    "variable.member": "#1f1f1f",
+    "variable.parameter": {
+      "foreground": "#a34d14",
+      "italic": true
+    },
+    "variable.special": {
+      "foreground": "#644ac9",
+      "italic": true
+    },
+    "variant": "#644ac9"
+  }
+}

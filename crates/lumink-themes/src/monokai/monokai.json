@@ -1,0 +1,67 @@
+{
+  "name": "Monokai",
+  "document": {
+    "foreground": "#f8f8f2",
+    "background": "#272822"
+  },
+  "syntax": {
+    "attribute": "#a6e22e",
+    "boolean": "#ae81ff",
+    "comment": "#88846f",
+    "comment.doc": "#88846f",
+    "constant": "#ae81ff",
+    "constant.builtin": "#ae81ff",
+    "constructor": "#a6e22e",
+    "diff.minus": "#f92672",
+    "diff.plus": "#a6e22e",
+    "embedded": "#f8f8f2",
+    "emphasis": "#66d9ef",
+    "emphasis.strong": "#66d9ef",
+    "enum": "#a6e22e",
+    "function": "#a6e22e",
+    "function.builtin": "#66d9ef",
+    "hint": "#f8f8f266",
+    "keyword": "#f92672",
+    "label": "#f92672",
+    "link_text": "#ae81ff",
+    "link_uri": "#e6db74",
+    "namespace": "#a6e22e",
+    "number": "#ae81ff",
+    "operator": "#f92672",
+    "predictive": "#f8f8f266",
+    "preproc": "#a6e22e",
+    "primary": "#f8f8f2",
+    "property": "#f8f8f2",
+    "punctuation": "#f92672",
+    "punctuation.bracket": "#f92672",
+    "punctuation.delimiter": {
+      "foreground": "#a6e22e",
+      "italic": true
+    },
+    "punctuation.list_marker": "#a6e22e",
+    "punctuation.markup": "#f92672",
+    "punctuation.special": "#f92672",
+    "selector": "#f92672",
+    "selector.pseudo": "#a6e22e",
+    "string": "#e6db74",
+    "string.escape": "#ae81ff",
+    "string.regex": "#e6db74",
+    "string.special": "#e6db74",
+    "string.special.symbol": "#ae81ff",
+    "tag": "#f92672",
+    "text.literal": "#fd971f",
+    "title": "#a6e22e",
+    "type": "#a6e22e",
+    "type.builtin": {
+      "foreground": "#66d9ef",
+      "italic": true
+    },
+    "variable": "#f8f8f2",
+    "variable.parameter": {
+      "foreground": "#fd971f",
+      "italic": true
+    },
+    "variable.special": "#fd971f",
+    "variant": "#f8f8f2"
+  }
+}

@@ -117,3 +117,27 @@ fn default_mapping_distinguishes_class_declarations() {
         .map(|(_, role)| *role);
     assert_eq!(actual, Some("type.class.definition"), "class Box");
 }
+
+#[test]
+fn compiled_tokyo_night_distinguishes_a_parameter_declaration_and_reference() {
+    let source = "function double(value: number) { return value * 2; }";
+    let document = tokenize(&mut TypeScript::default(), source, Mode::Combined).unwrap();
+    const THEME: &[u8] = lumink_themes::tokyo_night();
+    let mut theme = lumink_core::Theme::from_bytes(THEME).unwrap();
+    let gold = [0xe0, 0xaf, 0x68, 255];
+    let gray = [0xd9, 0xd4, 0xcd, 255];
+    let syntax_parameter = [0xc0, 0xca, 0xf5, 255];
+    for expected in [[gold, gray], [syntax_parameter, syntax_parameter]] {
+        let styles = byte_styles(
+            theme
+                .prepare(document.metadata())
+                .compose(&document)
+                .unwrap(),
+        );
+        for (range, color) in [(16..21, expected[0]), (40..45, expected[1])] {
+            assert_eq!(&source[range.clone()], "value");
+            assert!(styles[range].iter().all(|s| s.foreground == Some(color)));
+        }
+        theme.semantic_rules.clear();
+    }
+}

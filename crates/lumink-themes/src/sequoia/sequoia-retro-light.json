@@ -1,0 +1,31 @@
+{
+  "name": "Sequoia Retro Light",
+  "document": {
+    "foreground": "#282930",
+    "background": "#edeef2"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#5f7982",
+      "italic": true
+    },
+    "comment": {
+      "foreground": "#565760",
+      "italic": true
+    },
+    "constant": "#4a704e",
+    "function": {
+      "foreground": "#5f7982",
+      "italic": true
+    },
+    "keyword": "#4a704e",
+    "punctuation": "#42434e",
+    "string": "#bf5238",
+    "tag": "#456a82",
+    "type": "#456a82",
+    "variable": {
+      "foreground": "#8a6539",
+      "italic": true
+    }
+  }
+}

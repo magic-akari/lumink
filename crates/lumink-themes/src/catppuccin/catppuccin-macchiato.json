@@ -1,0 +1,306 @@
+{
+  "name": "Catppuccin Macchiato",
+  "document": {
+    "foreground": "#cad3f5",
+    "background": "#24273a"
+  },
+  "syntax": {
+    "attribute": "#f5a97f",
+    "boolean": "#f5a97f",
+    "character": "#8bd5ca",
+    "character.special": "#f5bde6",
+    "comment": {
+      "foreground": "#939ab7",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#939ab7",
+      "italic": true
+    },
+    "comment.documentation": {
+      "foreground": "#939ab7",
+      "italic": true
+    },
+    "comment.error": {
+      "foreground": "#ed8796",
+      "italic": true
+    },
+    "comment.hint": {
+      "foreground": "#8aadf4",
+      "italic": true
+    },
+    "comment.info": {
+      "foreground": "#8bd5ca",
+      "italic": true
+    },
+    "comment.note": {
+      "foreground": "#f4dbd6",
+      "italic": true
+    },
+    "comment.todo": {
+      "foreground": "#f0c6c6",
+      "italic": true
+    },
+    "comment.warn": {
+      "foreground": "#eed49f",
+      "italic": true
+    },
+    "comment.warning": {
+      "foreground": "#eed49f",
+      "italic": true
+    },
+    "concept": "#7dc4e4",
+    "constant": "#f5a97f",
+    "constant.builtin": "#f5a97f",
+    "constant.macro": "#c6a0f6",
+    "constructor": "#f0c6c6",
+    "diff.minus": "#ed8796",
+    "diff.plus": "#a6da95",
+    "embedded": "#ee99a0",
+    "emphasis": {
+      "foreground": "#ee99a0",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#ee99a0",
+      "bold": true
+    },
+    "enum": {
+      "foreground": "#8bd5ca",
+      "bold": true
+    },
+    "field": "#b7bdf8",
+    "float": "#f5a97f",
+    "function": "#8aadf4",
+    "function.builtin": "#f5a97f",
+    "function.call": "#8aadf4",
+    "function.decorator": "#f5a97f",
+    "function.macro": "#8bd5ca",
+    "function.method": "#8aadf4",
+    "function.method.call": "#8aadf4",
+    "hint": {
+      "foreground": "#8087a2",
+      "italic": true
+    },
+    "keyword": "#c6a0f6",
+    "keyword.conditional": "#c6a0f6",
+    "keyword.conditional.ternary": "#c6a0f6",
+    "keyword.coroutine": "#c6a0f6",
+    "keyword.debug": "#c6a0f6",
+    "keyword.directive": "#f5bde6",
+    "keyword.directive.define": "#f5bde6",
+    "keyword.exception": "#c6a0f6",
+    "keyword.export": "#91d7e3",
+    "keyword.function": "#c6a0f6",
+    "keyword.import": "#c6a0f6",
+    "keyword.modifier": "#c6a0f6",
+    "keyword.operator": "#c6a0f6",
+    "keyword.repeat": "#c6a0f6",
+    "keyword.return": "#c6a0f6",
+    "keyword.type": "#c6a0f6",
+    "label": "#7dc4e4",
+    "link_text": "#b7bdf8",
+    "link_uri": {
+      "foreground": "#8aadf4",
+      "italic": true
+    },
+    "module": {
+      "foreground": "#eed49f",
+      "italic": true
+    },
+    "namespace": {
+      "foreground": "#eed49f",
+      "italic": true
+    },
+    "number": "#f5a97f",
+    "number.float": "#f5a97f",
+    "operator": "#91d7e3",
+    "parameter": "#ee99a0",
+    "parent": "#f5a97f",
+    "predictive": "#6e738d",
+    "predoc": "#ed8796",
+    "primary": "#ee99a0",
+    "property": "#8aadf4",
+    "punctuation": "#939ab7",
+    "punctuation.bracket": "#939ab7",
+    "punctuation.delimiter": "#939ab7",
+    "punctuation.list_marker": "#8bd5ca",
+    "punctuation.special": "#f5bde6",
+    "punctuation.special.symbol": "#f0c6c6",
+    "string": "#a6da95",
+    "string.doc": {
+      "foreground": "#8bd5ca",
+      "italic": true
+    },
+    "string.documentation": "#8bd5ca",
+    "string.escape": "#f5bde6",
+    "string.regex": "#f5a97f",
+    "string.regexp": "#f5a97f",
+    "string.special": "#f5bde6",
+    "string.special.path": "#f5bde6",
+    "string.special.symbol": "#f0c6c6",
+    "string.special.url": {
+      "foreground": "#f4dbd6",
+      "italic": true
+    },
+    "symbol": "#f5bde6",
+    "tag": "#8aadf4",
+    "tag.attribute": {
+      "foreground": "#eed49f",
+      "italic": true
+    },
+    "tag.delimiter": "#8bd5ca",
+    "tag.doctype": "#c6a0f6",
+    "text": "#cad3f5",
+    "text.literal": "#a6da95",
+    "title": {
+      "foreground": "#cad3f5",
+      "bold": true
+    },
+    "type": "#eed49f",
+    "type.builtin": {
+      "foreground": "#c6a0f6",
+      "italic": true
+    },
+    "type.class.definition": {
+      "foreground": "#eed49f",
+      "bold": true
+    },
+    "type.definition": "#eed49f",
+    "type.interface": {
+      "foreground": "#eed49f",
+      "italic": true
+    },
+    "type.super": {
+      "foreground": "#eed49f",
+      "italic": true
+    },
+    "variable": "#cad3f5",
+    "variable.builtin": "#ed8796",
+    "variable.member": "#8aadf4",
+    "variable.parameter": "#ee99a0",
+    "variable.special": {
+      "foreground": "#ed8796",
+      "italic": true
+    },
+    "variant": "#ed8796"
+  },
+  "semantic": {
+    "enumMember": "#8bd5ca",
+    "selfKeyword": "#ed8796",
+    "boolean": "#f5a97f",
+    "number": "#f5a97f",
+    "variable.defaultLibrary": "#ee99a0",
+    "class:python": "#eed49f",
+    "class.builtin:python": "#c6a0f6",
+    "variable.typeHint:python": "#eed49f",
+    "function.decorator:python": "#f5a97f",
+    "variable.readonly:javascript": "#cad3f5",
+    "variable.readonly:typescript": "#cad3f5",
+    "property.readonly:javascript": "#cad3f5",
+    "property.readonly:typescript": "#cad3f5",
+    "variable.readonly:javascriptreact": "#cad3f5",
+    "variable.readonly:typescriptreact": "#cad3f5",
+    "property.readonly:javascriptreact": "#cad3f5",
+    "property.readonly:typescriptreact": "#cad3f5",
+    "variable.readonly:scala": "#cad3f5",
+    "type.defaultLibrary:go": "#c6a0f6",
+    "variable.readonly.defaultLibrary:go": "#c6a0f6",
+    "enumMember:haskell": {
+      "foreground": "#8aadf4",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "enum:haskell": {
+      "foreground": "#eed49f",
+      "bold": false,
+      "italic": true,
+      "underline": false,
+      "strikethrough": false
+    },
+    "type:haskell": {
+      "foreground": "#eed49f",
+      "bold": false,
+      "italic": true,
+      "underline": false,
+      "strikethrough": false
+    },
+    "class:haskell": {
+      "foreground": "#eed49f",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "interface:haskell": {
+      "foreground": "#f5bde6",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "property:haskell": {
+      "foreground": "#b7bdf8",
+      "bold": false,
+      "italic": true,
+      "underline": false,
+      "strikethrough": false
+    },
+    "macro:haskell": {
+      "foreground": "#8aadf4",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "typeParameter:haskell": {
+      "foreground": "#ee99a0",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "variable:haskell": {
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "tomlArrayKey": {
+      "foreground": "#8aadf4",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "tomlTableKey": {
+      "foreground": "#8aadf4",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "builtinAttribute.attribute.library:rust": "#8aadf4",
+    "generic.attribute:rust": "#cad3f5",
+    "constant.builtin.readonly:nix": "#c6a0f6",
+    "heading": "#ed8796",
+    "text.emph": {
+      "foreground": "#ed8796",
+      "bold": false,
+      "italic": true,
+      "underline": false,
+      "strikethrough": false
+    },
+    "text.strong": {
+      "foreground": "#ed8796",
+      "bold": true,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false
+    },
+    "text.math": "#f0c6c6",
+    "pol": "#f0c6c6"
+  }
+}

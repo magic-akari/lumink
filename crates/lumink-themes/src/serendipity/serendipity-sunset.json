@@ -1,0 +1,93 @@
+{
+  "name": "Serendipity Sunset",
+  "document": {
+    "foreground": "#dee0ef",
+    "background": "#202231"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "boolean": "#d6b4b4",
+    "comment": {
+      "foreground": "#8d8f9e",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#8d8f9e",
+      "italic": true
+    },
+    "constant": "#709bbd",
+    "constructor": "#a0b6e8",
+    "embedded": "#dee0ef",
+    "emphasis": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#dee0ef",
+      "italic": false
+    },
+    "enum": "#a0b6e8",
+    "function": {
+      "foreground": "#d6b4b4",
+      "italic": true
+    },
+    "function.method": {
+      "foreground": "#d6b4b4",
+      "italic": true
+    },
+    "hint": {
+      "foreground": "#a0b6e8",
+      "background": "#363847"
+    },
+    "keyword": "#709bbd",
+    "label": "#709bbd",
+    "lifetime": "#a0b6e8",
+    "link_text": {
+      "foreground": "#d6b4b4",
+      "italic": true
+    },
+    "link_uri": "#a392dc",
+    "number": "#d6b4b4",
+    "operator": "#709bbd",
+    "predictive": "#5f6170",
+    "preproc": "#709bbd",
+    "primary": "#dee0ef",
+    "property": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "punctuation": "#6b6d7c",
+    "punctuation.bracket": "#6b6d7c",
+    "punctuation.delimiter": "#6b6d7c",
+    "punctuation.list_marker": "#709bbd",
+    "punctuation.special": "#709bbd",
+    "string": "#a392dc",
+    "string.escape": "#d6b4b4",
+    "string.regex": "#a392dc",
+    "string.special": "#709bbd",
+    "string.special.symbol": "#709bbd",
+    "tag": "#a0b6e8",
+    "text.literal": "#a392dc",
+    "title": {
+      "foreground": "#d1918f",
+      "italic": false
+    },
+    "type": "#a0b6e8",
+    "variable": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "variable.parameter": {
+      "foreground": "#aac9d4",
+      "italic": true
+    },
+    "variable.special": {
+      "foreground": "#dee0ef",
+      "italic": true
+    },
+    "variant": "#a0b6e8"
+  }
+}

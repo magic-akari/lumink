@@ -1,0 +1,67 @@
+{
+  "name": "One Dark",
+  "document": {
+    "foreground": "#acb2be",
+    "background": "#282c33"
+  },
+  "syntax": {
+    "attribute": "#74ade8",
+    "boolean": "#bf956a",
+    "comment": "#5d636f",
+    "comment.doc": "#878e98",
+    "constant": "#dfc184",
+    "constructor": "#73ade9",
+    "diff.minus": "#e06c75",
+    "diff.plus": "#98c379",
+    "embedded": "#dce0e5",
+    "emphasis": "#74ade8",
+    "emphasis.strong": {
+      "foreground": "#bf956a",
+      "bold": true
+    },
+    "enum": "#6eb4bf",
+    "function": "#73ade9",
+    "hint": "#788ca6",
+    "keyword": "#b477cf",
+    "label": "#74ade8",
+    "link_text": {
+      "foreground": "#73ade9",
+      "italic": true
+    },
+    "link_uri": "#6eb4bf",
+    "namespace": "#dce0e5",
+    "number": "#bf956a",
+    "operator": "#6eb4bf",
+    "predictive": {
+      "foreground": "#5a6a87",
+      "italic": true
+    },
+    "preproc": "#b477cf",
+    "primary": "#acb2be",
+    "property": "#d07277",
+    "punctuation": "#acb2be",
+    "punctuation.bracket": "#b2b9c6",
+    "punctuation.delimiter": "#b2b9c6",
+    "punctuation.list_marker": "#d07277",
+    "punctuation.markup": "#d07277",
+    "punctuation.special": "#b1574b",
+    "selector": "#dfc184",
+    "selector.pseudo": "#74ade8",
+    "string": "#a1c181",
+    "string.escape": "#878e98",
+    "string.regex": "#bf956a",
+    "string.special": "#bf956a",
+    "string.special.symbol": "#bf956a",
+    "tag": "#74ade8",
+    "text.literal": "#a1c181",
+    "title": {
+      "foreground": "#d07277",
+      "bold": false
+    },
+    "type": "#6eb4bf",
+    "variable": "#acb2be",
+    "variable.parameter": "#d07277",
+    "variable.special": "#bf956a",
+    "variant": "#73ade9"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Vesper",
+  "document": {
+    "foreground": "#ffffff",
+    "background": "#101010"
+  },
+  "syntax": {
+    "attribute": "#a0a0a0",
+    "comment": "#8b8b8b94",
+    "comment.doc": "#8b8b8b94",
+    "constant": "#ffc799",
+    "constructor": "#ffc799",
+    "emphasis": {
+      "foreground": "#ffffff",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#ffffff",
+      "bold": true
+    },
+    "function": "#ffc799",
+    "keyword": "#a0a0a0",
+    "label": "#ffc799",
+    "link_text": "#ffffff",
+    "link_uri": "#ffffff",
+    "number": "#ffc799",
+    "operator": "#a0a0a0",
+    "punctuation": "#a0a0a0",
+    "punctuation.bracket": "#a0a0a0",
+    "punctuation.delimiter": "#a0a0a0",
+    "punctuation.list_marker": "#a0a0a0",
+    "punctuation.special": "#a0a0a0",
+    "string": "#99ffe4",
+    "string.escape": "#ffc799",
+    "string.regex": "#99ffe4",
+    "string.special": "#99ffe4",
+    "string.special.symbol": "#99ffe4",
+    "tag": "#ffc799",
+    "text.literal": "#99ffe4",
+    "title": "#ffc799",
+    "type": "#ffc799",
+    "variable": "#ffffff",
+    "variable.special": "#a0a0a0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Sonokai Andromeda",
+  "document": {
+    "foreground": "#e4e3e1",
+    "background": "#2d293e"
+  },
+  "syntax": {
+    "boolean": "#b39df3",
+    "comment": {
+      "foreground": "#7f8490",
+      "italic": true
+    },
+    "constant": "#b39df3",
+    "constant.builtin": "#b39df3",
+    "function": "#91d085",
+    "function.builtin": "#91d085",
+    "function.method": "#91d085",
+    "keyword": "#fc5d7c",
+    "keyword.control": "#fc5d7c",
+    "keyword.modifier": "#fc5d7c",
+    "keyword.operator": "#fc5d7c",
+    "number": "#b39df3",
+    "property": "#e4e3e1",
+    "punctuation": "#7f8490",
+    "punctuation.bracket": "#7f8490",
+    "punctuation.delimiter": "#7f8490",
+    "string": "#e7c664",
+    "string.escape": "#b39df3",
+    "string.regexp": "#e7c664",
+    "tag": "#fc5d7c",
+    "tag.attribute": {
+      "foreground": "#81c1d4",
+      "italic": true
+    },
+    "type": {
+      "foreground": "#81c1d4",
+      "italic": true
+    },
+    "type.builtin": {
+      "foreground": "#81c1d4",
+      "italic": true
+    },
+    "variable": "#e4e3e1",
+    "variable.builtin": "#fc5d7c",
+    "variable.parameter": {
+      "foreground": "#f39660",
+      "italic": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Horizon",
+  "document": {
+    "foreground": "#bbbbbb",
+    "background": "#1c1e26"
+  },
+  "syntax": {
+    "attribute": "#f09483e6",
+    "comment": {
+      "foreground": "#bbbbbb4d",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#bbbbbb4d",
+      "italic": true
+    },
+    "constant": "#f09483e6",
+    "constructor": "#e95678e6",
+    "emphasis": {
+      "foreground": "#25b0bce6",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#b877dbe6",
+      "bold": true
+    },
+    "function": "#25b0bce6",
+    "keyword": "#b877dbe6",
+    "label": "#fac29ae6",
+    "link_text": "#fab795e6",
+    "link_uri": "#fab795e6",
+    "number": "#f09483e6",
+    "operator": "#bbbbbb",
+    "property": "#e95678e6",
+    "punctuation": "#bbbbbb",
+    "punctuation.bracket": "#bbbbbb",
+    "punctuation.delimiter": "#bbbbbb",
+    "punctuation.list_marker": "#bbbbbb",
+    "punctuation.special": "#bbbbbb",
+    "tag": "#e95678e6",
+    "title": "#fac29ae6",
+    "type": "#fac29ae6",
+    "variable": "#e95678e6",
+    "variable.special": {
+      "foreground": "#fac29ae6",
+      "italic": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Sequoia Monochrome",
+  "document": {
+    "foreground": "#868690",
+    "background": "#0f1014"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#999eb2",
+      "italic": true
+    },
+    "comment": {
+      "foreground": "#43444d",
+      "italic": true
+    },
+    "constant": "#626983",
+    "function": {
+      "foreground": "#999eb2",
+      "italic": true
+    },
+    "keyword": "#626983",
+    "punctuation": "#575861",
+    "string": "#d3d5de",
+    "tag": "#7c829d",
+    "type": "#7c829d",
+    "variable": {
+      "foreground": "#b6bac8",
+      "italic": true
+    }
+  }
+}

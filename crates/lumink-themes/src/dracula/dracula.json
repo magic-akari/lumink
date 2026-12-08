@@ -1,0 +1,82 @@
+{
+  "name": "Dracula Theme",
+  "document": {
+    "foreground": "#f8f8f2",
+    "background": "#282a36"
+  },
+  "syntax": {
+    "attribute": "#8be9fd",
+    "boolean": "#ff79c6",
+    "comment": "#6272a4",
+    "comment.doc": "#ff79c6",
+    "constant": "#bd93f9",
+    "constructor": "#ff79c6",
+    "embedded": "#f8f8f2",
+    "emphasis": {
+      "foreground": "#f1fa8c",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#ffb86c",
+      "bold": true
+    },
+    "enum": "#bd93f9",
+    "function": "#50fa7b",
+    "hint": {
+      "foreground": "#6272a4",
+      "italic": true
+    },
+    "keyword": "#ff79c6",
+    "label": "#f8f8f2",
+    "link_text": {
+      "foreground": "#ff79c6",
+      "italic": false
+    },
+    "link_uri": "#8be9fd",
+    "number": "#bd93f9",
+    "operator": "#ff79c6",
+    "predictive": {
+      "foreground": "#c6c6c2",
+      "italic": true
+    },
+    "preproc": "#6272a4",
+    "primary": "#f8f8f2",
+    "property": "#8be9fd",
+    "punctuation": "#ff79c6",
+    "punctuation.bracket": "#f8f8f2",
+    "punctuation.delimiter": "#ff79c6",
+    "punctuation.list_marker": "#8be9fd",
+    "punctuation.special": "#ff79c6",
+    "string": "#f1fa8c",
+    "string.escape": "#ff79c6",
+    "string.regex": "#ff5555",
+    "string.special": "#ff79c6",
+    "string.special.symbol": "#bd93f9",
+    "tag": "#ff79c6",
+    "text.literal": "#50fa7b",
+    "title": {
+      "foreground": "#bd93f9",
+      "bold": false
+    },
+    "type": "#8be9fd",
+    "type.interface": {
+      "foreground": "#8be9fd",
+      "italic": true
+    },
+    "type.super": {
+      "foreground": "#8be9fd",
+      "italic": true
+    },
+    "variable": "#f8f8f2",
+    "variable.member": "#f8f8f2",
+    "variable.parameter": {
+      "foreground": "#ffb86c",
+      "italic": true
+    },
+    "variable.special": {
+      "foreground": "#bd93f9",
+      "italic": true
+    },
+    "variant": "#bd93f9"
+  }
+}

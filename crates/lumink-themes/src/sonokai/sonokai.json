@@ -1,0 +1,50 @@
+{
+  "name": "Sonokai",
+  "document": {
+    "foreground": "#e2e2e3",
+    "background": "#2c2e34"
+  },
+  "syntax": {
+    "boolean": "#b39df3",
+    "comment": {
+      "foreground": "#7f8490",
+      "italic": true
+    },
+    "constant": "#b39df3",
+    "constant.builtin": "#b39df3",
+    "function": "#9ed072",
+    "function.builtin": "#9ed072",
+    "function.method": "#9ed072",
+    "keyword": "#fc5d7c",
+    "keyword.control": "#fc5d7c",
+    "keyword.modifier": "#fc5d7c",
+    "keyword.operator": "#fc5d7c",
+    "number": "#b39df3",
+    "property": "#e2e2e3",
+    "punctuation": "#7f8490",
+    "punctuation.bracket": "#7f8490",
+    "punctuation.delimiter": "#7f8490",
+    "string": "#e7c664",
+    "string.escape": "#b39df3",
+    "string.regexp": "#e7c664",
+    "tag": "#fc5d7c",
+    "tag.attribute": {
+      "foreground": "#76cce0",
+      "italic": true
+    },
+    "type": {
+      "foreground": "#76cce0",
+      "italic": true
+    },
+    "type.builtin": {
+      "foreground": "#76cce0",
+      "italic": true
+    },
+    "variable": "#e2e2e3",
+    "variable.builtin": "#fc5d7c",
+    "variable.parameter": {
+      "foreground": "#f39660",
+      "italic": true
+    }
+  }
+}

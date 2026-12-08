@@ -1,0 +1,73 @@
+{
+  "name": "One Light",
+  "document": {
+    "foreground": "#383a42",
+    "background": "#fafafa"
+  },
+  "syntax": {
+    "attribute": "#986801",
+    "boolean": "#986801",
+    "comment": {
+      "foreground": "#a0a1a7",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#a0a1a7",
+      "italic": true
+    },
+    "constant": "#986801",
+    "constructor": "#4078f2",
+    "embedded": "#383a42",
+    "emphasis": {
+      "foreground": "#a626a4",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#986801",
+      "bold": true
+    },
+    "enum": "#c18401",
+    "function": "#4078f2",
+    "function.method": "#4078f2",
+    "function.special.definition": "#4078f2",
+    "hint": "#9d9d9f",
+    "keyword": "#a626a4",
+    "keyword.operator": "#a626a4",
+    "label": "#e45649",
+    "link_text": "#4078f2",
+    "link_uri": "#a626a4",
+    "number": "#986801",
+    "operator": "#0184bc",
+    "predictive": {
+      "foreground": "#a0a1a7",
+      "italic": true
+    },
+    "preproc": "#a626a4",
+    "primary": "#383a42",
+    "property": "#e45649",
+    "property.json_key": "#e45649",
+    "punctuation": "#383a42",
+    "punctuation.bracket": "#383a42",
+    "punctuation.delimiter": "#383a42",
+    "punctuation.list_marker": "#e45649",
+    "punctuation.special": "#ca1243",
+    "string": "#50a14f",
+    "string.escape": "#0184bc",
+    "string.regex": "#0184bc",
+    "string.special": "#0184bc",
+    "string.special.symbol": "#0184bc",
+    "tag": "#e45649",
+    "text.literal": "#50a14f",
+    "title": {
+      "foreground": "#e45649",
+      "bold": true
+    },
+    "type": "#c18401",
+    "type.builtin": "#0184bc",
+    "variable": "#e45649",
+    "variable.builtin": "#e45649",
+    "variable.parameter": "#383a42",
+    "variable.special": "#e45649",
+    "variant": "#c18401"
+  }
+}

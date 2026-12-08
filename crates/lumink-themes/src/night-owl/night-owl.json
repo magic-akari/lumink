@@ -1,0 +1,116 @@
+{
+  "name": "Night Owl",
+  "document": {
+    "foreground": "#d6deeb",
+    "background": "#011627"
+  },
+  "syntax": {
+    "attribute": {
+      "foreground": "#c5e478",
+      "italic": true
+    },
+    "boolean": "#ff5874",
+    "comment": {
+      "foreground": "#637777",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#637777",
+      "italic": true
+    },
+    "constant": "#82aaff",
+    "constant.builtin": "#ff5874",
+    "constructor": {
+      "foreground": "#82aaff",
+      "italic": false
+    },
+    "diff.minus": "#ef5350",
+    "diff.plus": "#9ccc65",
+    "embedded": "#d6deeb",
+    "emphasis": {
+      "foreground": "#82aaff",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#ffcb8b",
+      "bold": true
+    },
+    "enum": "#ffcb8b",
+    "function": {
+      "foreground": "#82aaff",
+      "italic": true
+    },
+    "function.method": {
+      "foreground": "#82aaff",
+      "italic": true
+    },
+    "hint": "#829d9d",
+    "keyword": {
+      "foreground": "#c792ea",
+      "italic": true
+    },
+    "keyword.control": {
+      "foreground": "#c792ea",
+      "italic": true
+    },
+    "keyword.declaration": {
+      "foreground": "#c792ea",
+      "italic": false
+    },
+    "label": "#82aaff",
+    "link_text": {
+      "foreground": "#82aaff",
+      "italic": false
+    },
+    "link_uri": "#7fdbca",
+    "namespace": "#d6deeb",
+    "number": "#f78c6c",
+    "operator": "#c792ea",
+    "predictive": {
+      "foreground": "#5f7e97",
+      "italic": true
+    },
+    "preproc": {
+      "foreground": "#c792ea",
+      "italic": true
+    },
+    "primary": "#d6deeb",
+    "property": "#d6deeb",
+    "punctuation": {
+      "foreground": "#d6deeb",
+      "italic": false
+    },
+    "punctuation.bracket": {
+      "foreground": "#ffd602",
+      "italic": false
+    },
+    "punctuation.delimiter": {
+      "foreground": "#d6deeb",
+      "italic": false
+    },
+    "punctuation.list_marker": "#7fdbca",
+    "punctuation.markup": "#7fdbca",
+    "punctuation.special": {
+      "foreground": "#82aaff",
+      "italic": true
+    },
+    "selector": "#c5e478",
+    "selector.pseudo": "#82aaff",
+    "string": "#ecc48d",
+    "string.escape": "#f78c6c",
+    "string.regex": "#5ca7e4",
+    "string.special": "#ecc48d",
+    "string.special.symbol": "#ecc48d",
+    "tag": "#caece6",
+    "text.literal": "#ecc48d",
+    "title": {
+      "foreground": "#82aaff",
+      "bold": true
+    },
+    "type": "#ffcb8b",
+    "type.builtin": "#c5e478",
+    "variable": "#d6deeb",
+    "variable.special": "#7fdbca",
+    "variant": "#ffcb8b"
+  }
+}

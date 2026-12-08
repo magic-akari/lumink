@@ -1,0 +1,96 @@
+{
+  "name": "Aurora",
+  "document": {
+    "foreground": "#ebece6",
+    "background": "#131318"
+  },
+  "syntax": {
+    "attribute": "#50fb7b",
+    "boolean": "#fc4cb4",
+    "comment": {
+      "foreground": "#6a6a72",
+      "italic": true
+    },
+    "comment.doc": {
+      "foreground": "#7a7a82",
+      "italic": true
+    },
+    "constant": "#fc4cb4",
+    "constructor": "#8be9fd",
+    "emphasis": {
+      "foreground": "#f0fb8c",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#f0fb8c",
+      "bold": true
+    },
+    "enum": "#8be9fd",
+    "function": "#50fb7b",
+    "function.builtin": "#50fb7b",
+    "function.call": "#50fb7b",
+    "function.definition": "#50fb7b",
+    "function.method": "#50fb7b",
+    "function.special.definition": "#50fb7b",
+    "hint": {
+      "foreground": "#6a6a72",
+      "italic": true
+    },
+    "identifier": "#ffb86c",
+    "include": "#ffb86c",
+    "keyword": "#49baff",
+    "label": "#49baff",
+    "link_text": "#49baff",
+    "link_uri": "#8be9fd",
+    "module": "#ffb86c",
+    "namespace": "#ffb86c",
+    "number": "#fc4cb4",
+    "operator": "#ebece6",
+    "parameter": {
+      "foreground": "#8be9fd",
+      "italic": true
+    },
+    "predictive": {
+      "foreground": "#5a5a64",
+      "italic": true
+    },
+    "preproc": "#49baff",
+    "primary": "#ebece6",
+    "property": "#8be9fd",
+    "punctuation": "#9a9a9e",
+    "punctuation.bracket": "#9a9a9e",
+    "punctuation.delimiter": "#9a9a9e",
+    "punctuation.list_marker": "#fc4346",
+    "punctuation.special": "#fc4cb4",
+    "string": "#f0fb8c",
+    "string.escape": "#fc4cb4",
+    "string.regex": "#fc4346",
+    "string.special": "#fc4cb4",
+    "string.special.symbol": "#8be9fd",
+    "tag": "#fc4346",
+    "text.literal": "#f0fb8c",
+    "title": {
+      "foreground": "#50fb7b",
+      "bold": true
+    },
+    "type": "#8be9fd",
+    "type.builtin": "#8be9fd",
+    "type.class": "#8be9fd",
+    "type.interface": {
+      "foreground": "#8be9fd",
+      "italic": true
+    },
+    "variable": "#ffb86c",
+    "variable.builtin": {
+      "foreground": "#fc4cb4",
+      "italic": true
+    },
+    "variable.member": "#8be9fd",
+    "variable.parameter": {
+      "foreground": "#8be9fd",
+      "italic": true
+    },
+    "variable.special": "#fc4cb4",
+    "variant": "#8be9fd"
+  }
+}

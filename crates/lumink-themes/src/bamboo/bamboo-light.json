@@ -1,0 +1,88 @@
+{
+  "name": "Bamboo Light",
+  "document": {
+    "foreground": "#3a4238",
+    "background": "#fff8f0"
+  },
+  "syntax": {
+    "attribute": "#188a9e",
+    "boolean": "#df5926",
+    "comment": "#6f4c05",
+    "comment.doc": "#6f4c05",
+    "constant": "#df5926",
+    "constructor": "#a77b00",
+    "embedded": "#3a4238",
+    "emphasis": {
+      "foreground": "#188a9e",
+      "italic": true
+    },
+    "emphasis.strong": {
+      "foreground": "#27850b",
+      "bold": true
+    },
+    "enum": "#df5926",
+    "function": "#1745d5",
+    "hint": {
+      "foreground": "#1745d5",
+      "bold": true
+    },
+    "keyword": "#8a4adf",
+    "label": "#df5926",
+    "link_text": {
+      "foreground": "#1745d5",
+      "italic": false
+    },
+    "link_uri": "#188a9e",
+    "markup.table": "#c05050",
+    "number": "#df5926",
+    "operator": "#ccccff",
+    "predictive": {
+      "foreground": "#8a4adf",
+      "italic": true
+    },
+    "preproc": "#8a4adf",
+    "primary": "#3a4238",
+    "property": "#188a9e",
+    "punctuation": "#3a4238",
+    "punctuation.bracket": "#3a4238",
+    "punctuation.delimiter": "#3a4238",
+    "punctuation.list_marker": "#a1a7a0",
+    "punctuation.special": "#c05050",
+    "string": "#27850b",
+    "string.escape": "#c05050",
+    "string.regex": "#df5926",
+    "string.special": "#df5926",
+    "string.special.symbol": "#df5926",
+    "tag": "#8a4adf",
+    "text.literal": "#27850b",
+    "title": {
+      "foreground": "#df5926",
+      "bold": false
+    },
+    "type": "#a77b00",
+    "variable": "#3a4238",
+    "variable.builtin": "#df5926",
+    "variable.defaultLibrary": "#c72a3c",
+    "variable.env": "#df5926",
+    "variable.parameter": {
+      "foreground": "#c05050",
+      "italic": true
+    },
+    "variable.readonly": "#df5926",
+    "variable.special": "#df5926",
+    "variant": "#a77b00"
+  },
+  "semantic": {
+    "parameter": {
+      "foreground": "#c05050",
+      "bold": false,
+      "italic": true,
+      "underline": false,
+      "strikethrough": false
+    },
+    "property": "#188a9e",
+    "variable.constant": "#df5926",
+    "variable.readonly": "#df5926",
+    "variable.defaultLibrary": "#c72a3c"
+  }
+}

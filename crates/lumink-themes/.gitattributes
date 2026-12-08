@@ -1,0 +1,2 @@
+# Preserve original license bytes, including upstream spacing.
+src/**/*.license -text whitespace=-blank-at-eof,-blank-at-eol
