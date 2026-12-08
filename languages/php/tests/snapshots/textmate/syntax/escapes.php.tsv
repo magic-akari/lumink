@@ -1,0 +1,31 @@
+# {"rootScope":"text.html.php","source":{"sha256":"5fec8c19c8f8bd26a5e7fc947f398d613a1735e8767f0378be4305f31bb905cd","byteLength":87}}
+0	5	text.html.php	meta.embedded.block.php	punctuation.section.embedded.begin.php
+7	8	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+8	14	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+14	15	text.html.php	meta.embedded.block.php	source.php
+15	16	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+16	17	text.html.php	meta.embedded.block.php	source.php
+17	18	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	punctuation.definition.string.begin.php
+18	27	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php
+27	29	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.php
+29	33	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.octal.php
+33	37	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.hex.php
+37	46	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.unicode.php
+46	48	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.php
+48	50	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.php
+50	52	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.php
+52	53	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	punctuation.definition.string.end.php
+53	54	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+56	57	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+57	64	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+64	65	text.html.php	meta.embedded.block.php	source.php
+65	66	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+66	67	text.html.php	meta.embedded.block.php	source.php
+67	68	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.begin.php
+68	71	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+71	73	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	constant.character.escape.php
+73	76	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+76	78	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	constant.character.escape.php
+78	83	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+83	84	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.end.php
+84	85	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php

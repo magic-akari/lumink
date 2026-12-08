@@ -1,0 +1,24 @@
+# {"rootScope":"text.html.php","source":{"sha256":"f889580eed3650adc3d76a6e754019ae5e54da9205bd0d3b0cca8043d0e4232c","byteLength":114}}
+0	2	text.html.php	comment.line.shebang.php	punctuation.definition.comment.php
+2	18	text.html.php	comment.line.shebang.php
+19	24	text.html.php	meta.embedded.block.php	punctuation.section.embedded.begin.php
+25	27	text.html.php	meta.embedded.block.php	source.php	comment.line.double-slash.php	punctuation.definition.comment.php
+27	37	text.html.php	meta.embedded.block.php	source.php	comment.line.double-slash.php
+38	40	text.html.php	meta.embedded.block.php	source.php	punctuation.whitespace.comment.leading.php
+40	41	text.html.php	meta.embedded.block.php	source.php	comment.line.number-sign.php	punctuation.definition.comment.php
+41	49	text.html.php	meta.embedded.block.php	source.php	comment.line.number-sign.php
+50	52	text.html.php	meta.embedded.block.php	source.php	comment.block.php	punctuation.definition.comment.php
+52	58	text.html.php	meta.embedded.block.php	source.php	comment.block.php
+59	66	text.html.php	meta.embedded.block.php	source.php	comment.block.php
+67	68	text.html.php	meta.embedded.block.php	source.php	comment.block.php
+68	70	text.html.php	meta.embedded.block.php	source.php	comment.block.php	punctuation.definition.comment.php
+71	74	text.html.php	meta.embedded.block.php	source.php	comment.block.documentation.phpdoc.php	punctuation.definition.comment.php
+74	98	text.html.php	meta.embedded.block.php	source.php	comment.block.documentation.phpdoc.php
+98	100	text.html.php	meta.embedded.block.php	source.php	comment.block.documentation.phpdoc.php	punctuation.definition.comment.php
+101	102	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+102	107	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+107	108	text.html.php	meta.embedded.block.php	source.php
+108	109	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+109	110	text.html.php	meta.embedded.block.php	source.php
+110	112	text.html.php	meta.embedded.block.php	source.php	constant.numeric.decimal.php
+112	113	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php

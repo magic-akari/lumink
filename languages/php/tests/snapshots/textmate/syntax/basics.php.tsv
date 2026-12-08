@@ -1,0 +1,71 @@
+# {"rootScope":"text.html.php","source":{"sha256":"4836417b62a59db609c98dd38d01db0e36502ee6eeb2c9a42cdd8a2b95390442","byteLength":127}}
+0	5	text.html.php	meta.embedded.block.php	punctuation.section.embedded.begin.php
+6	7	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+7	11	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+11	12	text.html.php	meta.embedded.block.php	source.php
+12	13	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+13	14	text.html.php	meta.embedded.block.php	source.php
+14	15	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.begin.php
+15	24	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+24	25	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.end.php
+25	26	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+27	28	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+28	34	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+34	35	text.html.php	meta.embedded.block.php	source.php
+35	36	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+36	37	text.html.php	meta.embedded.block.php	source.php
+37	38	text.html.php	meta.embedded.block.php	source.php	punctuation.section.array.begin.php
+38	39	text.html.php	meta.embedded.block.php	source.php	constant.numeric.decimal.php
+39	40	text.html.php	meta.embedded.block.php	source.php	punctuation.separator.delimiter.php
+40	41	text.html.php	meta.embedded.block.php	source.php
+41	42	text.html.php	meta.embedded.block.php	source.php	constant.numeric.decimal.php
+42	43	text.html.php	meta.embedded.block.php	source.php	constant.numeric.decimal.php	punctuation.separator.decimal.period.php
+43	44	text.html.php	meta.embedded.block.php	source.php	constant.numeric.decimal.php
+44	45	text.html.php	meta.embedded.block.php	source.php	punctuation.separator.delimiter.php
+45	46	text.html.php	meta.embedded.block.php	source.php
+46	50	text.html.php	meta.embedded.block.php	source.php	constant.numeric.hex.php
+50	51	text.html.php	meta.embedded.block.php	source.php	punctuation.separator.delimiter.php
+51	52	text.html.php	meta.embedded.block.php	source.php
+52	56	text.html.php	meta.embedded.block.php	source.php	constant.language.php
+56	57	text.html.php	meta.embedded.block.php	source.php	punctuation.separator.delimiter.php
+57	58	text.html.php	meta.embedded.block.php	source.php
+58	63	text.html.php	meta.embedded.block.php	source.php	constant.language.php
+63	64	text.html.php	meta.embedded.block.php	source.php	punctuation.separator.delimiter.php
+64	65	text.html.php	meta.embedded.block.php	source.php
+65	69	text.html.php	meta.embedded.block.php	source.php	constant.language.php
+69	70	text.html.php	meta.embedded.block.php	source.php	punctuation.section.array.end.php
+70	71	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+72	76	text.html.php	meta.embedded.block.php	source.php	support.function.construct.output.php
+76	77	text.html.php	meta.embedded.block.php	source.php
+77	78	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+78	82	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+82	83	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+84	86	text.html.php	meta.embedded.block.php	source.php	keyword.control.if.php
+86	87	text.html.php	meta.embedded.block.php	source.php
+87	88	text.html.php	meta.embedded.block.php	source.php	punctuation.definition.begin.bracket.round.php
+88	89	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+89	93	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+93	94	text.html.php	meta.embedded.block.php	source.php
+94	97	text.html.php	meta.embedded.block.php	source.php	keyword.operator.comparison.php
+97	98	text.html.php	meta.embedded.block.php	source.php
+98	99	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.begin.php
+99	100	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.end.php
+100	101	text.html.php	meta.embedded.block.php	source.php	punctuation.definition.end.bracket.round.php
+101	102	text.html.php	meta.embedded.block.php	source.php
+102	103	text.html.php	meta.embedded.block.php	source.php	punctuation.definition.begin.bracket.curly.php
+103	104	text.html.php	meta.embedded.block.php	source.php
+104	105	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+105	110	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+110	111	text.html.php	meta.embedded.block.php	source.php
+111	112	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+112	113	text.html.php	meta.embedded.block.php	source.php
+113	114	text.html.php	meta.embedded.block.php	source.php	punctuation.definition.storage-type.begin.bracket.round.php
+114	117	text.html.php	meta.embedded.block.php	source.php	storage.type.php	storage.type.cast.int.php
+117	118	text.html.php	meta.embedded.block.php	source.php	punctuation.definition.storage-type.end.bracket.round.php
+118	119	text.html.php	meta.embedded.block.php	source.php
+119	120	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.begin.php
+120	122	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+122	123	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.end.php
+123	124	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+124	125	text.html.php	meta.embedded.block.php	source.php
+125	126	text.html.php	meta.embedded.block.php	source.php	punctuation.definition.end.bracket.curly.php

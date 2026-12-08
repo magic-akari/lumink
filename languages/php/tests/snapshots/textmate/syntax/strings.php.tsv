@@ -1,0 +1,65 @@
+# {"rootScope":"text.html.php","source":{"sha256":"f75b8fb564ae42745dc0490224b27b7b2573090f696fa196d5517f943e3293e9","byteLength":162}}
+0	5	text.html.php	meta.embedded.block.php	punctuation.section.embedded.begin.php
+6	7	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+7	11	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+11	12	text.html.php	meta.embedded.block.php	source.php
+12	13	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+13	14	text.html.php	meta.embedded.block.php	source.php
+14	15	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.begin.php
+15	20	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+20	21	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.end.php
+21	22	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+23	24	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+24	30	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+30	31	text.html.php	meta.embedded.block.php	source.php
+31	32	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+32	33	text.html.php	meta.embedded.block.php	source.php
+33	34	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.begin.php
+34	37	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+37	39	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	constant.character.escape.php
+39	42	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+42	44	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	constant.character.escape.php
+44	49	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php
+49	50	text.html.php	meta.embedded.block.php	source.php	string.quoted.single.php	punctuation.definition.string.end.php
+50	51	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+52	53	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+53	57	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+57	58	text.html.php	meta.embedded.block.php	source.php
+58	59	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+59	60	text.html.php	meta.embedded.block.php	source.php
+60	61	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	punctuation.definition.string.begin.php
+61	67	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php
+67	68	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	punctuation.definition.variable.php
+68	69	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	variable.other.php	punctuation.definition.variable.php
+69	73	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	variable.other.php
+73	74	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	punctuation.definition.variable.php
+74	76	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	constant.character.escape.php
+76	80	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php
+80	81	text.html.php	meta.embedded.block.php	source.php	string.quoted.double.php	punctuation.definition.string.end.php
+81	82	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+83	84	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+84	92	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+92	93	text.html.php	meta.embedded.block.php	source.php
+93	94	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+94	95	text.html.php	meta.embedded.block.php	source.php
+95	98	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php	punctuation.definition.string.php
+98	102	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php	keyword.operator.heredoc.php
+103	109	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php
+109	110	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php	punctuation.definition.variable.php
+110	111	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php	variable.other.php	punctuation.definition.variable.php
+111	115	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php	variable.other.php
+115	116	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php	punctuation.definition.variable.php
+117	121	text.html.php	meta.embedded.block.php	source.php	string.unquoted.heredoc.php	keyword.operator.heredoc.php
+121	122	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php
+123	124	text.html.php	meta.embedded.block.php	source.php	variable.other.php	punctuation.definition.variable.php
+124	131	text.html.php	meta.embedded.block.php	source.php	variable.other.php
+131	132	text.html.php	meta.embedded.block.php	source.php
+132	133	text.html.php	meta.embedded.block.php	source.php	keyword.operator.assignment.php
+133	134	text.html.php	meta.embedded.block.php	source.php
+134	137	text.html.php	meta.embedded.block.php	source.php	string.unquoted.nowdoc.php	punctuation.definition.string.php
+137	138	text.html.php	meta.embedded.block.php	source.php	string.unquoted.nowdoc.php
+138	142	text.html.php	meta.embedded.block.php	source.php	string.unquoted.nowdoc.php	keyword.operator.nowdoc.php
+142	143	text.html.php	meta.embedded.block.php	source.php	string.unquoted.nowdoc.php
+144	155	text.html.php	meta.embedded.block.php	source.php	string.unquoted.nowdoc.php
+156	160	text.html.php	meta.embedded.block.php	source.php	string.unquoted.nowdoc.php	keyword.operator.nowdoc.php
+160	161	text.html.php	meta.embedded.block.php	source.php	punctuation.terminator.expression.php

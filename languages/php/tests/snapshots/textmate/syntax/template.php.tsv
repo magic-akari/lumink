@@ -1,0 +1,62 @@
+# {"rootScope":"text.html.php","source":{"sha256":"24da95f9861f465306e87f37d52bf50cf1ea81b2d55f729fce64d9b1f95ccf0d","byteLength":137}}
+0	2	text.html.php	meta.tag.metadata.doctype.html	punctuation.definition.tag.begin.html
+2	9	text.html.php	meta.tag.metadata.doctype.html	entity.name.tag.html
+9	10	text.html.php	meta.tag.metadata.doctype.html
+10	14	text.html.php	meta.tag.metadata.doctype.html	entity.other.attribute-name.html
+14	15	text.html.php	meta.tag.metadata.doctype.html	punctuation.definition.tag.end.html
+16	17	text.html.php	meta.tag.structure.main.start.html	punctuation.definition.tag.begin.html
+17	21	text.html.php	meta.tag.structure.main.start.html	entity.name.tag.html
+21	22	text.html.php	meta.tag.structure.main.start.html
+22	27	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	entity.other.attribute-name.html
+27	28	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	punctuation.separator.key-value.html
+28	29	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	punctuation.definition.string.begin.html
+29	32	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	punctuation.section.embedded.begin.php
+32	33	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php
+33	38	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php	meta.function-call.php	entity.name.function.php
+38	39	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php	meta.function-call.php	punctuation.definition.arguments.begin.bracket.round.php
+39	40	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php	meta.function-call.php	string.quoted.single.php	punctuation.definition.string.begin.php
+40	44	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php	meta.function-call.php	string.quoted.single.php
+44	45	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php	meta.function-call.php	string.quoted.single.php	punctuation.definition.string.end.php
+45	46	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php	meta.function-call.php	punctuation.definition.arguments.end.bracket.round.php
+46	47	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	source.php
+47	48	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	punctuation.section.embedded.end.php	source.php
+48	49	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	meta.embedded.line.php	punctuation.section.embedded.end.php
+49	56	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html
+56	57	text.html.php	meta.tag.structure.main.start.html	meta.attribute.title.html	string.quoted.double.html	punctuation.definition.string.end.html
+57	58	text.html.php	meta.tag.structure.main.start.html	punctuation.definition.tag.end.html
+59	64	text.html.php	meta.embedded.line.php	punctuation.section.embedded.begin.php
+64	65	text.html.php	meta.embedded.line.php	source.php
+65	66	text.html.php	meta.embedded.line.php	source.php	variable.other.php	punctuation.definition.variable.php
+66	70	text.html.php	meta.embedded.line.php	source.php	variable.other.php
+70	71	text.html.php	meta.embedded.line.php	source.php
+71	72	text.html.php	meta.embedded.line.php	source.php	keyword.operator.assignment.php
+72	73	text.html.php	meta.embedded.line.php	source.php
+73	74	text.html.php	meta.embedded.line.php	source.php	string.quoted.single.php	punctuation.definition.string.begin.php
+74	79	text.html.php	meta.embedded.line.php	source.php	string.quoted.single.php
+79	80	text.html.php	meta.embedded.line.php	source.php	string.quoted.single.php	punctuation.definition.string.end.php
+80	81	text.html.php	meta.embedded.line.php	source.php	punctuation.terminator.expression.php
+81	82	text.html.php	meta.embedded.line.php	source.php
+82	86	text.html.php	meta.embedded.line.php	source.php	support.function.construct.output.php
+86	87	text.html.php	meta.embedded.line.php	source.php
+87	88	text.html.php	meta.embedded.line.php	source.php	variable.other.php	punctuation.definition.variable.php
+88	92	text.html.php	meta.embedded.line.php	source.php	variable.other.php
+92	93	text.html.php	meta.embedded.line.php	source.php	punctuation.terminator.expression.php
+93	94	text.html.php	meta.embedded.line.php	source.php
+94	95	text.html.php	meta.embedded.line.php	punctuation.section.embedded.end.php	source.php
+95	96	text.html.php	meta.embedded.line.php	punctuation.section.embedded.end.php
+97	98	text.html.php	meta.tag.structure.article.start.html	punctuation.definition.tag.begin.html
+98	105	text.html.php	meta.tag.structure.article.start.html	entity.name.tag.html
+105	106	text.html.php	meta.tag.structure.article.start.html	punctuation.definition.tag.end.html
+106	109	text.html.php	meta.embedded.line.php	punctuation.section.embedded.begin.php
+109	110	text.html.php	meta.embedded.line.php	source.php
+110	111	text.html.php	meta.embedded.line.php	source.php	variable.other.php	punctuation.definition.variable.php
+111	115	text.html.php	meta.embedded.line.php	source.php	variable.other.php
+115	116	text.html.php	meta.embedded.line.php	source.php
+116	117	text.html.php	meta.embedded.line.php	punctuation.section.embedded.end.php	source.php
+117	118	text.html.php	meta.embedded.line.php	punctuation.section.embedded.end.php
+118	120	text.html.php	meta.tag.structure.article.end.html	punctuation.definition.tag.begin.html
+120	127	text.html.php	meta.tag.structure.article.end.html	entity.name.tag.html
+127	128	text.html.php	meta.tag.structure.article.end.html	punctuation.definition.tag.end.html
+129	131	text.html.php	meta.tag.structure.main.end.html	punctuation.definition.tag.begin.html
+131	135	text.html.php	meta.tag.structure.main.end.html	entity.name.tag.html
+135	136	text.html.php	meta.tag.structure.main.end.html	punctuation.definition.tag.end.html

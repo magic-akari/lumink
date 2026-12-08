@@ -1,0 +1,55 @@
+//! Parse once and select one syntax projection; keep parser lifetimes local.
+
+use lumink_core::{SyntaxMode, TokenStreams};
+use mago_allocator::LocalArena;
+use mago_database::file::FileId;
+use mago_syntax::{
+    lexer::Lexer,
+    parser::parse_file_content_with_settings,
+    settings::{LexerSettings, ParserSettings},
+    token::Token,
+};
+use mago_syntax_core::input::Input;
+
+use crate::{PhpError, syntax, vscode};
+
+enum Projection<'source> {
+    Zed(Vec<lumink_core::Capture>),
+    Vscode(vscode::Plan<'source>),
+}
+
+pub(super) fn collect(source: &str, syntax: SyntaxMode) -> Result<TokenStreams, PhpError> {
+    u32::try_from(source.len()).map_err(|_| PhpError::SourceTooLarge)?;
+    let plan = {
+        let arena = LocalArena::new();
+        let file = FileId::new(b"input.php");
+        let settings = ParserSettings {
+            recover_incomplete: true,
+            elide_detached_whitespace: true,
+            ..ParserSettings::default()
+        };
+        let program = parse_file_content_with_settings(&arena, file, source.as_bytes(), settings);
+        match syntax {
+            SyntaxMode::Zed => Projection::Zed(syntax::collect(program, file, source)),
+            SyntaxMode::Vscode => Projection::Vscode(vscode::collect(program, file, source)),
+        }
+    };
+    Ok(match plan {
+        Projection::Zed(plan) => TokenStreams::Combined {
+            captures: plan,
+            semantic: Vec::new(),
+        },
+        Projection::Vscode(plan) => TokenStreams::Vscode {
+            syntax: plan.finish().map_err(PhpError::Syntax)?,
+            semantic: Vec::new(),
+        },
+    })
+}
+
+pub(super) fn tokens(file: FileId, source: &str) -> impl Iterator<Item = Token<'_>> {
+    let mut lexer = Lexer::new(
+        Input::new(file, source.as_bytes()),
+        LexerSettings::default(),
+    );
+    std::iter::from_fn(move || lexer.advance()).filter_map(Result::ok)
+}

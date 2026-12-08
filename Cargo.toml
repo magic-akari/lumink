@@ -22,6 +22,7 @@ lumink-test-support = { path = "tests/support" }
 lumink-language-typescript = { path = "languages/typescript", version = "0.0.0" }
 lumink-language-python = { path = "languages/python", version = "0.0.0" }
 lumink-language-rust = { path = "languages/rust", version = "0.0.0" }
+lumink-language-php = { path = "languages/php", version = "0.0.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
