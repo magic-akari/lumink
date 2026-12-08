@@ -1,0 +1,40 @@
+[package]
+name = "lumink"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.100"
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "Syntax highlighting with optional semantic coloring"
+
+[features]
+default = ["all_languages", "builtin_themes"]
+all_languages = ["typescript", "python", "rust", "php", "go", "lua", "graphql", "toml", "markdown"]
+builtin_themes = ["dep:lumink-themes"]
+serde = ["lumink-core/serde"]
+typescript = ["dep:lumink-language-typescript"]
+python = ["dep:lumink-language-python"]
+rust = ["dep:lumink-language-rust"]
+php = ["dep:lumink-language-php"]
+go = ["dep:lumink-language-go"]
+lua = ["dep:lumink-language-lua"]
+graphql = ["dep:lumink-language-graphql"]
+toml = ["dep:lumink-language-toml"]
+markdown = ["dep:lumink-language-markdown"]
+
+[dependencies]
+lumink-core.workspace = true
+lumink-themes = { workspace = true, optional = true }
+lumink-language-typescript = { workspace = true, optional = true }
+lumink-language-python = { workspace = true, optional = true }
+lumink-language-rust = { workspace = true, optional = true }
+lumink-language-php = { workspace = true, optional = true }
+lumink-language-go = { workspace = true, optional = true }
+lumink-language-lua = { workspace = true, optional = true }
+lumink-language-graphql = { workspace = true, optional = true }
+lumink-language-toml = { workspace = true, optional = true }
+lumink-language-markdown = { workspace = true, optional = true }
+
+[lints]
+workspace = true
