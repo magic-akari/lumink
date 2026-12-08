@@ -26,6 +26,7 @@ lumink-language-rust = { path = "languages/rust", version = "0.0.0" }
 lumink-language-toml = { path = "languages/toml", version = "0.0.0" }
 lumink-language-go = { path = "languages/go", version = "0.0.0" }
 lumink-language-graphql = { path = "languages/graphql", version = "0.0.0" }
+lumink-language-markdown = { path = "languages/markdown", version = "0.0.0" }
 lumink-language-php = { path = "languages/php", version = "0.0.0" }
 
 [workspace.lints.rust]

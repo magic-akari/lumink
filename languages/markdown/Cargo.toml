@@ -1,0 +1,22 @@
+[package]
+name = "lumink-language-markdown"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "Markdown highlighting for Lumink"
+include = ["src/**", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[dependencies]
+lumink-core.workspace = true
+memchr = "2"
+swc_next_markdown_parser = "=0.10.0"
+
+[dev-dependencies]
+lumink-test-support.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,108 @@
+# {"rootScope":"text.html.markdown","source":{"sha256":"1977d9a455684ba9b49f4e69d367c6769e6a32031bc1448b4ece401dcad1c7c2","byteLength":353}}
+0	3	text.html.markdown	markup.heading.markdown	heading.3.markdown	punctuation.definition.heading.markdown
+3	4	text.html.markdown	markup.heading.markdown	heading.3.markdown
+4	11	text.html.markdown	markup.heading.markdown	heading.3.markdown	entity.name.section.markdown
+11	12	text.html.markdown	markup.heading.markdown	heading.3.markdown
+12	15	text.html.markdown	markup.heading.markdown	heading.3.markdown	punctuation.definition.heading.markdown
+16	18	text.html.markdown	markup.heading.markdown	heading.2.markdown	punctuation.definition.heading.markdown
+19	21	text.html.markdown	markup.heading.markdown
+21	24	text.html.markdown	markup.heading.markdown	heading.3.markdown	punctuation.definition.heading.markdown
+24	25	text.html.markdown	markup.heading.markdown	heading.3.markdown
+25	33	text.html.markdown	markup.heading.markdown	heading.3.markdown	entity.name.section.markdown
+33	34	text.html.markdown	markup.heading.markdown	heading.3.markdown	entity.name.section.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+34	40	text.html.markdown	markup.heading.markdown	heading.3.markdown	entity.name.section.markdown	markup.italic.markdown
+40	41	text.html.markdown	markup.heading.markdown	heading.3.markdown	entity.name.section.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+43	48	text.html.markdown	meta.paragraph.markdown
+49	53	text.html.markdown	meta.paragraph.markdown
+55	56	text.html.markdown	markup.quote.markdown	punctuation.definition.quote.begin.markdown
+56	57	text.html.markdown	markup.quote.markdown
+57	58	text.html.markdown	markup.quote.markdown	markup.quote.markdown	punctuation.definition.quote.begin.markdown
+58	59	text.html.markdown	markup.quote.markdown	markup.quote.markdown
+59	71	text.html.markdown	markup.quote.markdown	markup.quote.markdown	meta.paragraph.markdown
+72	73	text.html.markdown	markup.quote.markdown	punctuation.definition.quote.begin.markdown
+73	74	text.html.markdown	markup.quote.markdown
+74	86	text.html.markdown	markup.quote.markdown	meta.paragraph.markdown
+87	104	text.html.markdown	meta.paragraph.markdown
+106	107	text.html.markdown	markup.list.unnumbered.markdown	punctuation.definition.list.begin.markdown
+107	108	text.html.markdown	markup.list.unnumbered.markdown
+108	111	text.html.markdown	markup.list.unnumbered.markdown	meta.paragraph.markdown
+112	114	text.html.markdown	markup.list.unnumbered.markdown
+114	115	text.html.markdown	markup.list.unnumbered.markdown	markup.list.unnumbered.markdown	punctuation.definition.list.begin.markdown
+115	116	text.html.markdown	markup.list.unnumbered.markdown	markup.list.unnumbered.markdown
+116	122	text.html.markdown	markup.list.unnumbered.markdown	markup.list.unnumbered.markdown	meta.paragraph.markdown
+123	127	text.html.markdown	markup.list.unnumbered.markdown
+127	136	text.html.markdown	markup.list.unnumbered.markdown	meta.paragraph.markdown
+137	138	text.html.markdown	markup.list.unnumbered.markdown	punctuation.definition.list.begin.markdown
+138	139	text.html.markdown	markup.list.unnumbered.markdown
+139	142	text.html.markdown	markup.list.unnumbered.markdown	meta.paragraph.markdown
+144	146	text.html.markdown	meta.paragraph.markdown	markup.bold.markdown	punctuation.definition.bold.markdown
+146	152	text.html.markdown	meta.paragraph.markdown	markup.bold.markdown
+152	153	text.html.markdown	meta.paragraph.markdown	markup.bold.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+153	158	text.html.markdown	meta.paragraph.markdown	markup.bold.markdown	markup.italic.markdown
+158	159	text.html.markdown	meta.paragraph.markdown	markup.bold.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+159	163	text.html.markdown	meta.paragraph.markdown	markup.bold.markdown
+163	165	text.html.markdown	meta.paragraph.markdown	markup.bold.markdown	punctuation.definition.bold.markdown
+165	170	text.html.markdown	meta.paragraph.markdown
+170	171	text.html.markdown	meta.paragraph.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+171	172	text.html.markdown	meta.paragraph.markdown	markup.italic.markdown
+172	173	text.html.markdown	meta.paragraph.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+173	180	text.html.markdown	meta.paragraph.markdown
+181	182	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	punctuation.definition.link.title.begin.markdown
+182	184	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	string.other.link.title.markdown
+184	185	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	string.other.link.title.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+185	186	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	string.other.link.title.markdown	markup.italic.markdown
+186	187	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	string.other.link.title.markdown	markup.italic.markdown	punctuation.definition.italic.markdown
+187	188	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	punctuation.definition.link.title.end.markdown
+188	189	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	punctuation.definition.metadata.markdown
+189	192	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	markup.underline.link.markdown
+192	193	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown
+193	194	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	string.other.link.description.title.markdown	punctuation.definition.string.begin.markdown
+194	199	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	string.other.link.description.title.markdown
+199	200	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	string.other.link.description.title.markdown	punctuation.definition.string.end.markdown
+200	201	text.html.markdown	meta.paragraph.markdown	meta.link.inline.markdown	punctuation.definition.metadata.markdown
+201	202	text.html.markdown	meta.paragraph.markdown
+202	203	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.link.title.begin.markdown
+203	207	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	string.other.link.title.markdown
+207	208	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.link.title.end.markdown
+208	209	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.constant.begin.markdown
+209	211	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	constant.other.reference.link.markdown
+211	212	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.constant.end.markdown
+212	213	text.html.markdown	meta.paragraph.markdown
+213	214	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.link.title.begin.markdown
+214	223	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	string.other.link.title.markdown
+223	224	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.link.title.end.markdown
+224	225	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.constant.begin.markdown
+225	226	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.constant.end.markdown
+226	227	text.html.markdown	meta.paragraph.markdown
+227	228	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.link.title.begin.markdown
+228	236	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	string.other.link.title.markdown
+236	237	text.html.markdown	meta.paragraph.markdown	meta.link.reference.markdown	punctuation.definition.link.title.end.markdown
+238	240	text.html.markdown	meta.paragraph.markdown	meta.image.reference.markdown	punctuation.definition.link.description.begin.markdown
+240	251	text.html.markdown	meta.paragraph.markdown	meta.image.reference.markdown	string.other.link.description.markdown
+251	252	text.html.markdown	meta.paragraph.markdown	meta.image.reference.markdown	punctuation.definition.link.description.end.markdown
+252	253	text.html.markdown	meta.paragraph.markdown	meta.image.reference.markdown	punctuation.definition.constant.markdown
+253	255	text.html.markdown	meta.paragraph.markdown	meta.image.reference.markdown	constant.other.reference.link.markdown
+255	256	text.html.markdown	meta.paragraph.markdown	meta.image.reference.markdown	punctuation.definition.constant.markdown
+256	257	text.html.markdown	meta.paragraph.markdown
+257	258	text.html.markdown	meta.paragraph.markdown	meta.link.email.lt-gt.markdown	punctuation.definition.link.markdown
+258	275	text.html.markdown	meta.paragraph.markdown	meta.link.email.lt-gt.markdown	markup.underline.link.markdown
+275	276	text.html.markdown	meta.paragraph.markdown	meta.link.email.lt-gt.markdown
+276	297	text.html.markdown	meta.paragraph.markdown
+298	299	text.html.markdown	meta.paragraph.markdown	constant.character.entity.named.amp.html	punctuation.definition.entity.html
+299	302	text.html.markdown	meta.paragraph.markdown	constant.character.entity.named.amp.html
+302	303	text.html.markdown	meta.paragraph.markdown	constant.character.entity.named.amp.html	punctuation.definition.entity.html
+303	304	text.html.markdown	meta.paragraph.markdown
+304	305	text.html.markdown	meta.paragraph.markdown	constant.character.entity.numeric.decimal.html	punctuation.definition.entity.html
+305	309	text.html.markdown	meta.paragraph.markdown	constant.character.entity.numeric.decimal.html
+309	310	text.html.markdown	meta.paragraph.markdown
+310	311	text.html.markdown	meta.paragraph.markdown	constant.character.entity.numeric.hexadecimal.html	punctuation.definition.entity.html
+311	316	text.html.markdown	meta.paragraph.markdown	constant.character.entity.numeric.hexadecimal.html
+316	317	text.html.markdown	meta.paragraph.markdown
+317	318	text.html.markdown	meta.paragraph.markdown	invalid.illegal.ambiguous-ampersand.html
+318	327	text.html.markdown	meta.paragraph.markdown
+327	329	text.html.markdown	meta.paragraph.markdown	constant.character.escape.markdown
+329	330	text.html.markdown	meta.paragraph.markdown
+330	332	text.html.markdown	meta.paragraph.markdown	constant.character.escape.markdown
+334	337	text.html.markdown	markup.fenced_code.block.markdown	punctuation.definition.markdown
+338	348	text.html.markdown	markup.fenced_code.block.markdown
+349	352	text.html.markdown	markup.fenced_code.block.markdown	punctuation.definition.markdown

@@ -1,0 +1,12 @@
+# {"rootScope":"text.html.markdown","source":{"sha256":"62bb64277d6775afff61df885a262a00fd68d87998b41fffba65265b1dfcfc69","byteLength":27}}
+0	3	text.html.markdown	markup.fenced_code.block.markdown	punctuation.definition.markdown
+3	7	text.html.markdown	markup.fenced_code.block.markdown	fenced_code.block.language.markdown
+8	11	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust	keyword.other.rust	storage.type.rust
+11	12	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust
+12	17	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust	variable.other.rust
+17	18	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust
+18	19	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust	keyword.operator.assignment.equal.rust
+19	20	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust
+20	21	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust	constant.numeric.decimal.rust
+21	22	text.html.markdown	markup.fenced_code.block.markdown	meta.embedded.block.rust	punctuation.semi.rust
+23	26	text.html.markdown	markup.fenced_code.block.markdown	punctuation.definition.markdown
