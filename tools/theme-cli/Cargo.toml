@@ -1,0 +1,12 @@
+[package]
+name = "lumink-theme-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lumink-theme-compiler = { workspace = true, features = ["source"] }
+
+[lints]
+workspace = true
