@@ -1,10 +1,11 @@
-//! Resolve declaration facts, collect selected syntax roles, then project tokens.
+//! Project each source token into the selected streams using shared declaration facts.
 
 use gosyn::LexicalToken;
 use gosyn::ast::File;
 use lumink_core::{Mode, SemanticToken, SyntaxMode, TokenStreams};
 
-use crate::{GoError, context::TypeContext, semantic, syntax, vscode};
+use crate::semantic::{self, TokenFacts};
+use crate::{GoError, context::TypeContext, syntax, vscode};
 
 /// Original lexer identity with its range converted to UTF-8 exactly once.
 #[derive(Clone, Copy)]
@@ -41,29 +42,14 @@ impl SourceOffsets {
             Self::Unicode(offsets) => offsets[scalar],
         }
     }
-}
 
-/// Binding evidence already queried by the semantic token projection.
-#[derive(Clone, Copy, Default)]
-pub(super) struct TokenFacts {
-    pub(super) builtin: bool,
-    pub(super) import_string: bool,
-}
-
-/// Select binding evidence needed by the chosen syntax vocabulary.
-pub(super) trait TokenEvidence {
-    const BUILTINS: bool = false;
-    const IMPORTS: bool = false;
-}
-
-impl TokenEvidence for () {}
-
-impl TokenEvidence for syntax::Projection {
-    const BUILTINS: bool = true;
-}
-
-impl TokenEvidence for vscode::Projection {
-    const IMPORTS: bool = true;
+    fn token<'a>(&self, lexical: &'a LexicalToken) -> SourceToken<'a> {
+        SourceToken {
+            lexical,
+            start: self.byte(lexical.start),
+            end: self.byte(lexical.end),
+        }
+    }
 }
 
 pub(super) fn collect(
@@ -103,13 +89,10 @@ fn collect_selected<S: SyntaxProjection>(
     syntax.begin_tokens(source, tokens.len());
     let mut semantic = semantic::Projection::new(source, &offsets, &facts);
     for lexical in &tokens {
-        let token = SourceToken {
-            lexical,
-            start: offsets.byte(lexical.start),
-            end: offsets.byte(lexical.end),
-        };
-        let facts = semantic.token::<S>(token);
-        syntax.token(source, token, facts);
+        let token = offsets.token(lexical);
+        let token_facts = facts.for_token(lexical);
+        semantic.token(token, token_facts);
+        syntax.token(source, token, token_facts);
     }
     let semantic = semantic.finish();
     // Scope construction and token projection are complete. In particular,
@@ -121,17 +104,17 @@ fn collect_selected<S: SyntaxProjection>(
 }
 
 /// Only the chosen syntax vocabulary builds roles or materializes output.
-trait SyntaxProjection: Sized + TokenEvidence {
+trait SyntaxProjection: Sized {
     fn collect(file: &File, facts: &semantic::Facts, context: TypeContext) -> Self;
     fn begin_tokens(&mut self, _source: &str, _token_count: usize) {}
-    fn token(&mut self, source: &str, token: SourceToken<'_>, facts: TokenFacts);
+    fn token(&mut self, source: &str, token: SourceToken<'_>, facts: TokenFacts<'_>);
     fn finish(self, source: &str, semantic: Vec<SemanticToken>) -> Result<TokenStreams, GoError>;
 }
 
 impl SyntaxProjection for () {
     fn collect(_: &File, _: &semantic::Facts, _: TypeContext) {}
 
-    fn token(&mut self, _: &str, _: SourceToken<'_>, _: TokenFacts) {}
+    fn token(&mut self, _: &str, _: SourceToken<'_>, _: TokenFacts<'_>) {}
 
     fn finish(self, _: &str, semantic: Vec<SemanticToken>) -> Result<TokenStreams, GoError> {
         Ok(TokenStreams::Standalone { semantic })
@@ -147,8 +130,8 @@ impl SyntaxProjection for syntax::Projection {
         self.begin_tokens(token_count);
     }
 
-    fn token(&mut self, _: &str, token: SourceToken<'_>, facts: TokenFacts) {
-        self.token(token, facts.builtin);
+    fn token(&mut self, _: &str, token: SourceToken<'_>, facts: TokenFacts<'_>) {
+        self.token(token, facts.is_builtin());
     }
 
     fn finish(self, _: &str, semantic: Vec<SemanticToken>) -> Result<TokenStreams, GoError> {
@@ -169,7 +152,7 @@ impl SyntaxProjection for vscode::Projection {
         self.begin_tokens(source);
     }
 
-    fn token(&mut self, source: &str, token: SourceToken<'_>, facts: TokenFacts) {
+    fn token(&mut self, source: &str, token: SourceToken<'_>, facts: TokenFacts<'_>) {
         self.token(source, token, facts.import_string);
     }
 
@@ -178,5 +161,54 @@ impl SyntaxProjection for vscode::Projection {
             syntax: self.finish(source).map_err(GoError::Syntax)?,
             semantic,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn syntax_projects_binding_facts_without_emitting_semantic_tokens() {
+        let source = r#"package p
+import _ "fmt"
+func size(s string) int { return len(s) }
+func shadow(len func(string) int) int { return len("fmt") }
+"#;
+        let file = gosyn::parse_source(source).unwrap();
+        let (facts, context) = semantic::analyze(&file);
+        let mut zed = syntax::Projection::collect(&file, &facts, context);
+        let mut textmate = vscode::Projection::collect(&file);
+        let tokens = gosyn::tokenize_source(source).unwrap();
+        let offsets = SourceOffsets::new(source);
+        zed.begin_tokens(tokens.len());
+        textmate.begin_tokens(source);
+        for lexical in &tokens {
+            let token = offsets.token(lexical);
+            let token_facts = facts.for_token(lexical);
+            SyntaxProjection::token(&mut zed, source, token, token_facts);
+            SyntaxProjection::token(&mut textmate, source, token, token_facts);
+        }
+
+        let first_range = |name: &str| {
+            let start = source.find(name).unwrap() as u32;
+            start..start + name.len() as u32
+        };
+        let builtins: Vec<_> = zed
+            .finish()
+            .into_iter()
+            .filter(|capture| syntax::CAPTURE_NAMES[capture.kind.0 as usize] == "function.builtin")
+            .map(|capture| capture.range)
+            .collect();
+        assert_eq!(builtins, [first_range("len")]);
+
+        let imports: Vec<_> = textmate
+            .finish(source)
+            .unwrap()
+            .runs()
+            .filter(|(_, scopes)| scopes.contains(&"entity.name.import.go"))
+            .map(|(range, _)| range)
+            .collect();
+        assert_eq!(imports, [first_range("fmt")]);
     }
 }

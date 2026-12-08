@@ -7,8 +7,9 @@
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 
+use gosyn::LexicalToken;
 use gosyn::ast::{self, Expression as E, Statement as S};
-use gosyn::token::{LitKind, Operator};
+use gosyn::token::{LitKind, Operator, Token};
 use lumink_core::Legend;
 
 use crate::context::TypeContext;
@@ -143,6 +144,19 @@ struct Classification {
     builtin: bool,
 }
 
+/// Binding facts for one lexer token, shared by the semantic and syntax projections.
+#[derive(Clone, Copy, Default)]
+pub(super) struct TokenFacts<'a> {
+    name: Option<&'a Classification>,
+    pub(super) import_string: bool,
+}
+
+impl TokenFacts<'_> {
+    pub(super) fn is_builtin(self) -> bool {
+        self.name.is_some_and(|mark| mark.builtin)
+    }
+}
+
 #[derive(Default)]
 pub(super) struct Facts {
     marks: HashMap<usize, Classification>,
@@ -155,6 +169,19 @@ pub(super) struct Facts {
 }
 
 impl Facts {
+    #[inline(always)]
+    pub(super) fn for_token(&self, token: &LexicalToken) -> TokenFacts<'_> {
+        let mut facts = TokenFacts::default();
+        match &token.token {
+            Token::Literal(LitKind::Ident, _) => facts.name = self.marks.get(&token.start),
+            Token::Literal(LitKind::String, _) => {
+                facts.import_string = self.import_strings.contains(&token.start);
+            }
+            _ => {}
+        }
+        facts
+    }
+
     // Read-only declaration queries shared by both output projections. Keep
     // lookup on the original fact index instead of materializing filtered sets.
     pub(super) fn is_builtin(&self, position: usize) -> bool {

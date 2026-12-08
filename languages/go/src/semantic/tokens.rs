@@ -1,7 +1,7 @@
 //! Project declaration facts and source fragments into the server token legend.
 
-use super::{Classification, Facts};
-use crate::collect::{SourceOffsets, SourceToken, TokenEvidence, TokenFacts};
+use super::{Classification, Facts, TokenFacts};
+use crate::collect::{SourceOffsets, SourceToken};
 use gosyn::token::{LitKind, Operator, Token};
 use lumink_core::{SemanticToken, TokenTypeId};
 
@@ -24,25 +24,19 @@ impl<'a> Projection<'a> {
         }
     }
 
-    pub(crate) fn token<E: TokenEvidence>(&mut self, original: SourceToken<'_>) -> TokenFacts {
+    #[inline(always)]
+    pub(crate) fn token(&mut self, original: SourceToken<'_>, facts: TokenFacts<'_>) {
         let token = original.lexical;
         let start = original.start as usize;
         let end = original.end as usize;
-        let mut facts = TokenFacts::default();
         match &token.token {
             Token::Literal(LitKind::Ident, _) => {
-                if let Some(mark) = self.facts.marks.get(&token.start) {
+                if let Some(mark) = facts.name {
                     push_classification(&mut self.output, start, end, mark);
-                    if E::BUILTINS {
-                        facts.builtin = mark.builtin;
-                    }
                 }
             }
             Token::Keyword(_) => push(&mut self.output, start, end, 9, 0),
-            Token::Literal(LitKind::String, _)
-                if self.facts.import_strings.contains(&token.start) =>
-            {
-                facts.import_string = E::IMPORTS;
+            Token::Literal(LitKind::String, _) if facts.import_string => {
                 if let Some(&(start, end)) = self.facts.import_names.get(&token.start) {
                     push(
                         &mut self.output,
@@ -94,7 +88,6 @@ impl<'a> Projection<'a> {
             }
             _ => {}
         }
-        facts
     }
 
     pub(crate) fn finish(self) -> Vec<SemanticToken> {
