@@ -1,0 +1,40 @@
+# {"rootScope":"source.toml","source":{"sha256":"6f38da86150b6979c79670f10a604fd4d7abb2d330e7884f60cb53a9b7118378","byteLength":164}}
+0	1	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+1	47	source.toml	comment.line.number-sign.toml
+48	55	source.toml	meta.entry.toml	support.type.property-name.toml
+55	56	source.toml	meta.entry.toml
+56	57	source.toml	meta.entry.toml	punctuation.eq.toml
+58	59	source.toml	meta.table.toml	punctuation.definition.table.toml
+59	67	source.toml	meta.table.toml	support.type.property-name.table.toml
+67	68	source.toml	meta.table.toml	punctuation.definition.table.toml
+69	77	source.toml	meta.entry.toml	support.type.property-name.toml
+77	78	source.toml	meta.entry.toml
+78	79	source.toml	meta.entry.toml	punctuation.eq.toml
+79	80	source.toml
+80	81	source.toml	string.quoted.single.basic.line.toml
+81	86	source.toml	string.quoted.single.basic.line.toml
+86	87	source.toml	string.quoted.single.basic.line.toml
+88	92	source.toml	meta.entry.toml	support.type.property-name.toml
+92	93	source.toml	meta.entry.toml
+93	94	source.toml	meta.entry.toml	punctuation.eq.toml
+94	95	source.toml
+95	96	source.toml	meta.array.toml	punctuation.definition.array.toml
+96	97	source.toml	meta.array.toml	constant.numeric.integer.toml
+97	98	source.toml	meta.array.toml	punctuation.separator.array.toml
+98	99	source.toml	meta.array.toml
+99	100	source.toml	meta.array.toml	constant.numeric.integer.toml
+100	101	source.toml	meta.array.toml	punctuation.separator.array.toml
+101	102	source.toml	meta.array.toml	punctuation.definition.array.toml
+103	117	source.toml	meta.entry.toml	support.type.property-name.toml
+117	118	source.toml	meta.entry.toml
+118	119	source.toml	meta.entry.toml	punctuation.eq.toml
+119	120	source.toml
+120	121	source.toml	string.quoted.single.basic.line.toml
+121	125	source.toml	string.quoted.single.basic.line.toml
+125	127	source.toml	string.quoted.single.basic.line.toml	invalid.illegal.escape.toml
+127	132	source.toml	string.quoted.single.basic.line.toml
+132	134	source.toml	string.quoted.single.basic.line.toml	invalid.illegal.escape.toml
+134	138	source.toml	string.quoted.single.basic.line.toml
+138	139	source.toml	string.quoted.single.basic.line.toml
+140	141	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+141	163	source.toml	comment.line.number-sign.toml

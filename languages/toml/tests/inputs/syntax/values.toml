@@ -1,0 +1,17 @@
+#:schema https://example.org/schema.json
+# Unicode 配置 🙂
+"名🙂" = "value 🦅"
+basic = "escapes: \" \\ \b \t \n \f \r \u00E9 \U0001F642"
+literal = 'C:\raw\path'
+multiline = """first
+  continued\
+  joined 🙂
+last"""
+literal-block = '''first
+raw \n second'''
+numbers = [0, +42, -17, 1_000, 0xDEAD_BEEF, 0o755, 0b1101, 1.25, -0.01, +1e6, 5E-2, inf, -inf, +nan]
+offset = 1979-05-27T07:32:00.999Z
+local = 1979-05-27T07:32:00.125
+date = 1979-05-27
+time = 07:32:00.123
+flags = [true, false]

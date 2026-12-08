@@ -1,0 +1,14 @@
+#:tombi toml-version = "v1.0.0"
+#:schema ./first-schema.json
+#:schema ./second-schema.json
+
+# ordinary attached comment
+name = "fixture"
+# :tombi toml-version = "v1.0.0"
+# tombi: lint.rules = {}
+value = 1 # tombi: lint.rules = {}
+# region
+[table]
+key = true # region inline control
+# regionish control
+# endregion

@@ -1,0 +1,57 @@
+# A realistic workspace manifest with publishing and platform settings.
+[workspace]
+members = ["crates/core", "crates/cli", "examples/*"]
+default-members = ["crates/cli"]
+resolver = "3"
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.96"
+authors = ["Mira <mira@example.org>"]
+license = "MIT OR Apache-2.0"
+repository = "https://example.org/silver/config"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"], default-features = false }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+config-core = { path = "crates/core" }
+
+[package]
+name = "config-cli"
+version.workspace = true
+edition.workspace = true
+readme = "README.md"
+include = ["src/**", "LICENSE*", "README.md"]
+metadata.release.tag-prefix = "cli/"
+
+[dependencies]
+config-core.workspace = true
+serde = { workspace = true, features = ["rc"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[features]
+default = ["json"]
+json = ["dep:serde_json"]
+
+[[bin]]
+name = "config"
+path = "src/main.rs"
+required-features = ["json"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 1
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[package.metadata.bundle]
+name = "Configuration Studio"
+identifier = "org.example.config"
+resources = ["assets/**/*"]

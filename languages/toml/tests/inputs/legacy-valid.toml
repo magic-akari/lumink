@@ -1,0 +1,14 @@
+# Unicode configuration: 配置 🙂
+title = "TOML Example"
+enabled = true
+count = 42
+ratio = 3.14
+released = 1979-05-27T07:32:00Z
+ports = [8000, 8001]
+metadata = { owner = "Akari" }
+
+[database.settings]
+server = "192.168.1.1"
+
+[[products]]
+name = "Hammer"

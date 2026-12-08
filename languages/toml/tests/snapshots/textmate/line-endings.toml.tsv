@@ -1,0 +1,19 @@
+# {"rootScope":"source.toml","source":{"sha256":"0df58e05ee5f6781679e3c983aaa62d01875d62976af7205630d02ae149fbd85","byteLength":67}}
+0	1	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+1	14	source.toml	comment.line.number-sign.toml
+16	21	source.toml	meta.entry.toml	support.type.property-name.toml
+21	22	source.toml	meta.entry.toml
+22	23	source.toml	meta.entry.toml	punctuation.eq.toml
+23	24	source.toml
+24	25	source.toml	string.quoted.single.basic.line.toml
+25	29	source.toml	string.quoted.single.basic.line.toml
+29	30	source.toml	string.quoted.single.basic.line.toml
+32	36	source.toml	meta.entry.toml	support.type.property-name.toml
+36	37	source.toml	meta.entry.toml
+37	38	source.toml	meta.entry.toml	punctuation.eq.toml
+38	39	source.toml
+39	42	source.toml	string.quoted.triple.basic.block.toml
+42	45	source.toml	string.quoted.triple.basic.block.toml
+49	57	source.toml	string.quoted.triple.basic.block.toml
+59	62	source.toml	string.quoted.triple.basic.block.toml
+62	65	source.toml	string.quoted.triple.basic.block.toml

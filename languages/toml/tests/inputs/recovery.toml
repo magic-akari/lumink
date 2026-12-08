@@ -1,0 +1,6 @@
+# Recoverable incomplete values and a later valid section.
+missing =
+[settings]
+retained = "after"
+list = [1, 2,]
+# retained after errors

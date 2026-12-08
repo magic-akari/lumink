@@ -1,0 +1,33 @@
+#:tombi toml-version = "v1.0.0"
+# Unicode configuration: 配置 🙂
+title = "TOML Example"
+'quoted.key' = 'literal text'
+"emoji🙂"."nested key" = "Unicode: 你好 🦅"
+true = false
+integers = [0, +42, -17, 1_000, 0xDEAD_BEEF, 0o755, 0b1101]
+floats = [1.0, -0.01, +1e6, 5E-2, inf, -inf, nan, +nan]
+strings = ["escape: \" \\ \b \f \n \r \t \u00E9 \U0001F642", 'C:\plain\path']
+multiline = """first
+
+  second 🙂\
+  joined
+last"""
+literal = '''first
+second\n raw'''
+offset = 1979-05-27T07:32:00.999999Z
+local = 1979-05-27 07:32:00
+date = 1979-05-27
+time = 07:32:00.123
+metadata = { owner = "Akari", active = true, ports = [8000, 8001] }
+# region servers
+[database."connection.settings"] # table header
+server = "192.168.1.1"
+empty = []
+map = {}
+# tombi: lint.rules = {}
+[[products]]
+name = "Hammer" # region inline text
+[[products]]
+name = "Nail"
+# endregion servers
+"escape\u0064-key" = "value"

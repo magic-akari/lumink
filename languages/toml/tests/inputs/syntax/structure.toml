@@ -1,0 +1,13 @@
+# Ordinary entries, nested arrays, and both header forms.
+  bare-key = 12
+"quoted.key" . 'literal key' = { first = [true, false], second = { deep = 0xCA_FE } }
+[database . "connection.settings"] # trailing comment
+host = "localhost"
+  [[products . 'items']]
+name = 'Hammer'
+values = [
+  1, # array comment
+  [2, 3], { inner = [4, 5] },
+]
+empty-array = []
+empty-table = {}

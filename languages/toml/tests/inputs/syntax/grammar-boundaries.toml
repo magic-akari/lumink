@@ -1,0 +1,12 @@
+# Valid TOML spellings beyond the installed grammar's lexical recognition.
+"" = "empty key"
+'' = 'empty literal key'
+"quoted\"key" = "escaped quote"
+exponents = [1e0, 1.0e+0, 1e1_0_0]
+local-lower = 1979-05-27t07:32:00.5
+offset-lower = 1979-05-27t07:32:00.5z
+offset-upper = 1979-05-27T07:32:00.5Z
+[""]
+field = "retained"
+["quoted\"table"]
+last = "after"

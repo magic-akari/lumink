@@ -1,0 +1,274 @@
+# {"rootScope":"source.toml","source":{"sha256":"8a534ca2c718d8bdb3359cdeb6074f9b7a1561ac3e86e261c656311d10d613ab","byteLength":1281}}
+0	1	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+1	69	source.toml	comment.line.number-sign.toml
+70	71	source.toml	meta.table.toml	punctuation.definition.table.toml
+71	83	source.toml	meta.table.toml	support.type.property-name.table.toml
+83	84	source.toml	meta.table.toml	punctuation.definition.table.toml
+85	93	source.toml	meta.entry.toml	support.type.property-name.toml
+93	94	source.toml	meta.entry.toml
+94	95	source.toml	meta.entry.toml	punctuation.eq.toml
+95	96	source.toml
+96	97	source.toml	meta.array.toml	punctuation.definition.array.toml
+97	98	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+98	113	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+113	114	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+114	115	source.toml	meta.array.toml	punctuation.definition.array.toml
+116	129	source.toml	meta.entry.toml	support.type.property-name.toml
+129	130	source.toml	meta.entry.toml
+130	131	source.toml	meta.entry.toml	punctuation.eq.toml
+131	132	source.toml
+132	133	source.toml	string.quoted.single.basic.line.toml
+133	148	source.toml	string.quoted.single.basic.line.toml
+148	149	source.toml	string.quoted.single.basic.line.toml
+151	152	source.toml	meta.table.toml	punctuation.definition.table.toml
+152	159	source.toml	meta.table.toml	support.type.property-name.table.toml
+159	160	source.toml	meta.table.toml	punctuation.definition.table.toml
+161	165	source.toml	meta.entry.toml	support.type.property-name.toml
+165	166	source.toml	meta.entry.toml
+166	167	source.toml	meta.entry.toml	punctuation.eq.toml
+167	168	source.toml
+168	169	source.toml	string.quoted.single.basic.line.toml
+169	180	source.toml	string.quoted.single.basic.line.toml
+180	181	source.toml	string.quoted.single.basic.line.toml
+182	189	source.toml	meta.entry.toml	support.type.property-name.toml
+189	190	source.toml	meta.entry.toml
+190	191	source.toml	meta.entry.toml	punctuation.eq.toml
+191	192	source.toml
+192	193	source.toml	string.quoted.single.basic.line.toml
+193	198	source.toml	string.quoted.single.basic.line.toml
+198	199	source.toml	string.quoted.single.basic.line.toml
+200	211	source.toml	meta.entry.toml	support.type.property-name.toml
+211	212	source.toml	meta.entry.toml
+212	213	source.toml	meta.entry.toml	punctuation.eq.toml
+213	214	source.toml
+214	215	source.toml	string.quoted.single.basic.line.toml
+215	250	source.toml	string.quoted.single.basic.line.toml
+250	251	source.toml	string.quoted.single.basic.line.toml
+252	267	source.toml	meta.entry.toml	support.type.property-name.toml
+267	268	source.toml	meta.entry.toml
+268	269	source.toml	meta.entry.toml	punctuation.eq.toml
+269	270	source.toml
+270	271	source.toml	string.quoted.single.basic.line.toml
+271	277	source.toml	string.quoted.single.basic.line.toml
+277	278	source.toml	string.quoted.single.basic.line.toml
+279	286	source.toml	meta.entry.toml	support.type.property-name.toml
+286	287	source.toml	meta.entry.toml
+287	288	source.toml	meta.entry.toml	punctuation.eq.toml
+288	289	source.toml
+289	290	source.toml	string.quoted.single.basic.line.toml
+290	293	source.toml	string.quoted.single.basic.line.toml
+293	294	source.toml	string.quoted.single.basic.line.toml
+295	301	source.toml	meta.entry.toml	support.type.property-name.toml
+301	302	source.toml	meta.entry.toml
+302	303	source.toml	meta.entry.toml	punctuation.eq.toml
+303	304	source.toml
+304	305	source.toml	string.quoted.single.basic.line.toml
+305	314	source.toml	string.quoted.single.basic.line.toml
+314	315	source.toml	string.quoted.single.basic.line.toml
+316	328	source.toml	meta.entry.toml	support.type.property-name.toml
+328	329	source.toml	meta.entry.toml
+329	330	source.toml	meta.entry.toml	punctuation.eq.toml
+330	331	source.toml
+331	332	source.toml	meta.array.toml	punctuation.definition.array.toml
+333	335	source.toml	meta.array.toml
+335	336	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+336	350	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+350	351	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+351	352	source.toml	meta.array.toml	punctuation.separator.array.toml
+352	353	source.toml	meta.array.toml
+353	354	source.toml	meta.array.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+354	364	source.toml	meta.array.toml	comment.line.number-sign.toml
+365	367	source.toml	meta.array.toml
+367	368	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+368	376	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+376	377	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+377	378	source.toml	meta.array.toml	punctuation.separator.array.toml
+379	381	source.toml	meta.array.toml
+381	382	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+382	427	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+427	428	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+428	429	source.toml	meta.array.toml	punctuation.separator.array.toml
+430	431	source.toml	meta.array.toml	punctuation.definition.array.toml
+432	443	source.toml	meta.entry.toml	support.type.property-name.toml
+443	444	source.toml	meta.entry.toml
+444	445	source.toml	meta.entry.toml	punctuation.eq.toml
+445	446	source.toml
+446	447	source.toml	meta.array.toml	punctuation.definition.array.toml
+447	448	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+448	478	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+478	479	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+479	480	source.toml	meta.array.toml	punctuation.separator.array.toml
+480	481	source.toml	meta.array.toml
+481	482	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+482	517	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+517	518	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+518	519	source.toml	meta.array.toml	punctuation.definition.array.toml
+520	527	source.toml	meta.entry.toml	support.type.property-name.toml
+527	528	source.toml	meta.entry.toml
+528	529	source.toml	meta.entry.toml	punctuation.eq.toml
+529	530	source.toml
+530	531	source.toml	meta.array.toml	punctuation.definition.array.toml
+531	532	source.toml	meta.array.toml	meta.table.inline.toml	punctuation.definition.table.inline.toml
+532	533	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml
+533	537	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml	support.type.property-name.toml
+537	538	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml
+538	539	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml	punctuation.eq.toml
+539	540	source.toml	meta.array.toml	meta.table.inline.toml
+540	541	source.toml	meta.array.toml	meta.table.inline.toml	string.quoted.single.basic.line.toml
+541	545	source.toml	meta.array.toml	meta.table.inline.toml	string.quoted.single.basic.line.toml
+545	546	source.toml	meta.array.toml	meta.table.inline.toml	string.quoted.single.basic.line.toml
+546	547	source.toml	meta.array.toml	meta.table.inline.toml	punctuation.separator.table.inline.toml
+547	548	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml
+548	553	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml	support.type.property-name.toml
+553	554	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml
+554	555	source.toml	meta.array.toml	meta.table.inline.toml	meta.entry.toml	punctuation.eq.toml
+555	556	source.toml	meta.array.toml	meta.table.inline.toml
+556	557	source.toml	meta.array.toml	meta.table.inline.toml	string.quoted.single.basic.line.toml
+557	573	source.toml	meta.array.toml	meta.table.inline.toml	string.quoted.single.basic.line.toml
+573	574	source.toml	meta.array.toml	meta.table.inline.toml	string.quoted.single.basic.line.toml
+574	575	source.toml	meta.array.toml	meta.table.inline.toml
+575	576	source.toml	meta.array.toml	meta.table.inline.toml	punctuation.definition.table.inline.toml
+576	577	source.toml	meta.array.toml	punctuation.definition.array.toml
+579	580	source.toml	meta.table.toml	punctuation.definition.table.toml
+580	587	source.toml	meta.table.toml	support.type.property-name.table.toml
+587	588	source.toml	meta.table.toml	punctuation.separator.dot.toml
+588	609	source.toml	meta.table.toml	support.type.property-name.table.toml
+609	610	source.toml	meta.table.toml	punctuation.definition.table.toml
+611	615	source.toml	meta.entry.toml	support.type.property-name.toml
+615	616	source.toml	meta.entry.toml
+616	617	source.toml	meta.entry.toml	punctuation.eq.toml
+617	618	source.toml
+618	619	source.toml	meta.array.toml	punctuation.definition.array.toml
+619	620	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+620	629	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+629	630	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+630	631	source.toml	meta.array.toml	punctuation.separator.array.toml
+631	632	source.toml	meta.array.toml
+632	633	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+633	653	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+653	654	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+654	655	source.toml	meta.array.toml	punctuation.definition.array.toml
+657	658	source.toml	meta.table.toml	punctuation.definition.table.toml
+658	665	source.toml	meta.table.toml	support.type.property-name.table.toml
+665	666	source.toml	meta.table.toml	punctuation.separator.dot.toml
+666	673	source.toml	meta.table.toml	support.type.property-name.table.toml
+673	674	source.toml	meta.table.toml	punctuation.definition.table.toml
+675	686	source.toml	meta.entry.toml	support.type.property-name.toml
+686	687	source.toml	meta.entry.toml
+687	688	source.toml	meta.entry.toml	punctuation.eq.toml
+688	689	source.toml
+689	690	source.toml	string.quoted.single.basic.line.toml
+690	710	source.toml	string.quoted.single.basic.line.toml
+710	711	source.toml	string.quoted.single.basic.line.toml
+713	714	source.toml	meta.table.toml	punctuation.definition.table.toml
+714	721	source.toml	meta.table.toml	support.type.property-name.table.toml
+721	722	source.toml	meta.table.toml	punctuation.separator.dot.toml
+722	726	source.toml	meta.table.toml	support.type.property-name.table.toml
+726	727	source.toml	meta.table.toml	punctuation.definition.table.toml
+728	736	source.toml	meta.entry.toml	support.type.property-name.toml
+736	737	source.toml	meta.entry.toml
+737	738	source.toml	meta.entry.toml	punctuation.eq.toml
+738	739	source.toml
+739	740	source.toml	string.quoted.single.basic.line.toml
+740	765	source.toml	string.quoted.single.basic.line.toml
+765	766	source.toml	string.quoted.single.basic.line.toml
+767	782	source.toml	meta.entry.toml	support.type.property-name.toml
+782	783	source.toml	meta.entry.toml
+783	784	source.toml	meta.entry.toml	punctuation.eq.toml
+784	785	source.toml
+785	786	source.toml	string.quoted.single.basic.line.toml
+786	818	source.toml	string.quoted.single.basic.line.toml
+818	819	source.toml	string.quoted.single.basic.line.toml
+821	822	source.toml	meta.table.toml	punctuation.definition.table.toml
+822	826	source.toml	meta.table.toml	support.type.property-name.table.toml
+826	827	source.toml	meta.table.toml	punctuation.separator.dot.toml
+827	833	source.toml	meta.table.toml	support.type.property-name.table.toml
+833	834	source.toml	meta.table.toml	punctuation.separator.dot.toml
+834	845	source.toml	meta.table.toml	support.type.property-name.table.toml
+845	846	source.toml	meta.table.toml	punctuation.definition.table.toml
+847	854	source.toml	meta.entry.toml	support.type.property-name.toml
+854	855	source.toml	meta.entry.toml
+855	856	source.toml	meta.entry.toml	punctuation.eq.toml
+856	857	source.toml
+857	858	source.toml	string.quoted.single.basic.line.toml
+858	878	source.toml	string.quoted.single.basic.line.toml
+878	879	source.toml	string.quoted.single.basic.line.toml
+880	889	source.toml	meta.entry.toml	support.type.property-name.toml
+889	890	source.toml	meta.entry.toml
+890	891	source.toml	meta.entry.toml	punctuation.eq.toml
+891	892	source.toml
+892	893	source.toml	meta.array.toml	punctuation.definition.array.toml
+893	894	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+894	899	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+899	900	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+900	901	source.toml	meta.array.toml	punctuation.definition.array.toml
+902	909	source.toml	meta.entry.toml	support.type.property-name.toml
+909	910	source.toml	meta.entry.toml
+910	911	source.toml	meta.entry.toml	punctuation.eq.toml
+911	912	source.toml
+912	913	source.toml	meta.array.toml	punctuation.definition.array.toml
+913	914	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+914	950	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+950	951	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+951	952	source.toml	meta.array.toml	punctuation.definition.array.toml
+953	967	source.toml	meta.entry.toml	support.type.property-name.toml
+967	968	source.toml	meta.entry.toml
+968	969	source.toml	meta.entry.toml	punctuation.eq.toml
+969	970	source.toml
+970	971	source.toml	meta.array.toml	punctuation.definition.array.toml
+972	974	source.toml	meta.array.toml
+974	975	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+975	980	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+980	981	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+981	982	source.toml	meta.array.toml	punctuation.separator.array.toml
+983	985	source.toml	meta.array.toml
+985	986	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+986	1035	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+1035	1036	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+1036	1037	source.toml	meta.array.toml	punctuation.separator.array.toml
+1038	1039	source.toml	meta.array.toml	punctuation.definition.array.toml
+1041	1042	source.toml	meta.table.toml	punctuation.definition.table.toml
+1042	1046	source.toml	meta.table.toml	support.type.property-name.table.toml
+1046	1047	source.toml	meta.table.toml	punctuation.separator.dot.toml
+1047	1055	source.toml	meta.table.toml	support.type.property-name.table.toml
+1055	1056	source.toml	meta.table.toml	punctuation.separator.dot.toml
+1056	1059	source.toml	meta.table.toml	support.type.property-name.table.toml
+1059	1060	source.toml	meta.table.toml	punctuation.definition.table.toml
+1061	1067	source.toml	meta.entry.toml	support.type.property-name.toml
+1067	1068	source.toml	meta.entry.toml
+1068	1069	source.toml	meta.entry.toml	punctuation.eq.toml
+1069	1070	source.toml
+1070	1074	source.toml	constant.language.boolean.toml
+1075	1081	source.toml	meta.entry.toml	support.type.property-name.toml
+1081	1082	source.toml	meta.entry.toml
+1082	1083	source.toml	meta.entry.toml	punctuation.eq.toml
+1083	1084	source.toml
+1084	1085	source.toml	meta.array.toml	punctuation.definition.array.toml
+1085	1086	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+1086	1097	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+1097	1098	source.toml	meta.array.toml	string.quoted.single.basic.line.toml
+1098	1099	source.toml	meta.array.toml	punctuation.definition.array.toml
+1101	1102	source.toml	meta.table.toml	punctuation.definition.table.toml
+1102	1106	source.toml	meta.table.toml	support.type.property-name.table.toml
+1106	1107	source.toml	meta.table.toml	punctuation.separator.dot.toml
+1107	1114	source.toml	meta.table.toml	support.type.property-name.table.toml
+1114	1115	source.toml	meta.table.toml	punctuation.definition.table.toml
+1116	1128	source.toml	meta.entry.toml	support.type.property-name.toml
+1128	1129	source.toml	meta.entry.toml
+1129	1130	source.toml	meta.entry.toml	punctuation.eq.toml
+1130	1131	source.toml
+1131	1156	source.toml	constant.other.time.datetime.offset.toml
+1157	1175	source.toml	meta.entry.toml	support.type.property-name.toml
+1175	1176	source.toml	meta.entry.toml
+1176	1177	source.toml	meta.entry.toml	punctuation.eq.toml
+1177	1178	source.toml
+1178	1186	source.toml	constant.other.time.time.toml
+1187	1194	source.toml	meta.entry.toml	support.type.property-name.toml
+1194	1195	source.toml	meta.entry.toml
+1195	1196	source.toml	meta.entry.toml	punctuation.eq.toml
+1196	1197	source.toml
+1197	1200	source.toml	string.quoted.triple.basic.block.toml
+1201	1251	source.toml	string.quoted.triple.basic.block.toml
+1252	1274	source.toml	string.quoted.triple.basic.block.toml
+1274	1276	source.toml	string.quoted.triple.basic.block.toml	constant.character.escape.toml
+1277	1280	source.toml	string.quoted.triple.basic.block.toml

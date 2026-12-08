@@ -1,0 +1,50 @@
+# A realistic application project and development-tool configuration.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "field-notes"
+version = "2.4.1"
+description = "Offline field notes — 配置 🙂"
+requires-python = ">=3.12"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+  "httpx>=0.28,<1", # transport
+  "rich>=14",
+  "platformdirs>=4; sys_platform != 'emscripten'",
+]
+classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3"]
+authors = [{ name = "Nora", email = "nora@example.org" }]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.25"]
+
+[project.scripts]
+field-notes = "field_notes.cli:main"
+
+[project.urls]
+Homepage = "https://example.org/notes"
+"Issue tracker" = "https://example.org/notes/issues"
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = ["network: uses a loopback test server"]
+filterwarnings = [
+  "error",
+  "ignore:.*deprecated.*:DeprecationWarning:legacy.*",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["field_notes"]
+
+[tool.release]
+last-release = 2026-10-15T09:30:00+08:00
+maintenance-window = 02:00:00
+message = """
+Release notes are assembled from reviewed changes.
+Keep user data intact.\n
+"""

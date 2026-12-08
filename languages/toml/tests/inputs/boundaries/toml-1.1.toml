@@ -1,0 +1,10 @@
+#:tombi toml-version = "v1.1.0"
+
+escapes = "escape: \e \x1B"
+short_time = 07:32
+short_local = 1979-05-27T07:32
+short_offset = 1979-05-27T07:32Z
+inline = {
+  name = "Ada",
+  enabled = true,
+}

@@ -1,0 +1,45 @@
+# {"rootScope":"source.toml","source":{"sha256":"6fd977849dbaa12240db0b1f5eca7d6df54eebd96bdb4ff82c2b3213c2c488e9","byteLength":314}}
+0	1	source.toml	meta.preprocessor.toml	punctuation.definition.meta.preprocessor.toml
+1	31	source.toml	meta.preprocessor.toml
+32	33	source.toml	meta.preprocessor.toml	punctuation.definition.meta.preprocessor.toml
+33	60	source.toml	meta.preprocessor.toml
+61	62	source.toml	meta.preprocessor.toml	punctuation.definition.meta.preprocessor.toml
+62	90	source.toml	meta.preprocessor.toml
+92	93	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+93	119	source.toml	comment.line.number-sign.toml
+120	124	source.toml	meta.entry.toml	support.type.property-name.toml
+124	125	source.toml	meta.entry.toml
+125	126	source.toml	meta.entry.toml	punctuation.eq.toml
+126	127	source.toml
+127	128	source.toml	string.quoted.single.basic.line.toml
+128	135	source.toml	string.quoted.single.basic.line.toml
+135	136	source.toml	string.quoted.single.basic.line.toml
+137	138	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+138	169	source.toml	comment.line.number-sign.toml
+170	171	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+171	194	source.toml	comment.line.number-sign.toml
+195	200	source.toml	meta.entry.toml	support.type.property-name.toml
+200	201	source.toml	meta.entry.toml
+201	202	source.toml	meta.entry.toml	punctuation.eq.toml
+202	203	source.toml
+203	204	source.toml	constant.numeric.integer.toml
+204	205	source.toml
+205	206	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+206	229	source.toml	comment.line.number-sign.toml
+230	231	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+231	238	source.toml	comment.line.number-sign.toml
+239	240	source.toml	meta.table.toml	punctuation.definition.table.toml
+240	245	source.toml	meta.table.toml	support.type.property-name.table.toml
+245	246	source.toml	meta.table.toml	punctuation.definition.table.toml
+247	250	source.toml	meta.entry.toml	support.type.property-name.toml
+250	251	source.toml	meta.entry.toml
+251	252	source.toml	meta.entry.toml	punctuation.eq.toml
+252	253	source.toml
+253	257	source.toml	constant.language.boolean.toml
+257	258	source.toml
+258	259	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+259	281	source.toml	comment.line.number-sign.toml
+282	283	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+283	301	source.toml	comment.line.number-sign.toml
+302	303	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+303	313	source.toml	comment.line.number-sign.toml

@@ -1,0 +1,29 @@
+# {"rootScope":"source.toml","source":{"sha256":"76af132a4a9179c1421ab7f5ecce6002276cdf86977a17e2d1efe07d57dd940a","byteLength":138}}
+0	1	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+1	58	source.toml	comment.line.number-sign.toml
+59	66	source.toml	meta.entry.toml	support.type.property-name.toml
+66	67	source.toml	meta.entry.toml
+67	68	source.toml	meta.entry.toml	punctuation.eq.toml
+69	70	source.toml	meta.table.toml	punctuation.definition.table.toml
+70	78	source.toml	meta.table.toml	support.type.property-name.table.toml
+78	79	source.toml	meta.table.toml	punctuation.definition.table.toml
+80	88	source.toml	meta.entry.toml	support.type.property-name.toml
+88	89	source.toml	meta.entry.toml
+89	90	source.toml	meta.entry.toml	punctuation.eq.toml
+90	91	source.toml
+91	92	source.toml	string.quoted.single.basic.line.toml
+92	97	source.toml	string.quoted.single.basic.line.toml
+97	98	source.toml	string.quoted.single.basic.line.toml
+99	103	source.toml	meta.entry.toml	support.type.property-name.toml
+103	104	source.toml	meta.entry.toml
+104	105	source.toml	meta.entry.toml	punctuation.eq.toml
+105	106	source.toml
+106	107	source.toml	meta.array.toml	punctuation.definition.array.toml
+107	108	source.toml	meta.array.toml	constant.numeric.integer.toml
+108	109	source.toml	meta.array.toml	punctuation.separator.array.toml
+109	110	source.toml	meta.array.toml
+110	111	source.toml	meta.array.toml	constant.numeric.integer.toml
+111	112	source.toml	meta.array.toml	punctuation.separator.array.toml
+112	113	source.toml	meta.array.toml	punctuation.definition.array.toml
+114	115	source.toml	comment.line.number-sign.toml	punctuation.definition.comment.toml
+115	137	source.toml	comment.line.number-sign.toml

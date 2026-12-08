@@ -1,0 +1,7 @@
+# Missing values retain the later native roles.
+missing =
+[settings]
+retained = "after"
+list = [1, 2,]
+invalid-escape = "bad \q and \uZZZZ"
+# retained after errors
