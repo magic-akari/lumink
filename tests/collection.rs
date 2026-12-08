@@ -1,0 +1,114 @@
+//! Semantic export is independent of the selected coloring vocabulary.
+
+use std::fmt::Debug;
+
+use lumink_core::{
+    Language, Mode, PositionEncoding, SyntaxMode, encode_semantic_tokens, tokenize_semantic,
+    tokenize_with_syntax,
+};
+
+fn assert_semantic_export<L: Language>(mut language: L, source: &str)
+where
+    L::Error: Debug,
+{
+    let semantic = tokenize_semantic(&mut language, source).unwrap();
+    assert_eq!(semantic.source(), source);
+    assert_eq!(semantic.mode(), Mode::Standalone);
+    assert_eq!(semantic.syntax_mode(), None);
+    assert!(semantic.captures().is_none());
+    assert!(semantic.vscode_syntax().is_none());
+    for syntax in [SyntaxMode::Zed, SyntaxMode::Vscode] {
+        let combined = tokenize_with_syntax(&mut language, source, Mode::Combined, syntax).unwrap();
+        let id = semantic.metadata().language;
+        assert!(std::ptr::eq(semantic.metadata(), combined.metadata()));
+        assert_eq!(
+            semantic.semantic_tokens(),
+            combined.semantic_tokens(),
+            "{id}: {syntax:?} changed the semantic stream"
+        );
+        for encoding in [
+            PositionEncoding::Utf8,
+            PositionEncoding::Utf16,
+            PositionEncoding::Utf32,
+        ] {
+            assert_eq!(
+                encode_semantic_tokens(&semantic, encoding).unwrap(),
+                encode_semantic_tokens(&combined, encoding).unwrap(),
+                "{id}: {syntax:?} changed {encoding:?} export"
+            );
+        }
+    }
+}
+
+#[test]
+fn python_semantic_export_is_independent_of_coloring() {
+    assert_semantic_export(
+        lumink_language_python::Python,
+        "def 名称(值: str) -> str:\r\n    return 值\r\n名称(\"😀\")\r\n",
+    );
+}
+
+#[test]
+fn lua_semantic_export_is_independent_of_coloring_for_each_dialect() {
+    use lumink_language_lua::{Lua, LuaVersion};
+    for version in [
+        LuaVersion::Lua51,
+        LuaVersion::Lua52,
+        LuaVersion::Lua53,
+        LuaVersion::Lua54,
+        LuaVersion::LuaJit,
+    ] {
+        assert_semantic_export(
+            Lua::new(version),
+            "local function greet(value) return value end\r\nlocal output = greet(\"😀\")\r\n",
+        );
+    }
+}
+
+#[test]
+fn go_semantic_export_is_independent_of_coloring() {
+    assert_semantic_export(
+        lumink_language_go::Go,
+        "package sample\r\nfunc echo(值 string) string { return 值 }\r\nvar result = echo(\"😀\")\r\n",
+    );
+}
+
+#[test]
+fn toml_semantic_export_is_independent_of_coloring() {
+    assert_semantic_export(
+        lumink_language_toml::Toml,
+        "title = \"😀\"\r\n[server]\r\nport = 80\r\n",
+    );
+}
+
+#[test]
+fn rust_semantic_export_is_independent_of_coloring() {
+    assert_semantic_export(
+        lumink_language_rust::Rust,
+        "fn greet(值: &str) -> &str { 值 }\r\nfn main() { let value = greet(\"😀\"); }\r\n",
+    );
+}
+
+#[test]
+fn typescript_semantic_export_is_independent_of_coloring() {
+    assert_semantic_export(
+        lumink_language_typescript::TypeScript::default(),
+        "function 名称(值: string) { return 值; }\r\n名称(\"😀\");\r\n",
+    );
+}
+
+#[test]
+fn markdown_semantic_export_remains_empty_in_both_syntax_modes() {
+    assert_semantic_export(
+        lumink_language_markdown::Markdown,
+        "# 😀\r\n\r\n```typescript\r\nconst value = 1;\r\n```\r\n",
+    );
+}
+
+#[test]
+fn php_semantic_export_remains_empty_in_both_syntax_modes() {
+    assert_semantic_export(
+        lumink_language_php::Php,
+        "<main><?php echo 'café😀'; ?></main>\r\n",
+    );
+}

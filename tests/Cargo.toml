@@ -1,0 +1,31 @@
+[package]
+name = "lumink-tests"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.100"
+publish.workspace = true
+autotests = false
+
+[dependencies]
+lumink-core.workspace = true
+lumink-language-go.workspace = true
+lumink-language-graphql.workspace = true
+lumink-language-lua.workspace = true
+lumink-language-markdown.workspace = true
+lumink-language-php.workspace = true
+lumink-language-python.workspace = true
+lumink-language-rust.workspace = true
+lumink-language-toml.workspace = true
+lumink-language-typescript.workspace = true
+lumink-test-support.workspace = true
+
+[[test]]
+name = "collection"
+path = "collection.rs"
+
+[[test]]
+name = "embedded"
+path = "embedded.rs"
+
+[lints]
+workspace = true
