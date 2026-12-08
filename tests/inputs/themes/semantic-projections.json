@@ -1,0 +1,54 @@
+{
+  "bamboo-light": {
+    "from": "bamboo-vulgaris",
+    "palette": {
+      "source": "https://raw.githubusercontent.com/ribru17/bamboo.nvim/1309bc88bffcf1bedc3e84e7fa9004de93da774a/lua/bamboo/palette.lua",
+      "variant": "light",
+      "roles": {
+        "coral": {
+          "from": "#f08080",
+          "to": "#c05050"
+        },
+        "cyan": {
+          "from": "#70c2be",
+          "to": "#188a9e"
+        },
+        "orange": {
+          "from": "#ff9966",
+          "to": "#df5926"
+        },
+        "red": {
+          "from": "#e75a7c",
+          "to": "#c72a3c"
+        }
+      }
+    },
+    "role_source": "https://raw.githubusercontent.com/ribru17/bamboo.nvim/1309bc88bffcf1bedc3e84e7fa9004de93da774a/lua/bamboo/highlights.lua"
+  },
+  "bamboo-multiplex": {
+    "from": "bamboo-vulgaris",
+    "palette": {
+      "source": "https://raw.githubusercontent.com/ribru17/bamboo.nvim/1309bc88bffcf1bedc3e84e7fa9004de93da774a/lua/bamboo/palette.lua",
+      "variant": "multiplex",
+      "roles": {
+        "coral": {
+          "from": "#f08080",
+          "to": "#e07870"
+        },
+        "cyan": {
+          "from": "#70c2be",
+          "to": "#68baae"
+        },
+        "orange": {
+          "from": "#ff9966",
+          "to": "#ef9946"
+        },
+        "red": {
+          "from": "#e75a7c",
+          "to": "#dc4f62"
+        }
+      }
+    },
+    "role_source": "https://raw.githubusercontent.com/ribru17/bamboo.nvim/1309bc88bffcf1bedc3e84e7fa9004de93da774a/lua/bamboo/highlights.lua"
+  }
+}

@@ -19,6 +19,10 @@ lumink-language-toml.workspace = true
 lumink-language-typescript.workspace = true
 lumink-test-support.workspace = true
 
+[dev-dependencies]
+lumink-theme-compiler = { workspace = true, features = ["source"] }
+serde_json = { workspace = true, features = ["preserve_order"] }
+
 [[test]]
 name = "collection"
 path = "collection.rs"
@@ -26,6 +30,10 @@ path = "collection.rs"
 [[test]]
 name = "embedded"
 path = "embedded.rs"
+
+[[test]]
+name = "themes"
+path = "themes.rs"
 
 [lints]
 workspace = true

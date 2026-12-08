@@ -1,0 +1,1632 @@
+{
+  "andromeeda": {
+    "source": {
+      "url": "https://github.com/EliverLara/Andromeda/blob/5a7e7059b4e14f4623eb647464570df70992528a/themes/Andromeda-color-theme.json"
+    },
+    "rules": {
+      "property.declaration:javascript": "#D5CED9",
+      "variable.defaultLibrary:javascript": "#f39c12"
+    }
+  },
+  "aura-dark": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/daltonmenezes/aura-theme/20924aa0a43975420edd0e0b2f919e07a3eff9c9/packages/vscode/themes/aura-dark-color-theme.json"
+    },
+    "rules": {}
+  },
+  "aura-dark-soft-text": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/daltonmenezes/aura-theme/20924aa0a43975420edd0e0b2f919e07a3eff9c9/packages/vscode/themes/aura-dark-soft-text-color-theme.json"
+    },
+    "rules": {}
+  },
+  "aurora": {
+    "source": null,
+    "rules": null
+  },
+  "ayu-dark": {
+    "source": {
+      "url": "https://github.com/ayu-theme/vscode-ayu/blob/97f28cd3c392cb12672a25229f33c4dd420f96ea/ayu-dark.json"
+    },
+    "rules": {
+      "class": "#59c2ff",
+      "class.defaultLibrary": "#39bae6",
+      "enum": "#59c2ff",
+      "enum.defaultLibrary": "#39bae6",
+      "interface": "#39bae6",
+      "interface.defaultLibrary": {
+        "foreground": "#39bae6",
+        "italic": true
+      },
+      "struct": "#59c2ff",
+      "struct.defaultLibrary": "#39bae6",
+      "type": "#59c2ff",
+      "type.defaultLibrary": "#39bae6",
+      "enumMember": "#95e6cb",
+      "event": "#f29668",
+      "function": "#ffb454",
+      "method": "#ffb454",
+      "macro": "#e6c08a",
+      "comment": "#5a6673",
+      "string": "#aad94c",
+      "keyword": "#ff8f40",
+      "number": "#d2a6ff",
+      "regexp": "#95e6cb",
+      "operator": "#f29668"
+    }
+  },
+  "ayu-light": {
+    "source": {
+      "url": "https://github.com/ayu-theme/vscode-ayu/blob/97f28cd3c392cb12672a25229f33c4dd420f96ea/ayu-light.json"
+    },
+    "rules": {
+      "class": "#22a4e6",
+      "class.defaultLibrary": "#55b4d4",
+      "enum": "#22a4e6",
+      "enum.defaultLibrary": "#55b4d4",
+      "interface": "#55b4d4",
+      "interface.defaultLibrary": {
+        "foreground": "#55b4d4",
+        "italic": true
+      },
+      "struct": "#22a4e6",
+      "struct.defaultLibrary": "#55b4d4",
+      "type": "#22a4e6",
+      "type.defaultLibrary": "#55b4d4",
+      "enumMember": "#4cbf99",
+      "event": "#f2a191",
+      "function": "#eba400",
+      "method": "#eba400",
+      "macro": "#e59645",
+      "comment": "#adaeb1",
+      "string": "#86b300",
+      "keyword": "#fa8532",
+      "number": "#a37acc",
+      "regexp": "#4cbf99",
+      "operator": "#f2a191"
+    }
+  },
+  "ayu-mirage": {
+    "source": {
+      "url": "https://github.com/ayu-theme/vscode-ayu/blob/97f28cd3c392cb12672a25229f33c4dd420f96ea/ayu-mirage.json"
+    },
+    "rules": {
+      "class": "#73d0ff",
+      "class.defaultLibrary": "#5ccfe6",
+      "enum": "#73d0ff",
+      "enum.defaultLibrary": "#5ccfe6",
+      "interface": "#5ccfe6",
+      "interface.defaultLibrary": {
+        "foreground": "#5ccfe6",
+        "italic": true
+      },
+      "struct": "#73d0ff",
+      "struct.defaultLibrary": "#5ccfe6",
+      "type": "#73d0ff",
+      "type.defaultLibrary": "#5ccfe6",
+      "enumMember": "#95e6cb",
+      "event": "#f29e74",
+      "function": "#ffcd66",
+      "method": "#ffcd66",
+      "macro": "#d9be98",
+      "comment": "#6e7c8f",
+      "string": "#d5ff80",
+      "keyword": "#ffa659",
+      "number": "#dfbfff",
+      "regexp": "#95e6cb",
+      "operator": "#f29e74"
+    }
+  },
+  "bamboo-light": {
+    "source": null,
+    "rules": null
+  },
+  "bamboo-multiplex": {
+    "source": null,
+    "rules": null
+  },
+  "bamboo-vulgaris": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/ribru17/bamboo-nvim-vscode/77e5c2eb7c8bca91572a7095a101ba0e77ce2629/themes/bamboo-color-theme.json"
+    },
+    "rules": {
+      "parameter": {
+        "foreground": "#f08080",
+        "fontStyle": "italic"
+      },
+      "property": {
+        "foreground": "#70c2be"
+      },
+      "variable.constant": {
+        "foreground": "#ff9966"
+      },
+      "variable.readonly": {
+        "foreground": "#ff9966"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#e75a7c"
+      }
+    }
+  },
+  "catppuccin-frappe": {
+    "source": {
+      "url": "https://open-vsx.org/api/Catppuccin/catppuccin-vsc/3.19.0/file/Catppuccin.catppuccin-vsc-3.19.0.vsix",
+      "member": "themes/frappe.json"
+    },
+    "rules": {
+      "enumMember": {
+        "foreground": "#81c8be"
+      },
+      "selfKeyword": {
+        "foreground": "#e78284"
+      },
+      "boolean": {
+        "foreground": "#ef9f76"
+      },
+      "number": {
+        "foreground": "#ef9f76"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#ea999c"
+      },
+      "class:python": {
+        "foreground": "#e5c890"
+      },
+      "class.builtin:python": {
+        "foreground": "#ca9ee6"
+      },
+      "variable.typeHint:python": {
+        "foreground": "#e5c890"
+      },
+      "function.decorator:python": {
+        "foreground": "#ef9f76"
+      },
+      "variable.readonly:javascript": {
+        "foreground": "#c6d0f5"
+      },
+      "variable.readonly:typescript": {
+        "foreground": "#c6d0f5"
+      },
+      "property.readonly:javascript": {
+        "foreground": "#c6d0f5"
+      },
+      "property.readonly:typescript": {
+        "foreground": "#c6d0f5"
+      },
+      "variable.readonly:javascriptreact": {
+        "foreground": "#c6d0f5"
+      },
+      "variable.readonly:typescriptreact": {
+        "foreground": "#c6d0f5"
+      },
+      "property.readonly:javascriptreact": {
+        "foreground": "#c6d0f5"
+      },
+      "property.readonly:typescriptreact": {
+        "foreground": "#c6d0f5"
+      },
+      "variable.readonly:scala": {
+        "foreground": "#c6d0f5"
+      },
+      "type.defaultLibrary:go": {
+        "foreground": "#ca9ee6"
+      },
+      "variable.readonly.defaultLibrary:go": {
+        "foreground": "#ca9ee6"
+      },
+      "enumMember:haskell": {
+        "foreground": "#8caaee",
+        "fontStyle": ""
+      },
+      "enum:haskell": {
+        "foreground": "#e5c890",
+        "fontStyle": "italic"
+      },
+      "type:haskell": {
+        "foreground": "#e5c890",
+        "fontStyle": "italic"
+      },
+      "class:haskell": {
+        "foreground": "#e5c890",
+        "fontStyle": ""
+      },
+      "interface:haskell": {
+        "foreground": "#f4b8e4",
+        "fontStyle": ""
+      },
+      "property:haskell": {
+        "foreground": "#babbf1",
+        "fontStyle": "italic"
+      },
+      "macro:haskell": {
+        "foreground": "#8caaee",
+        "fontStyle": ""
+      },
+      "typeParameter:haskell": {
+        "foreground": "#ea999c",
+        "fontStyle": ""
+      },
+      "variable:haskell": {
+        "fontStyle": ""
+      },
+      "tomlArrayKey": {
+        "foreground": "#8caaee",
+        "fontStyle": ""
+      },
+      "tomlTableKey": {
+        "foreground": "#8caaee",
+        "fontStyle": ""
+      },
+      "builtinAttribute.attribute.library:rust": {
+        "foreground": "#8caaee"
+      },
+      "generic.attribute:rust": {
+        "foreground": "#c6d0f5"
+      },
+      "constant.builtin.readonly:nix": {
+        "foreground": "#ca9ee6"
+      },
+      "heading": {
+        "foreground": "#e78284"
+      },
+      "text.emph": {
+        "foreground": "#e78284",
+        "fontStyle": "italic"
+      },
+      "text.strong": {
+        "foreground": "#e78284",
+        "fontStyle": "bold"
+      },
+      "text.math": {
+        "foreground": "#eebebe"
+      },
+      "pol": {
+        "foreground": "#eebebe"
+      }
+    }
+  },
+  "catppuccin-latte": {
+    "source": {
+      "url": "https://open-vsx.org/api/Catppuccin/catppuccin-vsc/3.19.0/file/Catppuccin.catppuccin-vsc-3.19.0.vsix",
+      "member": "themes/latte.json"
+    },
+    "rules": {
+      "enumMember": {
+        "foreground": "#179299"
+      },
+      "selfKeyword": {
+        "foreground": "#d20f39"
+      },
+      "boolean": {
+        "foreground": "#fe640b"
+      },
+      "number": {
+        "foreground": "#fe640b"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#e64553"
+      },
+      "class:python": {
+        "foreground": "#df8e1d"
+      },
+      "class.builtin:python": {
+        "foreground": "#8839ef"
+      },
+      "variable.typeHint:python": {
+        "foreground": "#df8e1d"
+      },
+      "function.decorator:python": {
+        "foreground": "#fe640b"
+      },
+      "variable.readonly:javascript": {
+        "foreground": "#4c4f69"
+      },
+      "variable.readonly:typescript": {
+        "foreground": "#4c4f69"
+      },
+      "property.readonly:javascript": {
+        "foreground": "#4c4f69"
+      },
+      "property.readonly:typescript": {
+        "foreground": "#4c4f69"
+      },
+      "variable.readonly:javascriptreact": {
+        "foreground": "#4c4f69"
+      },
+      "variable.readonly:typescriptreact": {
+        "foreground": "#4c4f69"
+      },
+      "property.readonly:javascriptreact": {
+        "foreground": "#4c4f69"
+      },
+      "property.readonly:typescriptreact": {
+        "foreground": "#4c4f69"
+      },
+      "variable.readonly:scala": {
+        "foreground": "#4c4f69"
+      },
+      "type.defaultLibrary:go": {
+        "foreground": "#8839ef"
+      },
+      "variable.readonly.defaultLibrary:go": {
+        "foreground": "#8839ef"
+      },
+      "enumMember:haskell": {
+        "foreground": "#1e66f5",
+        "fontStyle": ""
+      },
+      "enum:haskell": {
+        "foreground": "#df8e1d",
+        "fontStyle": "italic"
+      },
+      "type:haskell": {
+        "foreground": "#df8e1d",
+        "fontStyle": "italic"
+      },
+      "class:haskell": {
+        "foreground": "#df8e1d",
+        "fontStyle": ""
+      },
+      "interface:haskell": {
+        "foreground": "#ea76cb",
+        "fontStyle": ""
+      },
+      "property:haskell": {
+        "foreground": "#7287fd",
+        "fontStyle": "italic"
+      },
+      "macro:haskell": {
+        "foreground": "#1e66f5",
+        "fontStyle": ""
+      },
+      "typeParameter:haskell": {
+        "foreground": "#e64553",
+        "fontStyle": ""
+      },
+      "variable:haskell": {
+        "fontStyle": ""
+      },
+      "tomlArrayKey": {
+        "foreground": "#1e66f5",
+        "fontStyle": ""
+      },
+      "tomlTableKey": {
+        "foreground": "#1e66f5",
+        "fontStyle": ""
+      },
+      "builtinAttribute.attribute.library:rust": {
+        "foreground": "#1e66f5"
+      },
+      "generic.attribute:rust": {
+        "foreground": "#4c4f69"
+      },
+      "constant.builtin.readonly:nix": {
+        "foreground": "#8839ef"
+      },
+      "heading": {
+        "foreground": "#d20f39"
+      },
+      "text.emph": {
+        "foreground": "#d20f39",
+        "fontStyle": "italic"
+      },
+      "text.strong": {
+        "foreground": "#d20f39",
+        "fontStyle": "bold"
+      },
+      "text.math": {
+        "foreground": "#dd7878"
+      },
+      "pol": {
+        "foreground": "#dd7878"
+      }
+    }
+  },
+  "catppuccin-macchiato": {
+    "source": {
+      "url": "https://open-vsx.org/api/Catppuccin/catppuccin-vsc/3.19.0/file/Catppuccin.catppuccin-vsc-3.19.0.vsix",
+      "member": "themes/macchiato.json"
+    },
+    "rules": {
+      "enumMember": {
+        "foreground": "#8bd5ca"
+      },
+      "selfKeyword": {
+        "foreground": "#ed8796"
+      },
+      "boolean": {
+        "foreground": "#f5a97f"
+      },
+      "number": {
+        "foreground": "#f5a97f"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#ee99a0"
+      },
+      "class:python": {
+        "foreground": "#eed49f"
+      },
+      "class.builtin:python": {
+        "foreground": "#c6a0f6"
+      },
+      "variable.typeHint:python": {
+        "foreground": "#eed49f"
+      },
+      "function.decorator:python": {
+        "foreground": "#f5a97f"
+      },
+      "variable.readonly:javascript": {
+        "foreground": "#cad3f5"
+      },
+      "variable.readonly:typescript": {
+        "foreground": "#cad3f5"
+      },
+      "property.readonly:javascript": {
+        "foreground": "#cad3f5"
+      },
+      "property.readonly:typescript": {
+        "foreground": "#cad3f5"
+      },
+      "variable.readonly:javascriptreact": {
+        "foreground": "#cad3f5"
+      },
+      "variable.readonly:typescriptreact": {
+        "foreground": "#cad3f5"
+      },
+      "property.readonly:javascriptreact": {
+        "foreground": "#cad3f5"
+      },
+      "property.readonly:typescriptreact": {
+        "foreground": "#cad3f5"
+      },
+      "variable.readonly:scala": {
+        "foreground": "#cad3f5"
+      },
+      "type.defaultLibrary:go": {
+        "foreground": "#c6a0f6"
+      },
+      "variable.readonly.defaultLibrary:go": {
+        "foreground": "#c6a0f6"
+      },
+      "enumMember:haskell": {
+        "foreground": "#8aadf4",
+        "fontStyle": ""
+      },
+      "enum:haskell": {
+        "foreground": "#eed49f",
+        "fontStyle": "italic"
+      },
+      "type:haskell": {
+        "foreground": "#eed49f",
+        "fontStyle": "italic"
+      },
+      "class:haskell": {
+        "foreground": "#eed49f",
+        "fontStyle": ""
+      },
+      "interface:haskell": {
+        "foreground": "#f5bde6",
+        "fontStyle": ""
+      },
+      "property:haskell": {
+        "foreground": "#b7bdf8",
+        "fontStyle": "italic"
+      },
+      "macro:haskell": {
+        "foreground": "#8aadf4",
+        "fontStyle": ""
+      },
+      "typeParameter:haskell": {
+        "foreground": "#ee99a0",
+        "fontStyle": ""
+      },
+      "variable:haskell": {
+        "fontStyle": ""
+      },
+      "tomlArrayKey": {
+        "foreground": "#8aadf4",
+        "fontStyle": ""
+      },
+      "tomlTableKey": {
+        "foreground": "#8aadf4",
+        "fontStyle": ""
+      },
+      "builtinAttribute.attribute.library:rust": {
+        "foreground": "#8aadf4"
+      },
+      "generic.attribute:rust": {
+        "foreground": "#cad3f5"
+      },
+      "constant.builtin.readonly:nix": {
+        "foreground": "#c6a0f6"
+      },
+      "heading": {
+        "foreground": "#ed8796"
+      },
+      "text.emph": {
+        "foreground": "#ed8796",
+        "fontStyle": "italic"
+      },
+      "text.strong": {
+        "foreground": "#ed8796",
+        "fontStyle": "bold"
+      },
+      "text.math": {
+        "foreground": "#f0c6c6"
+      },
+      "pol": {
+        "foreground": "#f0c6c6"
+      }
+    }
+  },
+  "catppuccin-mocha": {
+    "source": {
+      "url": "https://open-vsx.org/api/Catppuccin/catppuccin-vsc/3.19.0/file/Catppuccin.catppuccin-vsc-3.19.0.vsix",
+      "member": "themes/mocha.json"
+    },
+    "rules": {
+      "enumMember": {
+        "foreground": "#94e2d5"
+      },
+      "selfKeyword": {
+        "foreground": "#f38ba8"
+      },
+      "boolean": {
+        "foreground": "#fab387"
+      },
+      "number": {
+        "foreground": "#fab387"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#eba0ac"
+      },
+      "class:python": {
+        "foreground": "#f9e2af"
+      },
+      "class.builtin:python": {
+        "foreground": "#cba6f7"
+      },
+      "variable.typeHint:python": {
+        "foreground": "#f9e2af"
+      },
+      "function.decorator:python": {
+        "foreground": "#fab387"
+      },
+      "variable.readonly:javascript": {
+        "foreground": "#cdd6f4"
+      },
+      "variable.readonly:typescript": {
+        "foreground": "#cdd6f4"
+      },
+      "property.readonly:javascript": {
+        "foreground": "#cdd6f4"
+      },
+      "property.readonly:typescript": {
+        "foreground": "#cdd6f4"
+      },
+      "variable.readonly:javascriptreact": {
+        "foreground": "#cdd6f4"
+      },
+      "variable.readonly:typescriptreact": {
+        "foreground": "#cdd6f4"
+      },
+      "property.readonly:javascriptreact": {
+        "foreground": "#cdd6f4"
+      },
+      "property.readonly:typescriptreact": {
+        "foreground": "#cdd6f4"
+      },
+      "variable.readonly:scala": {
+        "foreground": "#cdd6f4"
+      },
+      "type.defaultLibrary:go": {
+        "foreground": "#cba6f7"
+      },
+      "variable.readonly.defaultLibrary:go": {
+        "foreground": "#cba6f7"
+      },
+      "enumMember:haskell": {
+        "foreground": "#89b4fa",
+        "fontStyle": ""
+      },
+      "enum:haskell": {
+        "foreground": "#f9e2af",
+        "fontStyle": "italic"
+      },
+      "type:haskell": {
+        "foreground": "#f9e2af",
+        "fontStyle": "italic"
+      },
+      "class:haskell": {
+        "foreground": "#f9e2af",
+        "fontStyle": ""
+      },
+      "interface:haskell": {
+        "foreground": "#f5c2e7",
+        "fontStyle": ""
+      },
+      "property:haskell": {
+        "foreground": "#b4befe",
+        "fontStyle": "italic"
+      },
+      "macro:haskell": {
+        "foreground": "#89b4fa",
+        "fontStyle": ""
+      },
+      "typeParameter:haskell": {
+        "foreground": "#eba0ac",
+        "fontStyle": ""
+      },
+      "variable:haskell": {
+        "fontStyle": ""
+      },
+      "tomlArrayKey": {
+        "foreground": "#89b4fa",
+        "fontStyle": ""
+      },
+      "tomlTableKey": {
+        "foreground": "#89b4fa",
+        "fontStyle": ""
+      },
+      "builtinAttribute.attribute.library:rust": {
+        "foreground": "#89b4fa"
+      },
+      "generic.attribute:rust": {
+        "foreground": "#cdd6f4"
+      },
+      "constant.builtin.readonly:nix": {
+        "foreground": "#cba6f7"
+      },
+      "heading": {
+        "foreground": "#f38ba8"
+      },
+      "text.emph": {
+        "foreground": "#f38ba8",
+        "fontStyle": "italic"
+      },
+      "text.strong": {
+        "foreground": "#f38ba8",
+        "fontStyle": "bold"
+      },
+      "text.math": {
+        "foreground": "#f2cdcd"
+      },
+      "pol": {
+        "foreground": "#f2cdcd"
+      }
+    }
+  },
+  "cobalt2": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/wesbos/cobalt2-vscode/c4e9574372b85afad1682ed0fdd1ac0411c62512/theme/cobalt2.json"
+    },
+    "rules": {
+      "function": {
+        "foreground": "#ffc600"
+      },
+      "variable": "#fff",
+      "interface": {
+        "foreground": "#FF68B8",
+        "italic": true
+      },
+      "type": {
+        "foreground": "#FF68B8",
+        "italic": true
+      },
+      "property": "#9effff"
+    }
+  },
+  "dark-plus": {
+    "source": {
+      "url": "https://github.com/microsoft/vscode/blob/6bab64e2d12b04d04c0d99c27ff166023efd1dda/extensions/theme-defaults/themes/dark_plus.json"
+    },
+    "rules": {
+      "newOperator": "#C586C0",
+      "stringLiteral": "#ce9178",
+      "customLiteral": "#DCDCAA",
+      "numberLiteral": "#b5cea8"
+    }
+  },
+  "dracula": {
+    "source": {
+      "url": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.24.2/file/dracula-theme.theme-dracula-2.24.2.vsix",
+      "member": "theme/dracula.json"
+    },
+    "rules": {}
+  },
+  "dracula-alucard": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/dracula/cursor/21e4edd687bdd5f38e1607c69f19f30cbde22c36/dist/dracula-theme.vsix",
+      "member": "extension/dev/theme/alucard.json"
+    },
+    "rules": {}
+  },
+  "everblush": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Everblush/vscode/457f890826a128f0e4d28c76b348d0cec641dc12/themes/everblush-color-theme.json"
+    },
+    "rules": {}
+  },
+  "everforest-dark": {
+    "source": {
+      "url": "https://github.com/sainnhe/everforest-vscode/blob/b039b30727868d77108ec85f0be66e6d80a9bc1f/themes/everforest-dark.json"
+    },
+    "rules": {
+      "operatorOverload": "#e69875",
+      "memberOperatorOverload": "#e69875",
+      "variable.defaultLibrary:javascript": "#d699b6",
+      "property.defaultLibrary:javascript": "#d699b6",
+      "variable.defaultLibrary:javascriptreact": "#d699b6",
+      "property.defaultLibrary:javascriptreact": "#d699b6",
+      "class:typescript": "#83c092",
+      "interface:typescript": "#83c092",
+      "enum:typescript": "#d699b6",
+      "enumMember:typescript": "#7fbbb3",
+      "namespace:typescript": "#d699b6",
+      "variable.defaultLibrary:typescript": "#d699b6",
+      "property.defaultLibrary:typescript": "#d699b6",
+      "class:typescriptreact": "#83c092",
+      "interface:typescriptreact": "#83c092",
+      "enum:typescriptreact": "#d699b6",
+      "enumMember:typescriptreact": "#7fbbb3",
+      "namespace:typescriptreact": "#d699b6",
+      "variable.defaultLibrary:typescriptreact": "#d699b6",
+      "property.defaultLibrary:typescriptreact": "#d699b6",
+      "intrinsic:python": "#d699b6",
+      "module:python": "#7fbbb3",
+      "class:python": "#83c092",
+      "macro:rust": "#83c092",
+      "namespace:rust": "#d699b6",
+      "selfKeyword:rust": "#d699b6"
+    }
+  },
+  "everforest-light": {
+    "source": {
+      "url": "https://github.com/sainnhe/everforest-vscode/blob/b039b30727868d77108ec85f0be66e6d80a9bc1f/themes/everforest-light.json"
+    },
+    "rules": {
+      "operatorOverload": "#f57d26",
+      "memberOperatorOverload": "#f57d26",
+      "variable.defaultLibrary:javascript": "#df69ba",
+      "property.defaultLibrary:javascript": "#df69ba",
+      "variable.defaultLibrary:javascriptreact": "#df69ba",
+      "property.defaultLibrary:javascriptreact": "#df69ba",
+      "class:typescript": "#35a77c",
+      "interface:typescript": "#35a77c",
+      "enum:typescript": "#df69ba",
+      "enumMember:typescript": "#3a94c5",
+      "namespace:typescript": "#df69ba",
+      "variable.defaultLibrary:typescript": "#df69ba",
+      "property.defaultLibrary:typescript": "#df69ba",
+      "class:typescriptreact": "#35a77c",
+      "interface:typescriptreact": "#35a77c",
+      "enum:typescriptreact": "#df69ba",
+      "enumMember:typescriptreact": "#3a94c5",
+      "namespace:typescriptreact": "#df69ba",
+      "variable.defaultLibrary:typescriptreact": "#df69ba",
+      "property.defaultLibrary:typescriptreact": "#df69ba",
+      "intrinsic:python": "#df69ba",
+      "module:python": "#3a94c5",
+      "class:python": "#35a77c",
+      "macro:rust": "#35a77c",
+      "namespace:rust": "#df69ba",
+      "selfKeyword:rust": "#df69ba"
+    }
+  },
+  "flexoki-dark": {
+    "source": {
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/vscode/Flexoki-Dark-color-theme.json"
+    },
+    "rules": {}
+  },
+  "flexoki-light": {
+    "source": {
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/vscode/Flexoki-Light-color-theme.json"
+    },
+    "rules": {}
+  },
+  "github-dark": {
+    "source": {
+      "url": "https://GitHub.gallery.vsassets.io/_apis/public/gallery/publisher/GitHub/extension/github-vscode-theme/6.3.5/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/dark.json"
+    },
+    "rules": {}
+  },
+  "github-dark-default": {
+    "source": {
+      "url": "https://GitHub.gallery.vsassets.io/_apis/public/gallery/publisher/GitHub/extension/github-vscode-theme/6.3.5/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/dark-default.json"
+    },
+    "rules": {}
+  },
+  "github-dark-dimmed": {
+    "source": {
+      "url": "https://GitHub.gallery.vsassets.io/_apis/public/gallery/publisher/GitHub/extension/github-vscode-theme/6.3.5/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/dark-dimmed.json"
+    },
+    "rules": {}
+  },
+  "github-light": {
+    "source": {
+      "url": "https://GitHub.gallery.vsassets.io/_apis/public/gallery/publisher/GitHub/extension/github-vscode-theme/6.3.5/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/light.json"
+    },
+    "rules": {}
+  },
+  "github-light-default": {
+    "source": {
+      "url": "https://GitHub.gallery.vsassets.io/_apis/public/gallery/publisher/GitHub/extension/github-vscode-theme/6.3.5/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/light-default.json"
+    },
+    "rules": {}
+  },
+  "gruvbox-dark-hard": {
+    "source": {
+      "url": "https://jdinhlife.gallery.vsassets.io/_apis/public/gallery/publisher/jdinhlife/extension/gruvbox/1.29.2/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/gruvbox-dark-hard.json"
+    },
+    "rules": {
+      "constant.builtin": "#d3869b",
+      "property": "#83a598",
+      "property:python": "#ebdbb2",
+      "parameter": "#83a598",
+      "variable": "#ebdbb2",
+      "function": "#8ec07c",
+      "function.builtin": "#fe8019",
+      "method": "#8ec07c",
+      "component": "#fe8019",
+      "namespace:python": "#d79921",
+      "keyword:csharp": "#fe8019",
+      "controlKeyword:csharp": "#fb4934",
+      "method:csharp": "#b8bb26",
+      "extensionMethod:csharp": "#b8bb26",
+      "namespace:csharp": "#b8bb26",
+      "variable:csharp": "#8ec07c"
+    }
+  },
+  "gruvbox-dark-medium": {
+    "source": {
+      "url": "https://jdinhlife.gallery.vsassets.io/_apis/public/gallery/publisher/jdinhlife/extension/gruvbox/1.29.2/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/gruvbox-dark-medium.json"
+    },
+    "rules": {
+      "constant.builtin": "#d3869b",
+      "property": "#83a598",
+      "property:python": "#ebdbb2",
+      "parameter": "#83a598",
+      "variable": "#ebdbb2",
+      "function": "#8ec07c",
+      "function.builtin": "#fe8019",
+      "method": "#8ec07c",
+      "component": "#fe8019",
+      "namespace:python": "#d79921",
+      "keyword:csharp": "#fe8019",
+      "controlKeyword:csharp": "#fb4934",
+      "method:csharp": "#b8bb26",
+      "extensionMethod:csharp": "#b8bb26",
+      "namespace:csharp": "#b8bb26",
+      "variable:csharp": "#8ec07c"
+    }
+  },
+  "gruvbox-dark-soft": {
+    "source": {
+      "url": "https://jdinhlife.gallery.vsassets.io/_apis/public/gallery/publisher/jdinhlife/extension/gruvbox/1.29.2/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/gruvbox-dark-soft.json"
+    },
+    "rules": {
+      "constant.builtin": "#d3869b",
+      "property": "#83a598",
+      "property:python": "#ebdbb2",
+      "parameter": "#83a598",
+      "variable": "#ebdbb2",
+      "function": "#8ec07c",
+      "function.builtin": "#fe8019",
+      "method": "#8ec07c",
+      "component": "#fe8019",
+      "namespace:python": "#d79921",
+      "keyword:csharp": "#fe8019",
+      "controlKeyword:csharp": "#fb4934",
+      "method:csharp": "#b8bb26",
+      "extensionMethod:csharp": "#b8bb26",
+      "namespace:csharp": "#b8bb26",
+      "variable:csharp": "#8ec07c"
+    }
+  },
+  "gruvbox-light-hard": {
+    "source": {
+      "url": "https://jdinhlife.gallery.vsassets.io/_apis/public/gallery/publisher/jdinhlife/extension/gruvbox/1.29.2/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/gruvbox-light-hard.json"
+    },
+    "rules": {
+      "constant.builtin": "#8f3f71",
+      "property": "#076678",
+      "property:python": "#3c3836",
+      "parameter": "#076678",
+      "variable": "#3c3836",
+      "function": "#427b58",
+      "function.builtin": "#af3a03",
+      "method": "#427b58",
+      "component": "#af3a03",
+      "namespace:python": "#d79921",
+      "keyword:csharp": "#af3a03",
+      "controlKeyword:csharp": "#9d0006",
+      "method:csharp": "#79740e",
+      "extensionMethod:csharp": "#79740e",
+      "namespace:csharp": "#79740e",
+      "variable:csharp": "#427b58"
+    }
+  },
+  "gruvbox-light-medium": {
+    "source": {
+      "url": "https://jdinhlife.gallery.vsassets.io/_apis/public/gallery/publisher/jdinhlife/extension/gruvbox/1.29.2/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/gruvbox-light-medium.json"
+    },
+    "rules": {
+      "constant.builtin": "#8f3f71",
+      "property": "#076678",
+      "property:python": "#3c3836",
+      "parameter": "#076678",
+      "variable": "#3c3836",
+      "function": "#427b58",
+      "function.builtin": "#af3a03",
+      "method": "#427b58",
+      "component": "#af3a03",
+      "namespace:python": "#d79921",
+      "keyword:csharp": "#af3a03",
+      "controlKeyword:csharp": "#9d0006",
+      "method:csharp": "#79740e",
+      "extensionMethod:csharp": "#79740e",
+      "namespace:csharp": "#79740e",
+      "variable:csharp": "#427b58"
+    }
+  },
+  "gruvbox-light-soft": {
+    "source": {
+      "url": "https://jdinhlife.gallery.vsassets.io/_apis/public/gallery/publisher/jdinhlife/extension/gruvbox/1.29.2/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "themes/gruvbox-light-soft.json"
+    },
+    "rules": {
+      "constant.builtin": "#8f3f71",
+      "property": "#076678",
+      "property:python": "#3c3836",
+      "parameter": "#076678",
+      "variable": "#3c3836",
+      "function": "#427b58",
+      "function.builtin": "#af3a03",
+      "method": "#427b58",
+      "component": "#af3a03",
+      "namespace:python": "#d79921",
+      "keyword:csharp": "#af3a03",
+      "controlKeyword:csharp": "#9d0006",
+      "method:csharp": "#79740e",
+      "extensionMethod:csharp": "#79740e",
+      "namespace:csharp": "#79740e",
+      "variable:csharp": "#427b58"
+    }
+  },
+  "gruvbox-material": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/sainnhe/gruvbox-material-vscode/91ff2deaecd2e89ec95ab488f4aee3f614f54031/themes/gruvbox-material-dark.json"
+    },
+    "rules": {
+      "operatorOverload": "#e78a4e",
+      "memberOperatorOverload": "#e78a4e",
+      "variable.defaultLibrary:javascript": "#d3869b",
+      "property.defaultLibrary:javascript": "#d3869b",
+      "variable.defaultLibrary:javascriptreact": "#d3869b",
+      "property.defaultLibrary:javascriptreact": "#d3869b",
+      "class:typescript": "#89b482",
+      "interface:typescript": "#89b482",
+      "enum:typescript": "#d3869b",
+      "enumMember:typescript": "#7daea3",
+      "namespace:typescript": "#d3869b",
+      "variable.defaultLibrary:typescript": "#d3869b",
+      "property.defaultLibrary:typescript": "#d3869b",
+      "class:typescriptreact": "#89b482",
+      "interface:typescriptreact": "#89b482",
+      "enum:typescriptreact": "#d3869b",
+      "enumMember:typescriptreact": "#7daea3",
+      "namespace:typescriptreact": "#d3869b",
+      "variable.defaultLibrary:typescriptreact": "#d3869b",
+      "property.defaultLibrary:typescriptreact": "#d3869b",
+      "intrinsic:python": "#d3869b",
+      "module:python": "#7daea3",
+      "class:python": "#89b482",
+      "macro:rust": "#89b482",
+      "namespace:rust": "#d3869b",
+      "selfKeyword:rust": "#d3869b"
+    }
+  },
+  "halcyon": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/bchiang7/halcyon-vscode/0808d163f9931a21d846ef765f679066fd852bdf/themes/halcyon-color-theme.json"
+    },
+    "rules": {
+      "function": {
+        "foreground": "#ffd580",
+        "italic": false
+      },
+      "variable": "#5ccfe6",
+      "variable.declaration": "#a2aabc",
+      "parameter": "#5ccfe6",
+      "interface": "#ffd580",
+      "type": "#ffd580",
+      "property": "#5ccfe6",
+      "property.readonly": "#a2aabc",
+      "selfParameter": "#ffd580"
+    }
+  },
+  "horizon": {
+    "source": {
+      "url": "https://github.com/alexandernanberg/horizon-theme-vscode/blob/83c848d0efd5d57ac7c9d868b53ae375d8a27692/themes/horizon.json"
+    },
+    "rules": {}
+  },
+  "horizon-bright": {
+    "source": {
+      "url": "https://github.com/alexandernanberg/horizon-theme-vscode/blob/83c848d0efd5d57ac7c9d868b53ae375d8a27692/themes/horizon-bright.json"
+    },
+    "rules": {}
+  },
+  "houston": {
+    "source": {
+      "url": "https://github.com/withastro/houston-vscode/blob/d297233be95e3f8fdecc22e4ffa92bb0e7265592/themes/houston.json"
+    },
+    "rules": {
+      "enumMember": {
+        "foreground": "#eef0f9"
+      },
+      "variable.constant": {
+        "foreground": "#ffd493"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#acafff"
+      }
+    }
+  },
+  "kanagawa-dragon": {
+    "source": {
+      "url": "https://github.com/metapho-re/kanagawa-vscode-theme/blob/cfc400efbda65f273f50bffd32c65a4077e82fce/themes/kanagawa-dragon-color-theme.json"
+    },
+    "rules": {
+      "parameter": "#A6A69C",
+      "variable": "#C5C9C5",
+      "arithmetic": "#B98D7B",
+      "method": "#949FB5",
+      "function": "#8BA4B0",
+      "operator": "#B98D7B",
+      "parameter.declaration": "#A6A69C",
+      "parameter.definition": "#A6A69C",
+      "variable.readonly": "#C5C9C5",
+      "variable.readonly.local": "#C5C9C5",
+      "variable.readonly.defaultLibrary": "#C5C9C5",
+      "macro": "#C4746E",
+      "keyword.controlFlow": {
+        "foreground": "#8992A7",
+        "fontStyle": "bold"
+      }
+    }
+  },
+  "kanagawa-lotus": {
+    "source": {
+      "url": "https://github.com/metapho-re/kanagawa-vscode-theme/blob/cfc400efbda65f273f50bffd32c65a4077e82fce/themes/kanagawa-lotus-color-theme.json"
+    },
+    "rules": {
+      "parameter": "#5D57A3",
+      "variable": "#545464",
+      "arithmetic": "#836F4A",
+      "method": "#6693BF",
+      "function": "#4D699B",
+      "operator": "#836F4A",
+      "parameter.declaration": "#5D57A3",
+      "parameter.definition": "#5D57A3",
+      "variable.readonly": "#545464",
+      "variable.readonly.local": "#545464",
+      "variable.readonly.defaultLibrary": "#545464",
+      "macro": "#C84053",
+      "keyword.controlFlow": {
+        "foreground": "#624C83",
+        "fontStyle": "bold"
+      }
+    }
+  },
+  "kanagawa-wave": {
+    "source": {
+      "url": "https://github.com/metapho-re/kanagawa-vscode-theme/blob/cfc400efbda65f273f50bffd32c65a4077e82fce/themes/kanagawa-wave-color-theme.json"
+    },
+    "rules": {
+      "parameter": "#B8B4D0",
+      "variable": "#DCD7BA",
+      "arithmetic": "#C0A36E",
+      "method": "#7FB4CA",
+      "function": "#7E9CD8",
+      "operator": "#C0A36E",
+      "parameter.declaration": "#B8B4D0",
+      "parameter.definition": "#B8B4D0",
+      "variable.readonly": "#DCD7BA",
+      "variable.readonly.local": "#DCD7BA",
+      "variable.readonly.defaultLibrary": "#DCD7BA",
+      "macro": "#E46876",
+      "keyword.controlFlow": {
+        "foreground": "#957FB8",
+        "fontStyle": "bold"
+      }
+    }
+  },
+  "light-plus": {
+    "source": {
+      "url": "https://github.com/microsoft/vscode/blob/6bab64e2d12b04d04c0d99c27ff166023efd1dda/extensions/theme-defaults/themes/light_plus.json"
+    },
+    "rules": {
+      "newOperator": "#AF00DB",
+      "stringLiteral": "#a31515",
+      "customLiteral": "#795E26",
+      "numberLiteral": "#098658"
+    }
+  },
+  "material-theme": {
+    "source": {
+      "url": "https://equinusocio.gallery.vsassets.io/_apis/public/gallery/publisher/Equinusocio/extension/vsc-material-theme/34.4.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "build/themes/Material-Theme-Default.json"
+    },
+    "rules": {}
+  },
+  "material-theme-darker": {
+    "source": {
+      "url": "https://equinusocio.gallery.vsassets.io/_apis/public/gallery/publisher/Equinusocio/extension/vsc-material-theme/34.4.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "build/themes/Material-Theme-Darker.json"
+    },
+    "rules": {}
+  },
+  "material-theme-lighter": {
+    "source": {
+      "url": "https://equinusocio.gallery.vsassets.io/_apis/public/gallery/publisher/Equinusocio/extension/vsc-material-theme/34.4.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "build/themes/Material-Theme-Lighter.json"
+    },
+    "rules": {}
+  },
+  "material-theme-ocean": {
+    "source": {
+      "url": "https://equinusocio.gallery.vsassets.io/_apis/public/gallery/publisher/Equinusocio/extension/vsc-material-theme/34.4.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "build/themes/Material-Theme-Ocean.json"
+    },
+    "rules": {}
+  },
+  "material-theme-palenight": {
+    "source": {
+      "url": "https://equinusocio.gallery.vsassets.io/_apis/public/gallery/publisher/Equinusocio/extension/vsc-material-theme/34.4.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "member": "build/themes/Material-Theme-Palenight.json"
+    },
+    "rules": {}
+  },
+  "melange-dark": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/rtud/melange-redux/455d80338db0a97aa04474e87ddc89e11a3f5884/themes/melange-redux-dark-color-theme.json"
+    },
+    "rules": {}
+  },
+  "melange-light": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/rtud/melange-redux/455d80338db0a97aa04474e87ddc89e11a3f5884/themes/melange-redux-light-color-theme.json"
+    },
+    "rules": {}
+  },
+  "min-dark": {
+    "source": {
+      "url": "https://github.com/misolori/min-theme/blob/4641b5d395b9a3506572ec717e80ae8c7cdaae2a/themes/min-dark.json"
+    },
+    "rules": {}
+  },
+  "min-light": {
+    "source": {
+      "url": "https://github.com/misolori/min-theme/blob/4641b5d395b9a3506572ec717e80ae8c7cdaae2a/themes/min-light.json"
+    },
+    "rules": {}
+  },
+  "monokai": {
+    "source": {
+      "url": "https://github.com/microsoft/vscode/blob/6bab64e2d12b04d04c0d99c27ff166023efd1dda/extensions/theme-monokai/themes/monokai-color-theme.json"
+    },
+    "rules": {}
+  },
+  "night-owl": {
+    "source": {
+      "url": "https://github.com/sdras/night-owl-vscode-theme/blob/d298950d6378c36c027f1387e307ebf3f145fc90/themes/Night%20Owl-color-theme.json"
+    },
+    "rules": {}
+  },
+  "night-owl-light": {
+    "source": {
+      "url": "https://github.com/sdras/night-owl-vscode-theme/blob/d298950d6378c36c027f1387e307ebf3f145fc90/themes/Night%20Owl-Light-color-theme.json"
+    },
+    "rules": {}
+  },
+  "nord": {
+    "source": {
+      "url": "https://github.com/arcticicestudio/nord-visual-studio-code/blob/27045851c5154fe2d9b116e7491c596cdcd72275/themes/nord-color-theme.json"
+    },
+    "rules": {}
+  },
+  "one-dark": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/akamud/vscode-theme-onedark/a8be970644982221f9b61fb1c4b3da74b4beab79/themes/OneDark.json"
+    },
+    "rules": {}
+  },
+  "one-dark-pro": {
+    "source": {
+      "url": "https://github.com/Binaryify/OneDark-Pro/blob/194ac088df050c97ff0dd64f8a6a38221d2971ca/themes/OneDark-Pro.json"
+    },
+    "rules": {
+      "annotation:dart": {
+        "foreground": "#d19a66"
+      },
+      "enumMember": {
+        "foreground": "#56b6c2"
+      },
+      "macro": {
+        "foreground": "#d19a66"
+      },
+      "memberOperatorOverload": {
+        "foreground": "#c678dd"
+      },
+      "parameter.label:dart": {
+        "foreground": "#abb2bf"
+      },
+      "property:dart": {
+        "foreground": "#d19a66"
+      },
+      "tomlArrayKey": {
+        "foreground": "#e5c07b"
+      },
+      "variable:dart": {
+        "foreground": "#d19a66"
+      },
+      "variable.constant": {
+        "foreground": "#d19a66"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#e5c07b"
+      }
+    }
+  },
+  "one-light": {
+    "source": {
+      "url": "https://github.com/akamud/vscode-theme-onelight/blob/f1ff6b87c6379a22b34354bbf64d355cd2adc611/themes/OneLight.json"
+    },
+    "rules": {}
+  },
+  "papercolor-dark": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/ohroy/papercolor-vscode/7e7480a4fca35a40468e834fec8967c9e52f6270/themes/papercolor-dark-color-theme.json"
+    },
+    "rules": {}
+  },
+  "papercolor-light": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/ohroy/papercolor-vscode/7e7480a4fca35a40468e834fec8967c9e52f6270/themes/papercolor-light-color-theme.json"
+    },
+    "rules": {}
+  },
+  "plastic": {
+    "source": {
+      "url": "https://github.com/will-stone/plastic/blob/30eaf248a3ee319c85ddf254dd0cb64a443d1571/themes/main.json"
+    },
+    "rules": {}
+  },
+  "poimandres": {
+    "source": {
+      "url": "https://github.com/drcmda/poimandres-theme/blob/574213aba50e3a46a95fa86a69025a0fae046a8a/themes/poimandres-color-theme.json"
+    },
+    "rules": {}
+  },
+  "poimandres-storm": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/drcmda/poimandres-theme/737d14190aa77865fbde8264bd21e5af18511608/themes/poimandres-color-theme-storm.json"
+    },
+    "rules": {}
+  },
+  "poimandres-white": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/drcmda/poimandres-theme/737d14190aa77865fbde8264bd21e5af18511608/themes/poimandres-color-theme-white.json"
+    },
+    "rules": {}
+  },
+  "quiet-light": {
+    "source": {
+      "url": "https://github.com/onecrayon/theme-quietlight-vsc/blob/162d2e86ffb3ad244299545fbd2907d0a38d2b88/themes/QuietLight.json"
+    },
+    "rules": {}
+  },
+  "red": {
+    "source": {
+      "url": "https://github.com/microsoft/vscode/blob/6bab64e2d12b04d04c0d99c27ff166023efd1dda/extensions/theme-red/themes/Red-color-theme.json"
+    },
+    "rules": {}
+  },
+  "rose-pine": {
+    "source": {
+      "url": "https://github.com/rose-pine/vscode/blob/c9c08b4fe4131b8c686631046b8ce9223613fd24/themes/rose-pine-color-theme.json"
+    },
+    "rules": {}
+  },
+  "rose-pine-dawn": {
+    "source": {
+      "url": "https://github.com/rose-pine/vscode/blob/c9c08b4fe4131b8c686631046b8ce9223613fd24/themes/rose-pine-dawn-color-theme.json"
+    },
+    "rules": {}
+  },
+  "rose-pine-moon": {
+    "source": {
+      "url": "https://github.com/rose-pine/vscode/blob/c9c08b4fe4131b8c686631046b8ce9223613fd24/themes/rose-pine-moon-color-theme.json"
+    },
+    "rules": {}
+  },
+  "sequoia-monochrome": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Sequoia-Theme/vs-code/86ef74e5abe9e890f14ca57d54e6ef0bcf2c77ce/themes/sequoia-monochrome.json"
+    },
+    "rules": {}
+  },
+  "sequoia-monochrome-light": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Sequoia-Theme/vs-code/86ef74e5abe9e890f14ca57d54e6ef0bcf2c77ce/themes/sequoia-monochrome-light.json"
+    },
+    "rules": {}
+  },
+  "sequoia-moonlight": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Sequoia-Theme/vs-code/86ef74e5abe9e890f14ca57d54e6ef0bcf2c77ce/themes/sequoia-moonlight.json"
+    },
+    "rules": {}
+  },
+  "sequoia-moonlight-light": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Sequoia-Theme/vs-code/86ef74e5abe9e890f14ca57d54e6ef0bcf2c77ce/themes/sequoia-moonlight-light.json"
+    },
+    "rules": {}
+  },
+  "sequoia-retro": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Sequoia-Theme/vs-code/86ef74e5abe9e890f14ca57d54e6ef0bcf2c77ce/themes/sequoia-retro.json"
+    },
+    "rules": {}
+  },
+  "sequoia-retro-light": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Sequoia-Theme/vs-code/86ef74e5abe9e890f14ca57d54e6ef0bcf2c77ce/themes/sequoia-retro-light.json"
+    },
+    "rules": {}
+  },
+  "serendipity-midnight": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Serendipity-Theme/vs-code/b7b07d0347d14211f31a9289099275583d8673be/themes/serendipity-midnight.json"
+    },
+    "rules": {}
+  },
+  "serendipity-midnight-electric": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Serendipity-Theme/vs-code/b7b07d0347d14211f31a9289099275583d8673be/themes/serendipity-midnight-electric.json"
+    },
+    "rules": {}
+  },
+  "serendipity-morning": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Serendipity-Theme/vs-code/b7b07d0347d14211f31a9289099275583d8673be/themes/serendipity-morning.json"
+    },
+    "rules": {}
+  },
+  "serendipity-sunset": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/Serendipity-Theme/vs-code/b7b07d0347d14211f31a9289099275583d8673be/themes/serendipity-sunset.json"
+    },
+    "rules": {}
+  },
+  "snazzy-light": {
+    "source": {
+      "url": "https://github.com/loilo/vscode-snazzy-light/blob/516646af7e1a114871698ce9090182c582899c71/themes/Snazzy-Light-color-theme.json"
+    },
+    "rules": {}
+  },
+  "solarized-dark": {
+    "source": {
+      "url": "https://github.com/microsoft/vscode/blob/6bab64e2d12b04d04c0d99c27ff166023efd1dda/extensions/theme-solarized-dark/themes/solarized-dark-color-theme.json"
+    },
+    "rules": {}
+  },
+  "solarized-light": {
+    "source": {
+      "url": "https://github.com/microsoft/vscode/blob/6bab64e2d12b04d04c0d99c27ff166023efd1dda/extensions/theme-solarized-light/themes/solarized-light-color-theme.json"
+    },
+    "rules": {}
+  },
+  "sonokai": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/sainnhe/sonokai-vscode/1f5ef370beb24a5f51cf11d5892ebbcb9f5633ae/themes/sonokai-default.json"
+    },
+    "rules": {}
+  },
+  "sonokai-andromeda": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/sainnhe/sonokai-vscode/1f5ef370beb24a5f51cf11d5892ebbcb9f5633ae/themes/sonokai-andromeda.json"
+    },
+    "rules": {}
+  },
+  "sonokai-atlantis": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/sainnhe/sonokai-vscode/1f5ef370beb24a5f51cf11d5892ebbcb9f5633ae/themes/sonokai-atlantis.json"
+    },
+    "rules": {}
+  },
+  "sonokai-espresso": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/sainnhe/sonokai-vscode/1f5ef370beb24a5f51cf11d5892ebbcb9f5633ae/themes/sonokai-espresso.json"
+    },
+    "rules": {}
+  },
+  "sonokai-maia": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/sainnhe/sonokai-vscode/1f5ef370beb24a5f51cf11d5892ebbcb9f5633ae/themes/sonokai-maia.json"
+    },
+    "rules": {}
+  },
+  "sonokai-shusia": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/sainnhe/sonokai-vscode/1f5ef370beb24a5f51cf11d5892ebbcb9f5633ae/themes/sonokai-shusia.json"
+    },
+    "rules": {}
+  },
+  "synthwave-84": {
+    "source": {
+      "url": "https://github.com/robb0wen/synthwave-vscode/blob/7eaf45c07650295625e1e5ea73274fc50f9ea3c1/themes/synthwave-color-theme.json"
+    },
+    "rules": {}
+  },
+  "tokyo-night": {
+    "source": {
+      "url": "https://github.com/enkia/tokyo-night-vscode-theme/blob/da5546bc4163a02a30d6f3ced90d4ef7dfcb8460/themes/tokyo-night-color-theme.json"
+    },
+    "rules": {
+      "parameter.declaration": {
+        "foreground": "#e0af68"
+      },
+      "parameter": {
+        "foreground": "#d9d4cd"
+      },
+      "property.declaration": {
+        "foreground": "#73daca"
+      },
+      "property.defaultLibrary": {
+        "foreground": "#2ac3de"
+      },
+      "*.defaultLibrary": {
+        "foreground": "#2ac3de"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#2ac3de"
+      },
+      "variable.declaration": {
+        "foreground": "#bb9af7"
+      },
+      "variable": {
+        "foreground": "#c0caf5"
+      }
+    }
+  },
+  "tokyo-night-light": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/tokyo-night/tokyo-night-vscode-theme/7c0f11eaef322f293621ca7befe462214b7ea468/themes/tokyo-night-light-color-theme.json"
+    },
+    "rules": {
+      "parameter.declaration": {
+        "foreground": "#8f5e15"
+      },
+      "parameter": {
+        "foreground": "#634f30"
+      },
+      "property.declaration": {
+        "foreground": "#33635c"
+      },
+      "property.defaultLibrary": {
+        "foreground": "#006c86"
+      },
+      "*.defaultLibrary": {
+        "foreground": "#006c86"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#006c86"
+      },
+      "variable.declaration": {
+        "foreground": "#5a3e8e"
+      },
+      "variable": {
+        "foreground": "#343b58"
+      }
+    }
+  },
+  "tokyo-night-storm": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/tokyo-night/tokyo-night-vscode-theme/7c0f11eaef322f293621ca7befe462214b7ea468/themes/tokyo-night-storm-color-theme.json"
+    },
+    "rules": {
+      "parameter.declaration": {
+        "foreground": "#e0af68"
+      },
+      "parameter": {
+        "foreground": "#cfc9c2"
+      },
+      "property.declaration": {
+        "foreground": "#73daca"
+      },
+      "property.defaultLibrary": {
+        "foreground": "#2ac3de"
+      },
+      "*.defaultLibrary": {
+        "foreground": "#2ac3de"
+      },
+      "variable.defaultLibrary": {
+        "foreground": "#2ac3de"
+      },
+      "variable.declaration": {
+        "foreground": "#bb9af7"
+      },
+      "variable": {
+        "foreground": "#c0caf5"
+      }
+    }
+  },
+  "tomorrow": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/microsoft/vscode-themes/2a810696b25f1b681138e9c8129e03f463413a85/tomorrow/themes/Tomorrow.tmTheme"
+    },
+    "rules": {}
+  },
+  "tomorrow-night": {
+    "source": {
+      "url": "https://raw.githubusercontent.com/microsoft/vscode-themes/2a810696b25f1b681138e9c8129e03f463413a85/tomorrow/themes/Tomorrow_Night.tmTheme"
+    },
+    "rules": {}
+  },
+  "vesper": {
+    "source": {
+      "url": "https://github.com/raunofreiberg/vesper/blob/9043f3849b776949445f0cd4990365959cca35a3/themes/Vesper-dark-color-theme.json"
+    },
+    "rules": {}
+  },
+  "vitesse-black": {
+    "source": {
+      "url": "https://github.com/antfu/vscode-theme-vitesse/blob/625a5e6fffd15e440e574f353ae0ba777b41d47f/themes/vitesse-black.json"
+    },
+    "rules": {
+      "namespace": "#db889a",
+      "property": "#b8a965",
+      "interface": "#5d99a9",
+      "type": "#5d99a9",
+      "class": "#6872ab"
+    }
+  },
+  "vitesse-dark": {
+    "source": {
+      "url": "https://github.com/antfu/vscode-theme-vitesse/blob/625a5e6fffd15e440e574f353ae0ba777b41d47f/themes/vitesse-dark.json"
+    },
+    "rules": {
+      "namespace": "#db889a",
+      "property": "#b8a965",
+      "interface": "#5d99a9",
+      "type": "#5d99a9",
+      "class": "#6872ab"
+    }
+  },
+  "vitesse-light": {
+    "source": {
+      "url": "https://github.com/antfu/vscode-theme-vitesse/blob/625a5e6fffd15e440e574f353ae0ba777b41d47f/themes/vitesse-light.json"
+    },
+    "rules": {
+      "namespace": "#b05a78",
+      "property": "#998418",
+      "interface": "#2e808f",
+      "type": "#2e808f",
+      "class": "#5a6aa6"
+    }
+  }
+}
