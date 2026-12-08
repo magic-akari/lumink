@@ -1,0 +1,3 @@
+query Unicode($title: String = "café😀") {
+  product(title: $title) { id }
+}

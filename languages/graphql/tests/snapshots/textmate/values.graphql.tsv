@@ -1,0 +1,95 @@
+# {"rootScope":"source.graphql","source":{"sha256":"5fe37492c25b91fddb779543f101b23502e52ae55fb833a124e1ca3f5ff85fbb","byteLength":258}}
+0	33	source.graphql	comment.line.graphql.js
+34	39	source.graphql	keyword.operation.graphql
+39	40	source.graphql
+40	46	source.graphql	entity.name.function.graphql
+46	47	source.graphql	meta.brace.round.graphql
+47	51	source.graphql	meta.variables.graphql	variable.parameter.graphql
+51	52	source.graphql	meta.variables.graphql	punctuation.colon.graphql
+52	53	source.graphql	meta.variables.graphql	meta.type.list.graphql
+53	54	source.graphql	meta.variables.graphql	meta.type.list.graphql	meta.brace.square.graphql
+54	56	source.graphql	meta.variables.graphql	meta.type.list.graphql	support.type.builtin.graphql
+56	57	source.graphql	meta.variables.graphql	meta.type.list.graphql	keyword.operator.nulltype.graphql
+57	58	source.graphql	meta.variables.graphql	meta.type.list.graphql	meta.brace.square.graphql
+58	59	source.graphql	meta.variables.graphql	meta.type.list.graphql	keyword.operator.nulltype.graphql
+59	60	source.graphql	meta.variables.graphql	punctuation.comma.graphql
+60	61	source.graphql	meta.variables.graphql
+61	66	source.graphql	meta.variables.graphql	variable.parameter.graphql
+66	67	source.graphql	meta.variables.graphql	punctuation.colon.graphql
+67	68	source.graphql	meta.variables.graphql
+68	74	source.graphql	meta.variables.graphql	support.type.builtin.graphql
+74	75	source.graphql	meta.variables.graphql
+75	76	source.graphql	meta.variables.graphql	punctuation.assignment.graphql
+76	77	source.graphql	meta.variables.graphql
+77	78	source.graphql	meta.variables.graphql	string.quoted.double.graphql	punctuation.definition.string.begin.graphql
+78	83	source.graphql	meta.variables.graphql	string.quoted.double.graphql
+83	85	source.graphql	meta.variables.graphql	string.quoted.double.graphql	constant.character.escape.graphql
+85	91	source.graphql	meta.variables.graphql	string.quoted.double.graphql	constant.character.escape.graphql
+91	92	source.graphql	meta.variables.graphql	string.quoted.double.graphql	punctuation.definition.string.end.graphql
+92	93	source.graphql	meta.brace.round.graphql
+93	94	source.graphql	meta.selectionset.graphql
+94	95	source.graphql	meta.selectionset.graphql	punctuation.operation.graphql
+96	98	source.graphql	meta.selectionset.graphql
+98	103	source.graphql	meta.selectionset.graphql	variable.graphql
+103	104	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.brace.round.directive.graphql
+104	109	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	variable.parameter.graphql
+109	110	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	punctuation.colon.graphql
+110	111	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+111	112	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	meta.brace.curly.graphql
+112	115	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.object.key.graphql	string.unquoted.graphql
+115	116	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	punctuation.graphql
+116	117	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	meta.listvalues.graphql
+117	118	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	meta.listvalues.graphql	meta.brace.square.graphql
+118	122	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	meta.listvalues.graphql	variable.graphql
+122	123	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	meta.listvalues.graphql	meta.brace.square.graphql
+123	124	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+124	125	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+125	131	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.object.key.graphql	string.unquoted.graphql
+131	132	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	punctuation.graphql
+132	133	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+133	138	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.language.boolean.graphql
+138	139	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+139	140	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+140	144	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.object.key.graphql	string.unquoted.graphql
+144	145	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	punctuation.graphql
+145	151	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.character.enum.graphql
+151	152	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+152	153	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+153	157	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.object.key.graphql	string.unquoted.graphql
+157	158	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	punctuation.graphql
+158	159	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+159	163	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.language.null.graphql
+163	164	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+164	165	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+165	170	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.object.key.graphql	string.unquoted.graphql
+170	171	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	punctuation.graphql
+171	172	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql
+172	180	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	constant.numeric.float.graphql
+180	181	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.objectvalues.graphql	meta.brace.curly.graphql
+181	182	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.brace.round.directive.graphql
+183	185	source.graphql	meta.selectionset.graphql
+185	190	source.graphql	meta.selectionset.graphql	variable.graphql
+190	191	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.brace.round.directive.graphql
+191	195	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	variable.parameter.graphql
+195	196	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	punctuation.colon.graphql
+196	197	source.graphql	meta.selectionset.graphql	meta.arguments.graphql
+197	198	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.double.graphql	punctuation.definition.string.begin.graphql
+198	202	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.double.graphql
+202	204	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.double.graphql	constant.character.escape.graphql
+204	209	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.double.graphql
+209	211	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.double.graphql	constant.character.escape.graphql
+211	212	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.double.graphql	punctuation.definition.string.end.graphql
+212	213	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	punctuation.comma.graphql
+213	214	source.graphql	meta.selectionset.graphql	meta.arguments.graphql
+214	219	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	variable.parameter.graphql
+219	220	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	punctuation.colon.graphql
+220	221	source.graphql	meta.selectionset.graphql	meta.arguments.graphql
+221	224	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.triple.graphql	punctuation.definition.string.begin.graphql
+224	229	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.triple.graphql
+230	239	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.triple.graphql
+239	243	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.triple.graphql	constant.character.escape.graphql
+243	248	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.triple.graphql
+249	251	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.triple.graphql
+251	254	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	string.quoted.triple.graphql	punctuation.definition.string.end.graphql
+254	255	source.graphql	meta.selectionset.graphql	meta.arguments.graphql	meta.brace.round.directive.graphql
+256	257	source.graphql	meta.selectionset.graphql	punctuation.operation.graphql

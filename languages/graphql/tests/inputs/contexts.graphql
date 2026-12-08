@@ -1,0 +1,9 @@
+"""Descriptions have their own role.
+Unicode: 产品 😀.
+"""
+type type { type: String query: Float }
+query query($type: String = null, $ids: [ID!]!) @ # directive comment
+  cache(ttl: 5, weight: -1.25e+2) {
+  type: scalar(input: {ids: [$ids], first: $type})
+  on
+}

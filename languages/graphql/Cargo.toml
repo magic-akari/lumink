@@ -1,0 +1,22 @@
+[package]
+name = "lumink-language-graphql"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "GraphQL highlighting for Lumink"
+include = ["src/**", "licenses/**", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[dependencies]
+apollo-parser = "=0.8.7"
+lumink-core.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+lumink-test-support.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

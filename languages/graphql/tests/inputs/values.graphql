@@ -1,0 +1,7 @@
+# Values and Unicode: 产品 😀
+query Values($ids: [ID!]!, $text: String = "café\n\u4e2d") {
+  items(input: {ids: [$ids], active: false, mode: READY, skip: null, scale: -1.25e+2})
+  quote(text: "line\"slash\\", block: """first
+  second \""" tail
+  """)
+}

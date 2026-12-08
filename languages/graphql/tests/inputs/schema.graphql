@@ -1,0 +1,13 @@
+"A catalog entry."
+type Product implements Node {
+  id: ID!
+  title: String
+  price(currency: String = "USD"): Float
+}
+interface Node { id: ID! }
+input Search { phrase: String limit: Int = 10 }
+enum State { READY WAITING }
+scalar Date
+union Item = Product | Node
+directive @auth(role: State = READY) repeatable on FIELD | OBJECT
+schema { query: Product }

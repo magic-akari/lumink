@@ -1,0 +1,95 @@
+# Storefront queries and schema; π, 产品, and 😀 exercise byte offsets.
+"""
+A customer-facing catalog.
+Prices use the smallest currency unit.
+"""
+schema { query: Query mutation: Mutation }
+
+scalar Date
+scalar Decimal
+
+directive @auth(role: Role! = CUSTOMER) on FIELD_DEFINITION | OBJECT
+directive @audit(note: String) repeatable on FIELD | MUTATION
+
+enum Role { CUSTOMER STAFF ADMIN }
+enum SortOrder { ASC DESC }
+enum OrderStatus { PENDING PAID SHIPPED CANCELLED }
+
+interface Entity { id: ID! }
+type Money { amount: Decimal! currency: String! }
+type Image { url: String! alt: String width: Int height: Int }
+type Category implements Entity { id: ID! title: String! parent: Category }
+type Product implements Entity @auth(role: CUSTOMER) {
+  id: ID!
+  sku: String!
+  title: String!
+  description: String
+  price: Money!
+  image: Image
+  categories: [Category!]!
+  available: Boolean!
+  inventory: Int!
+}
+type Customer implements Entity {
+  id: ID!
+  displayName: String!
+  orders(first: Int = 20, status: OrderStatus): OrderConnection!
+}
+type Order implements Entity {
+  id: ID!
+  created: Date!
+  status: OrderStatus!
+  lines: [OrderLine!]!
+  total: Money!
+}
+type OrderLine { product: Product! quantity: Int! price: Money! }
+type PageInfo { hasNextPage: Boolean! endCursor: String }
+type OrderEdge { cursor: String! node: Order! }
+type OrderConnection { edges: [OrderEdge!]! pageInfo: PageInfo! }
+input PriceRange { min: Decimal max: Decimal }
+input ProductSearch {
+  phrase: String
+  categories: [ID!]
+  price: PriceRange
+  includeUnavailable: Boolean = false
+  sort: SortOrder = ASC
+}
+input OrderLineInput { productId: ID! quantity: Int! }
+input PlaceOrderInput { customerId: ID! lines: [OrderLineInput!]! note: String }
+type PlaceOrderResult { order: Order! warnings: [String!]! }
+union SearchItem = Product | Category
+
+type Query {
+  product(id: ID!): Product
+  search(input: ProductSearch!, first: Int = 24, after: String): [SearchItem!]!
+  customer(id: ID!): Customer
+}
+type Mutation { placeOrder(input: PlaceOrderInput!): PlaceOrderResult! }
+extend type Query { featured: [Product!]! }
+
+query Storefront($phrase: String = "café ☕", $category: ID!, $after: String) {
+  results: search(input: {phrase: $phrase, categories: [$category], price: {min: 1.25, max: 999.99}, includeUnavailable: false, sort: DESC}, first: 24, after: $after) {
+    __typename
+    ... on Product { ...ProductCard }
+    ... on Category { id title parent { id title } }
+  }
+  featured { ...ProductCard }
+}
+fragment ProductCard on Product {
+  id sku title
+  price { amount currency }
+  image { url alt width height }
+  available inventory
+}
+query CustomerOrders($id: ID!, $first: Int = 5, $status: OrderStatus = PAID) {
+  customer(id: $id) {
+    id displayName
+    orders(first: $first, status: $status) {
+      edges { cursor node { id created status total { amount currency } } }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+}
+mutation Checkout($input: PlaceOrderInput!) @audit(note: "web") {
+  placeOrder(input: $input) { order { id status } warnings }
+}

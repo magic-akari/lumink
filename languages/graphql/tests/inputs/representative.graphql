@@ -1,0 +1,58 @@
+# GraphQL executable documents and SDL; Unicode: 产品 😀
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+"An instant on the UTC timeline."
+scalar DateTime
+extend scalar DateTime @tag(name: "extended")
+
+interface Node { id: ID! }
+interface Named implements Node { id: ID! name: String! }
+extend interface Named { tagline: String }
+
+type Product implements Node & Named @tag(name: "featured") {
+  id: ID!
+  name(locale: Locale = EN): String!
+  price(currency: Currency = USD): Float!
+  tags: [String!]!
+  tagline: String
+}
+extend type Product @tag(name: "extended") { reviews(limit: Int = 10): [Review!]! }
+type Review implements Node { id: ID! body: String! createdAt: DateTime! }
+type Category { id: ID! }
+
+enum Locale { EN ZH }
+extend enum Locale { JA }
+enum Currency { USD CNY }
+input ProductFilter { limit: Int = 10 inStock: Boolean = true label: String = null }
+extend input ProductFilter { tags: [String!] ids: [ID!] price: Float = -1.5 }
+union SearchResult = Product | Review
+extend union SearchResult = Category
+
+directive @tag(name: String!) repeatable on OBJECT | FIELD_DEFINITION | SCALAR | INTERFACE | UNION | ENUM | INPUT_OBJECT
+directive @cache(ttl: Int = 30) on QUERY | FIELD | FIELD_DEFINITION
+
+type Query {
+  productById(id: ID!, filter: ProductFilter): Product
+  search(text: String!): [SearchResult!]!
+}
+type Mutation { updateName(id: ID!, name: String!): Product! }
+type Subscription { productChanged(id: ID!): Product! }
+
+query GetProduct($id: ID!, $filter: ProductFilter = {limit: 10, inStock: true}, $tags: [String!], $min: Float) @cache(ttl: 15) {
+  product: productById(id: $id, filter: $filter) {
+    ...ProductFields
+    ... on Product @include(if: true) { reviews(limit: 2) { body } }
+  }
+  other: productById(id: $id, filter: {ids: [$id], tags: $tags, price: $min, label: null}) { id }
+  search(text: "camera") {
+    ... on Product { name(locale: EN) }
+    ... on Review { body }
+  }
+}
+fragment ProductFields on Product { id name(locale: ZH) price(currency: CNY) }
+mutation Rename($id: ID!, $name: String!) { updateName(id: $id, name: $name) { id name } }
+subscription Watch($id: ID!) { productChanged(id: $id) { id } }

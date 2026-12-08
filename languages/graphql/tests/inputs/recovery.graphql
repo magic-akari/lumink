@@ -1,0 +1,2 @@
+query Partial($id: ID!) {
+  user(id: $id) { name

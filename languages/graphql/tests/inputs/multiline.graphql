@@ -1,0 +1,26 @@
+query { productById(text: """
+body
+""") }
+
+type Query { """description
+body
+""" productById: String }
+
+type Query {
+    """description
+    body
+"""
+    productById: String
+}
+
+type Query {
+    """description
+    body
+    """
+    productById: String
+}
+
+"""first 😀
+second
+thirdfour"""
+type Item { id: ID }
