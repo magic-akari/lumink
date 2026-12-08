@@ -1,0 +1,10 @@
+{
+  "crate": "tree-sitter-python",
+  "version": "0.25.0",
+  "checksum": "6bf85fd39652e740bf60f46f4cda9492c3a9ad75880575bf14960f775cb74a1c",
+  "src": "src",
+  "queryRepo": "zed-industries/zed",
+  "queryRevision": "e231594b6b8818ea8d668ee2eb73e1fb09300654",
+  "queries": { "highlights": "crates/grammars/src/python/highlights.scm" },
+  "querySha256": "dd94dac901892c189c1a9f05a01fe16d2e74b740fdc4fec3928b1e6ed1e6168d"
+}

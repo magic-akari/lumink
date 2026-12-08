@@ -2,6 +2,7 @@
 resolver = "3"
 members = ["crates/*", "languages/*", "examples", "tests", "tests/support"]
 default-members = ["crates/*", "languages/*"]
+exclude = ["tests/reference"]
 
 [workspace.package]
 license = "MIT OR Apache-2.0"

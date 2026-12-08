@@ -1,0 +1,10 @@
+python-version = "3.15.0"
+python-platform = "linux"
+project-includes = ["**/*.py", "**/*.pyi"]
+search-path = []
+site-package-path = []
+disable-search-path-heuristics = true
+enable-fallback-search-path = false
+skip-interpreter-query = true
+skip-lsp-config-indexing = true
+use-ignore-files = false

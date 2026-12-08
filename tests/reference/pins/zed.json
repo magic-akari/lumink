@@ -1,0 +1,77 @@
+{
+  "graphql": {
+    "repo": "11bit/tree-sitter-graphql",
+    "revision": "951bde9fb3145b5f676204231e35f8b21d21f7b3",
+    "src": "src",
+    "queryRepo": "11bit/zed-extension-graphql",
+    "queryRevision": "7337bb0ea46b0f71b0c29ef877e5d15ce5ad7252",
+    "queries": {
+      "highlights": "languages/graphql/highlights.scm"
+    }
+  },
+  "go": {
+    "repo": "zed-industries/tree-sitter-go",
+    "revision": "6862a49e3c5a7567a6c576420e9a8f944e198a85",
+    "src": "src",
+    "queries": {
+      "highlights": "crates/grammars/src/go/highlights.scm"
+    },
+    "queryRepo": "zed-industries/zed",
+    "queryRevision": "e231594b6b8818ea8d668ee2eb73e1fb09300654"
+  },
+  "lua": {
+    "repo": "tree-sitter-grammars/tree-sitter-lua",
+    "revision": "10fe0054734eec83049514ea2e718b2a56acd0c9",
+    "src": "src",
+    "queryRepo": "zed-extensions/lua",
+    "queryRevision": "ce3fde1f675b32ce2de032e32609aba18cbf8121",
+    "queries": {
+      "highlights": "languages/lua/highlights.scm",
+      "injections": "languages/lua/injections.scm"
+    }
+  },
+  "emmyluadoc": {
+    "repo": "EmmyLuaLs/tree-sitter-emmyluadoc",
+    "revision": "ea755c0fd34c07e16597bd62a404d6eba2a3891e",
+    "src": "src",
+    "queryRepo": "zed-extensions/lua",
+    "queryRevision": "ce3fde1f675b32ce2de032e32609aba18cbf8121",
+    "queries": {
+      "highlights": "languages/emmyluadoc/highlights.scm"
+    }
+  },
+  "rust": {
+    "repo": "tree-sitter/tree-sitter-rust",
+    "revision": "e2bee853694a1d3e0f6ef308fe3674542fec95d7",
+    "src": "src",
+    "crate": "tree-sitter-rust",
+    "version": "0.24.2",
+    "checksum": "439e577dbe07423ec2582ac62c7531120dbfccfa6e5f92406f93dd271a120e45",
+    "queries": {
+      "highlights": "crates/grammars/src/rust/highlights.scm"
+    },
+    "queryRepo": "zed-industries/zed",
+    "queryRevision": "e231594b6b8818ea8d668ee2eb73e1fb09300654"
+  },
+  "toml": {
+    "repo": "tree-sitter-grammars/tree-sitter-toml",
+    "revision": "342d9be207c2dba869b9967124c679b5e6fd0ebe",
+    "src": "src",
+    "queryRepo": "zed-extensions/toml",
+    "queryRevision": "8e18e5045841f0f265f9c8b89f138c7f7dd09e2e",
+    "queries": {
+      "highlights": "languages/toml/highlights.scm"
+    }
+  },
+  "typescript": {
+    "repo": "zed-industries/tree-sitter-typescript",
+    "revision": "e2c53597d6a5d9cf7bbe8dccde576fe1e46c5899",
+    "src": "typescript/src",
+    "extra": "common/",
+    "queries": {
+      "highlights": "crates/grammars/src/typescript/highlights.scm"
+    },
+    "queryRepo": "zed-industries/zed",
+    "queryRevision": "e231594b6b8818ea8d668ee2eb73e1fb09300654"
+  }
+}
