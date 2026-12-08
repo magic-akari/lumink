@@ -1,0 +1,16 @@
+include = [
+  ".taplo.toml",
+  "Cargo.toml",
+  "rust-toolchain.toml",
+  "crates/*/Cargo.toml",
+  "languages/*/Cargo.toml",
+  "examples/Cargo.toml",
+  "tests/Cargo.toml",
+  "tests/reference/Cargo.toml",
+  "tests/support/Cargo.toml",
+  "tools/*/Cargo.toml",
+]
+exclude = ["**/fixtures/**", "**/tests/inputs/**", "**/target/**", "**/node_modules/**"]
+
+[formatting]
+column_width = 120
