@@ -1,0 +1,29 @@
+# {"rootScope":"source.lua","source":{"sha256":"863feddaa9c8f39d6b13f54fc5b969765e5eb2e12569e8d0d031560e21364977","byteLength":118}}
+0	2	source.lua	comment.line.double-dash.lua	punctuation.definition.comment.lua
+2	23	source.lua	comment.line.double-dash.lua
+25	30	source.lua	meta.function.lua	keyword.local.lua
+30	31	source.lua	meta.function.lua
+31	39	source.lua	meta.function.lua	keyword.control.lua
+39	40	source.lua	meta.function.lua
+40	48	source.lua	meta.function.lua	entity.name.function.lua
+48	49	source.lua	meta.function.lua	meta.parameter.lua	punctuation.definition.parameters.begin.lua
+49	53	source.lua	meta.function.lua	meta.parameter.lua	variable.parameter.function.lua
+53	54	source.lua	meta.function.lua	meta.parameter.lua	punctuation.definition.parameters.finish.lua
+56	60	source.lua
+60	66	source.lua	keyword.control.lua
+66	67	source.lua
+67	68	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+68	76	source.lua	string.quoted.double.lua
+76	78	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+78	80	source.lua	keyword.operator.lua
+80	81	source.lua
+81	85	source.lua	variable.other.lua
+87	90	source.lua	keyword.control.lua
+92	97	source.lua	support.function.lua
+97	98	source.lua
+98	106	source.lua	support.function.any-method.lua
+106	107	source.lua
+107	108	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+108	113	source.lua	string.quoted.double.lua
+113	114	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+114	116	source.lua

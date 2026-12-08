@@ -1,0 +1,91 @@
+# {"rootScope":"source.lua","source":{"sha256":"89726363218e3d8290c7d05a5037c577f67289eaf44ce7c7197b3a38090c236a","byteLength":394}}
+0	2	source.lua	comment.line.double-dash.lua	punctuation.definition.comment.lua
+2	68	source.lua	comment.line.double-dash.lua
+69	74	source.lua	keyword.local.lua
+74	75	source.lua
+75	80	source.lua	variable.other.lua
+80	81	source.lua
+81	82	source.lua	keyword.operator.lua
+82	83	source.lua
+83	84	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+84	88	source.lua	string.quoted.double.lua
+88	89	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+89	91	source.lua
+91	96	source.lua	keyword.local.lua
+96	97	source.lua
+97	102	source.lua	variable.other.lua
+102	103	source.lua
+103	104	source.lua	keyword.operator.lua
+104	105	source.lua
+105	110	source.lua	variable.other.lua
+111	116	source.lua	meta.function.lua	keyword.local.lua
+116	117	source.lua	meta.function.lua
+117	125	source.lua	meta.function.lua	keyword.control.lua
+125	126	source.lua	meta.function.lua
+126	131	source.lua	meta.function.lua	entity.name.function.lua
+131	132	source.lua	meta.function.lua	meta.parameter.lua	punctuation.definition.parameters.begin.lua
+132	136	source.lua	meta.function.lua	meta.parameter.lua	variable.parameter.function.lua
+136	137	source.lua	meta.function.lua	meta.parameter.lua	punctuation.definition.parameters.finish.lua
+138	142	source.lua
+142	147	source.lua	keyword.local.lua
+147	148	source.lua
+148	155	source.lua	variable.other.lua
+155	156	source.lua
+156	157	source.lua	keyword.operator.lua
+157	158	source.lua
+158	159	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+159	171	source.lua	string.quoted.double.lua
+171	173	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+173	175	source.lua	keyword.operator.lua
+175	176	source.lua
+176	180	source.lua	variable.other.lua
+180	182	source.lua
+182	187	source.lua	support.function.lua
+187	188	source.lua
+188	195	source.lua	variable.other.lua
+195	196	source.lua
+197	201	source.lua
+201	207	source.lua	keyword.control.lua
+207	208	source.lua
+208	212	source.lua	variable.other.lua
+212	214	source.lua
+214	221	source.lua	variable.other.lua
+222	225	source.lua	keyword.control.lua
+226	228	source.lua	comment.line.double-dash.lua	punctuation.definition.comment.lua
+228	291	source.lua	comment.line.double-dash.lua
+292	297	source.lua	keyword.local.lua
+297	298	source.lua
+298	302	source.lua	variable.other.lua
+302	303	source.lua
+303	304	source.lua	keyword.operator.lua
+304	305	source.lua
+305	310	source.lua	support.function.any-method.lua
+310	311	source.lua
+311	312	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+312	317	source.lua	string.quoted.double.lua
+317	318	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+318	319	source.lua
+320	325	source.lua	keyword.local.lua
+325	326	source.lua
+326	332	source.lua	variable.other.lua
+332	333	source.lua
+333	334	source.lua	keyword.operator.lua
+334	337	source.lua
+337	342	source.lua	variable.other.lua
+342	343	source.lua
+343	344	source.lua	keyword.operator.lua
+344	345	source.lua
+345	349	source.lua	variable.other.lua
+349	353	source.lua
+353	359	source.lua	variable.other.lua
+359	360	source.lua
+360	365	source.lua	entity.other.attribute.lua
+365	366	source.lua
+366	367	source.lua	keyword.operator.lua
+367	368	source.lua
+368	373	source.lua	variable.other.lua
+374	380	source.lua	keyword.control.lua
+380	381	source.lua
+381	387	source.lua	variable.other.lua
+387	388	source.lua
+388	393	source.lua	entity.other.attribute.lua

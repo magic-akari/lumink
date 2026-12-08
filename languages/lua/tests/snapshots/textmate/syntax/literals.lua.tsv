@@ -1,0 +1,150 @@
+# {"rootScope":"source.lua","source":{"sha256":"aac5937565d8cc228d27e84fed27ac2e9ccc17dc2279d04bd172ddd3faa74f9a","byteLength":481}}
+0	5	source.lua	keyword.local.lua
+5	6	source.lua
+6	13	source.lua	variable.other.lua
+13	14	source.lua
+14	15	source.lua	keyword.operator.lua
+15	18	source.lua
+18	19	source.lua	constant.numeric.float.lua
+19	21	source.lua
+21	23	source.lua	constant.numeric.float.lua
+23	25	source.lua
+25	28	source.lua	constant.numeric.float.lua
+28	30	source.lua
+30	33	source.lua	constant.numeric.float.lua
+33	35	source.lua
+35	37	source.lua	constant.numeric.float.lua
+37	39	source.lua
+39	42	source.lua	constant.numeric.float.lua
+42	44	source.lua
+44	48	source.lua	constant.numeric.float.lua
+48	50	source.lua
+50	52	source.lua	constant.numeric.float.lua
+52	53	source.lua	keyword.operator.lua
+53	54	source.lua	constant.numeric.float.lua
+54	56	source.lua
+56	60	source.lua	constant.numeric.float.hexadecimal.lua
+60	62	source.lua
+62	70	source.lua	constant.numeric.float.hexadecimal.lua
+70	72	source.lua
+72	79	source.lua	constant.numeric.float.hexadecimal.lua
+79	81	source.lua
+81	86	source.lua	constant.numeric.float.hexadecimal.lua
+86	90	source.lua
+91	96	source.lua	keyword.local.lua
+96	97	source.lua
+97	103	source.lua	variable.other.lua
+103	104	source.lua
+104	105	source.lua	keyword.operator.lua
+105	106	source.lua
+106	107	source.lua	string.quoted.single.lua	punctuation.definition.string.begin.lua
+107	112	source.lua	string.quoted.single.lua
+112	114	source.lua	string.quoted.single.lua	constant.character.escape.lua
+114	120	source.lua	string.quoted.single.lua
+120	122	source.lua	string.quoted.single.lua	constant.character.escape.lua
+122	130	source.lua	string.quoted.single.lua
+130	132	source.lua	string.quoted.single.lua	constant.character.escape.lua
+132	136	source.lua	string.quoted.single.lua
+136	138	source.lua	string.quoted.single.lua	constant.character.escape.lua
+138	139	source.lua	string.quoted.single.lua	punctuation.definition.string.end.lua
+140	145	source.lua	keyword.local.lua
+145	146	source.lua
+146	152	source.lua	variable.other.lua
+152	153	source.lua
+153	154	source.lua	keyword.operator.lua
+154	155	source.lua
+155	156	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+156	161	source.lua	string.quoted.double.lua
+161	163	source.lua	string.quoted.double.lua	constant.character.escape.lua
+163	169	source.lua	string.quoted.double.lua
+169	171	source.lua	string.quoted.double.lua	constant.character.escape.lua
+171	176	source.lua	string.quoted.double.lua
+176	180	source.lua	string.quoted.double.lua	constant.character.escape.byte.lua
+180	184	source.lua	string.quoted.double.lua
+184	188	source.lua	string.quoted.double.lua	constant.character.escape.byte.lua
+188	196	source.lua	string.quoted.double.lua
+196	205	source.lua	string.quoted.double.lua	constant.character.escape.unicode.lua
+205	213	source.lua	string.quoted.double.lua
+213	215	source.lua	string.quoted.double.lua	invalid.illegal.character.escape.lua
+215	216	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+217	222	source.lua	keyword.local.lua
+222	223	source.lua
+223	228	source.lua	variable.other.lua
+228	229	source.lua
+229	230	source.lua	keyword.operator.lua
+230	231	source.lua
+231	232	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+232	236	source.lua	string.quoted.double.lua
+236	240	source.lua	string.quoted.double.lua	constant.character.escape.lua
+241	252	source.lua	string.quoted.double.lua
+252	253	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+254	259	source.lua	keyword.local.lua
+259	260	source.lua
+260	265	source.lua	variable.other.lua
+265	266	source.lua
+266	267	source.lua	keyword.operator.lua
+267	268	source.lua
+268	269	source.lua	string.quoted.single.lua	punctuation.definition.string.begin.lua
+269	274	source.lua	string.quoted.single.lua
+274	278	source.lua	string.quoted.single.lua	punctuation.definition.string.end.lua
+278	280	source.lua
+280	285	source.lua	keyword.local.lua
+285	286	source.lua
+286	296	source.lua	variable.other.lua
+296	297	source.lua
+297	298	source.lua	keyword.operator.lua
+298	299	source.lua
+299	300	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+300	304	source.lua	string.quoted.double.lua
+304	305	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+306	311	source.lua	keyword.local.lua
+311	312	source.lua
+312	316	source.lua	variable.other.lua
+316	317	source.lua
+317	318	source.lua	keyword.operator.lua
+318	319	source.lua
+319	323	source.lua	string.quoted.other.multiline.lua	punctuation.definition.string.begin.lua
+323	333	source.lua	string.quoted.other.multiline.lua
+334	366	source.lua	string.quoted.other.multiline.lua
+367	376	source.lua	string.quoted.other.multiline.lua
+376	383	source.lua	string.quoted.other.multiline.lua	punctuation.definition.string.end.lua
+383	385	source.lua
+385	390	source.lua	keyword.local.lua
+390	391	source.lua
+391	396	source.lua	variable.other.lua
+396	397	source.lua
+397	398	source.lua	keyword.operator.lua
+398	399	source.lua
+399	403	source.lua	constant.language.lua
+404	409	source.lua	keyword.local.lua
+409	410	source.lua
+410	417	source.lua	variable.other.lua
+417	418	source.lua
+418	419	source.lua	keyword.operator.lua
+419	420	source.lua
+420	421	source.lua	string.quoted.double.lua	punctuation.definition.string.begin.lua
+421	438	source.lua	string.quoted.double.lua
+438	439	source.lua	string.quoted.double.lua	punctuation.definition.string.end.lua
+440	445	source.lua	keyword.local.lua
+445	446	source.lua
+446	452	source.lua	variable.other.lua
+452	453	source.lua
+453	454	source.lua	keyword.operator.lua
+454	455	source.lua
+455	456	source.lua	constant.numeric.float.lua
+456	459	source.lua
+459	460	source.lua	constant.numeric.float.lua
+460	464	source.lua
+464	465	source.lua	constant.numeric.float.lua
+465	468	source.lua
+468	469	source.lua	constant.numeric.float.lua
+469	471	source.lua
+471	472	source.lua	keyword.operator.lua
+472	473	source.lua	keyword.operator.lua
+473	474	source.lua
+474	475	source.lua	constant.numeric.float.lua
+475	476	source.lua
+476	477	source.lua	keyword.operator.lua
+477	478	source.lua	keyword.operator.lua
+478	479	source.lua
+479	480	source.lua	constant.numeric.float.lua

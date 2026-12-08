@@ -1,0 +1,396 @@
+use std::ops::Range;
+
+use emmylua_parser::LuaTokenKind as T;
+use lumink_core::VscodeSyntaxBuilder;
+
+use super::Scopes;
+
+pub(super) fn classify(kind: T) -> Scopes {
+    match kind {
+        T::TkLocal => &["keyword.local.lua"],
+        T::TkGlobal => &["keyword.global.lua"],
+        T::TkBreak
+        | T::TkDo
+        | T::TkElse
+        | T::TkElseIf
+        | T::TkEnd
+        | T::TkFor
+        | T::TkFunction
+        | T::TkGoto
+        | T::TkIf
+        | T::TkIn
+        | T::TkRepeat
+        | T::TkReturn
+        | T::TkThen
+        | T::TkUntil
+        | T::TkWhile => &["keyword.control.lua"],
+        T::TkAnd | T::TkNot | T::TkOr => &["keyword.operator.logical.lua"],
+        T::TkNil | T::TkTrue | T::TkFalse | T::TkDots => &["constant.language.lua"],
+        T::TkPlus
+        | T::TkMinus
+        | T::TkMul
+        | T::TkDiv
+        | T::TkIDiv
+        | T::TkConcat
+        | T::TkAssign
+        | T::TkEq
+        | T::TkGe
+        | T::TkLe
+        | T::TkNe
+        | T::TkShl
+        | T::TkShr
+        | T::TkLt
+        | T::TkGt
+        | T::TkMod
+        | T::TkPow
+        | T::TkLen => &["keyword.operator.lua"],
+        _ => &[],
+    }
+}
+
+pub(super) fn number(plan: &mut VscodeSyntaxBuilder, source: &str, range: Range<u32>) {
+    let text = &source[range.start as usize..range.end as usize];
+    let digits = text
+        .strip_suffix("ULL")
+        .or_else(|| text.strip_suffix("LL"))
+        .or_else(|| text.strip_suffix('i'))
+        .unwrap_or(text);
+    let hexadecimal = text.starts_with("0x") || text.starts_with("0X");
+    let scopes: Scopes = if hexadecimal {
+        &["constant.numeric.float.hexadecimal.lua"]
+    } else {
+        &["constant.numeric.float.lua"]
+    };
+    // The native token retains the complete valid number. The bundled grammar
+    // splits positive decimal exponents, and recognizes hexadecimal exponents
+    // only when their sign is explicit.
+    if hexadecimal
+        && let Some(exponent) = digits.find(['p', 'P'])
+        && !matches!(digits.as_bytes().get(exponent + 1), Some(b'+' | b'-'))
+    {
+        plan.push_layer(range.start..range.start + exponent as u32, scopes);
+    } else if !hexadecimal
+        && let Some(exponent) = digits.find(['e', 'E'])
+        && digits.as_bytes().get(exponent + 1) == Some(&b'+')
+    {
+        let plus = range.start + exponent as u32 + 1;
+        plan.push_layer(range.start..plus, scopes);
+        plan.push_layer(plus..plus + 1, &["keyword.operator.lua"]);
+        plan.push_layer(plus + 1..range.start + digits.len() as u32, scopes);
+    } else {
+        plan.push_layer(range.start..range.start + digits.len() as u32, scopes);
+    }
+}
+
+pub(super) fn string(plan: &mut VscodeSyntaxBuilder, source: &str, range: Range<u32>, long: bool) {
+    let text = &source[range.start as usize..range.end as usize];
+    let bytes = text.as_bytes();
+    let mut end = range.end as usize;
+    let delimiter = if long {
+        bytes
+            .iter()
+            .skip(1)
+            .take_while(|&&byte| byte == b'=')
+            .count()
+            + 2
+    } else {
+        1
+    };
+    let closed = if long {
+        bytes.len() >= delimiter * 2
+            && bytes[bytes.len() - delimiter] == b']'
+            && bytes.last() == Some(&b']')
+            && bytes[bytes.len() - delimiter + 1..bytes.len() - 1]
+                .iter()
+                .all(|byte| *byte == b'=')
+    } else {
+        bytes.len() > 1
+            && bytes.last() == bytes.first()
+            && bytes[..bytes.len() - 1]
+                .iter()
+                .rev()
+                .take_while(|&&byte| byte == b'\\')
+                .count()
+                % 2
+                == 0
+    };
+    if closed {
+        while matches!(source.as_bytes().get(end), Some(b' ' | b'\t')) {
+            end += 1;
+        }
+    }
+    let scopes: Scopes = if long {
+        &["string.quoted.other.multiline.lua"]
+    } else if bytes.first() == Some(&b'\'') {
+        &["string.quoted.single.lua"]
+    } else {
+        &["string.quoted.double.lua"]
+    };
+    plan.push_layer(range.start..end as u32, scopes);
+    plan.push_layer(
+        range.start..(range.start + delimiter as u32).min(range.end),
+        &["punctuation.definition.string.begin.lua"],
+    );
+    if closed {
+        plan.push_layer(
+            range.end - delimiter as u32..end as u32,
+            &["punctuation.definition.string.end.lua"],
+        );
+    }
+    if !long {
+        escapes(plan, text, range.start);
+    }
+}
+
+fn escapes(plan: &mut VscodeSyntaxBuilder, text: &str, start: u32) {
+    let bytes = text.as_bytes();
+    let mut cursor = 1;
+    while cursor < bytes.len() {
+        if bytes[cursor] != b'\\' {
+            cursor += 1;
+            continue;
+        }
+        let slash = cursor;
+        cursor += 1;
+        let Some(&first) = bytes.get(cursor) else {
+            break;
+        };
+        let mut scopes: Scopes = &["constant.character.escape.lua"];
+        cursor += 1;
+        match first {
+            b'a' | b'b' | b'f' | b'n' | b'r' | b't' | b'v' | b'\\' | b'\'' | b'"' | b'\n' => {}
+            b'z' => {
+                // TextMate receives one line at a time. The next physical line
+                // remains string content even when Lua's escape consumes it.
+                while matches!(bytes.get(cursor), Some(b' ' | b'\t')) {
+                    cursor += 1;
+                }
+            }
+            b'0'..=b'9' => {
+                scopes = &["constant.character.escape.byte.lua"];
+                let limit = (slash + 4).min(bytes.len());
+                while cursor < limit && bytes[cursor].is_ascii_digit() {
+                    cursor += 1;
+                }
+            }
+            b'x' if bytes
+                .get(cursor..cursor + 2)
+                .is_some_and(|digits| digits.iter().all(u8::is_ascii_hexdigit)) =>
+            {
+                scopes = &["constant.character.escape.byte.lua"];
+                cursor += 2;
+            }
+            b'u' if bytes.get(cursor) == Some(&b'{') => {
+                let mut closing = cursor + 1;
+                while bytes.get(closing).is_some_and(u8::is_ascii_hexdigit) {
+                    closing += 1;
+                }
+                if closing > cursor + 1 && bytes.get(closing) == Some(&b'}') {
+                    scopes = &["constant.character.escape.unicode.lua"];
+                    cursor = closing + 1;
+                } else {
+                    scopes = &["invalid.illegal.character.escape.lua"];
+                }
+            }
+            _ => scopes = &["invalid.illegal.character.escape.lua"],
+        }
+        // An invalid escaped Unicode character is still one complete UTF-8
+        // scalar. Never expose a byte boundary inside that character.
+        while cursor < bytes.len() && !text.is_char_boundary(cursor) {
+            cursor += 1;
+        }
+        plan.push_layer(start + slash as u32..start + cursor as u32, scopes);
+    }
+}
+
+pub(super) fn builtin(name: &str) -> bool {
+    matches!(
+        name,
+        "assert"
+            | "collectgarbage"
+            | "dofile"
+            | "error"
+            | "getfenv"
+            | "getmetatable"
+            | "ipairs"
+            | "load"
+            | "loadfile"
+            | "loadstring"
+            | "module"
+            | "next"
+            | "pairs"
+            | "pcall"
+            | "print"
+            | "rawequal"
+            | "rawget"
+            | "rawlen"
+            | "rawset"
+            | "require"
+            | "select"
+            | "setfenv"
+            | "setmetatable"
+            | "tonumber"
+            | "tostring"
+            | "type"
+            | "unpack"
+            | "xpcall"
+    )
+}
+
+pub(super) fn library(name: &str) -> Option<Scopes> {
+    let (library, member) = name.split_once('.')?;
+    let constant = match library {
+        "math" => matches!(member, "pi" | "huge" | "maxinteger" | "mininteger"),
+        "utf8" => member == "charpattern",
+        "io" => matches!(member, "stdin" | "stdout" | "stderr"),
+        "package" => matches!(
+            member,
+            "config" | "cpath" | "loaded" | "loaders" | "path" | "preload" | "searchers"
+        ),
+        _ => false,
+    };
+    if constant {
+        return Some(&["constant.language.lua"]);
+    }
+    let function = match library {
+        "coroutine" => matches!(
+            member,
+            "create" | "isyieldable" | "close" | "resume" | "running" | "status" | "wrap" | "yield"
+        ),
+        "string" => matches!(
+            member,
+            "byte"
+                | "char"
+                | "dump"
+                | "find"
+                | "format"
+                | "gmatch"
+                | "gsub"
+                | "len"
+                | "lower"
+                | "match"
+                | "pack"
+                | "packsize"
+                | "rep"
+                | "reverse"
+                | "sub"
+                | "unpack"
+                | "upper"
+        ),
+        "table" => matches!(
+            member,
+            "concat"
+                | "create"
+                | "insert"
+                | "maxn"
+                | "move"
+                | "pack"
+                | "remove"
+                | "sort"
+                | "unpack"
+        ),
+        "math" => matches!(
+            member,
+            "abs"
+                | "acos"
+                | "asin"
+                | "atan"
+                | "atan2"
+                | "ceil"
+                | "cos"
+                | "cosh"
+                | "deg"
+                | "exp"
+                | "floor"
+                | "fmod"
+                | "frexp"
+                | "ldexp"
+                | "log"
+                | "log10"
+                | "max"
+                | "min"
+                | "modf"
+                | "pow"
+                | "rad"
+                | "random"
+                | "randomseed"
+                | "sin"
+                | "sinh"
+                | "sqrt"
+                | "tan"
+                | "tanh"
+                | "tointeger"
+                | "type"
+        ),
+        "io" => matches!(
+            member,
+            "close"
+                | "flush"
+                | "input"
+                | "lines"
+                | "open"
+                | "output"
+                | "popen"
+                | "read"
+                | "tmpfile"
+                | "type"
+                | "write"
+        ),
+        "os" => matches!(
+            member,
+            "clock"
+                | "date"
+                | "difftime"
+                | "execute"
+                | "exit"
+                | "getenv"
+                | "remove"
+                | "rename"
+                | "setlocale"
+                | "time"
+                | "tmpname"
+        ),
+        "package" => matches!(member, "loadlib" | "seeall" | "searchpath"),
+        "debug" => matches!(
+            member,
+            "debug"
+                | "getfenv"
+                | "setfenv"
+                | "gethook"
+                | "sethook"
+                | "getinfo"
+                | "getlocal"
+                | "setlocal"
+                | "getmetatable"
+                | "setmetatable"
+                | "getregistry"
+                | "getupvalue"
+                | "setupvalue"
+                | "getuservalue"
+                | "setuservalue"
+                | "setCstacklimit"
+                | "setcstacklimit"
+                | "traceback"
+                | "upvalueid"
+                | "upvaluejoin"
+        ),
+        "bit32" => matches!(
+            member,
+            "arshift"
+                | "band"
+                | "bnot"
+                | "bor"
+                | "btest"
+                | "bxor"
+                | "extract"
+                | "replace"
+                | "lrotate"
+                | "lshift"
+                | "rrotate"
+                | "rshift"
+        ),
+        "utf8" => matches!(member, "char" | "codes" | "codepoint" | "len" | "offset"),
+        _ => false,
+    };
+    function.then_some(&["support.function.library.lua"])
+}

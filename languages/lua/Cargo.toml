@@ -1,0 +1,23 @@
+[package]
+name = "lumink-language-lua"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "Lua highlighting for Lumink"
+include = ["src/**", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[dependencies]
+lumink-core.workspace = true
+emmylua_parser = "=0.29.1"
+
+[dev-dependencies]
+insta.workspace = true
+lumink-test-support.workspace = true
+lumink-theme-compiler = { workspace = true, features = ["source"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true
