@@ -1,0 +1,104 @@
+[package]
+name = "lumink-benchmarks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+python = ["dep:lumink-language-python"]
+lua = ["dep:lumink-language-lua"]
+go = ["dep:lumink-language-go"]
+toml = ["dep:lumink-language-toml"]
+rust = ["dep:lumink-language-rust"]
+php = ["dep:lumink-language-php"]
+graphql = ["dep:lumink-language-graphql"]
+
+[package.metadata.cargo-shear]
+# Dev-dependencies cannot be optional; keep unselected language adapters out of the build.
+ignored = [
+  "lumink-language-go",
+  "lumink-language-graphql",
+  "lumink-language-lua",
+  "lumink-language-php",
+  "lumink-language-python",
+  "lumink-language-rust",
+  "lumink-language-toml",
+]
+
+[dependencies]
+lumink-language-python = { workspace = true, optional = true }
+lumink-language-lua = { workspace = true, optional = true }
+lumink-language-go = { workspace = true, optional = true }
+lumink-language-toml = { workspace = true, optional = true }
+lumink-language-rust = { workspace = true, optional = true }
+lumink-language-php = { workspace = true, optional = true }
+lumink-language-graphql = { workspace = true, optional = true }
+
+[dev-dependencies]
+lumink-core.workspace = true
+lumink-language-typescript.workspace = true
+lumink-language-markdown.workspace = true
+gungraun = "=0.20.1"
+
+[[bench]]
+name = "gungraun"
+harness = false
+
+[[bench]]
+name = "theme"
+harness = false
+
+[[bench]]
+name = "syntax"
+harness = false
+
+[[bench]]
+name = "collection"
+harness = false
+
+[[bench]]
+name = "api"
+harness = false
+
+[[bench]]
+name = "embedded"
+harness = false
+
+[[bench]]
+name = "toml_collection"
+harness = false
+required-features = ["toml"]
+
+[[bench]]
+name = "python_collection"
+harness = false
+required-features = ["python"]
+
+[[bench]]
+name = "lua_collection"
+harness = false
+required-features = ["lua"]
+
+[[bench]]
+name = "go_collection"
+harness = false
+required-features = ["go"]
+
+[[bench]]
+name = "rust_collection"
+harness = false
+required-features = ["rust"]
+
+[[bench]]
+name = "php_collection"
+harness = false
+required-features = ["php"]
+
+[[bench]]
+name = "graphql_collection"
+harness = false
+required-features = ["graphql"]
+
+[lints]
+workspace = true
