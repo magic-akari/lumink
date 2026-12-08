@@ -1,0 +1,17 @@
+# {"rootScope":"source.python","source":{"sha256":"f4c3b9ebff3e4e9f4e323337f76448449cf0d37cc4534a7a8e1424689a38b713","byteLength":103}}
+0	1	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+1	53	source.python	comment.line.number-sign.python
+54	59	source.python
+59	60	source.python
+60	61	source.python	keyword.operator.assignment.python
+61	62	source.python
+62	69	source.python	meta.function-call.python	meta.function-call.generic.python
+69	70	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+71	75	source.python	meta.function-call.python	meta.function-call.arguments.python
+75	80	source.python	meta.function-call.python	meta.function-call.arguments.python
+80	81	source.python	meta.function-call.python	meta.function-call.arguments.python	punctuation.separator.arguments.python
+82	86	source.python	meta.function-call.python	meta.function-call.arguments.python
+86	90	source.python	meta.function-call.python	meta.function-call.arguments.python	variable.parameter.function-call.python
+90	91	source.python	meta.function-call.python	meta.function-call.arguments.python	keyword.operator.assignment.python
+91	92	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.begin.python
+92	102	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python

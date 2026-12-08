@@ -1,0 +1,266 @@
+# {"rootScope":"source.python","source":{"sha256":"67b96576b6b9233e2cf7f223bfabd1f40ad37bde3bda92ad2fc14fc9b64c5450","byteLength":950}}
+0	3	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.begin.python
+3	79	source.python	string.quoted.docstring.multi.python
+79	82	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.end.python
+84	90	source.python	keyword.control.import.python
+90	91	source.python
+91	94	source.python
+97	102	source.python	meta.class.python	storage.type.class.python
+102	103	source.python	meta.class.python
+103	109	source.python	meta.class.python	entity.name.type.class.python
+109	110	source.python	meta.class.python	punctuation.section.class.begin.python
+111	115	source.python
+115	119	source.python	keyword.control.flow.python
+122	124	source.python	keyword.control.flow.python
+124	125	source.python
+125	126	source.python	constant.numeric.dec.python
+126	127	source.python
+127	128	source.python	keyword.operator.comparison.python
+128	129	source.python
+129	130	source.python	constant.numeric.dec.python
+130	131	source.python
+131	132	source.python	keyword.operator.comparison.python
+132	133	source.python
+133	134	source.python	constant.numeric.dec.python
+134	135	source.python	punctuation.separator.colon.python
+136	140	source.python
+140	151	source.python
+151	152	source.python
+152	153	source.python	keyword.operator.assignment.python
+153	154	source.python
+154	160	source.python
+161	165	source.python	keyword.control.flow.python
+165	166	source.python	punctuation.separator.colon.python
+167	171	source.python
+171	181	source.python
+181	182	source.python
+182	183	source.python	keyword.operator.assignment.python
+183	184	source.python
+184	190	source.python
+192	194	source.python	keyword.control.flow.python
+194	195	source.python
+195	199	source.python	constant.language.python
+199	200	source.python
+200	202	source.python	keyword.operator.logical.python
+202	203	source.python
+203	207	source.python	constant.language.python
+207	208	source.python	punctuation.separator.colon.python
+209	213	source.python
+213	225	source.python
+225	226	source.python
+226	227	source.python	keyword.operator.assignment.python
+227	228	source.python
+228	234	source.python
+235	239	source.python	keyword.control.flow.python
+239	240	source.python	punctuation.separator.colon.python
+241	245	source.python
+245	256	source.python
+256	257	source.python
+257	258	source.python	keyword.operator.assignment.python
+258	259	source.python
+259	265	source.python
+267	269	source.python	keyword.control.flow.python
+269	270	source.python
+270	274	source.python	constant.language.python
+274	275	source.python
+275	277	source.python	keyword.operator.logical.python
+277	278	source.python
+278	281	source.python	keyword.operator.logical.python
+281	282	source.python
+282	287	source.python	constant.language.python
+287	288	source.python	punctuation.separator.colon.python
+289	293	source.python
+293	314	source.python
+314	315	source.python
+315	316	source.python	keyword.operator.assignment.python
+316	317	source.python
+317	323	source.python
+324	328	source.python	keyword.control.flow.python
+328	329	source.python	punctuation.separator.colon.python
+330	334	source.python
+334	354	source.python
+354	355	source.python
+355	356	source.python	keyword.operator.assignment.python
+356	357	source.python
+357	363	source.python
+365	367	source.python	keyword.control.flow.python
+367	368	source.python
+368	369	source.python	string.quoted.single.python	punctuation.definition.string.begin.python
+369	371	source.python	string.quoted.single.python
+371	372	source.python	string.quoted.single.python	punctuation.definition.string.end.python
+372	373	source.python
+373	375	source.python	keyword.operator.logical.python
+375	376	source.python
+376	377	source.python	string.quoted.single.python	punctuation.definition.string.begin.python
+377	382	source.python	string.quoted.single.python
+382	383	source.python	string.quoted.single.python	punctuation.definition.string.end.python
+383	384	source.python	punctuation.separator.colon.python
+385	389	source.python
+389	410	source.python
+410	411	source.python
+411	412	source.python	keyword.operator.assignment.python
+412	413	source.python
+413	419	source.python
+420	424	source.python	keyword.control.flow.python
+424	425	source.python	punctuation.separator.colon.python
+426	430	source.python
+430	450	source.python
+450	451	source.python
+451	452	source.python	keyword.operator.assignment.python
+452	453	source.python
+453	459	source.python
+461	463	source.python	keyword.control.flow.python
+463	464	source.python
+464	467	source.python
+467	468	source.python	meta.member.access.python	punctuation.separator.period.python
+468	480	source.python	meta.member.access.python	meta.item-access.python	meta.indexed-name.python
+480	481	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.begin.python
+481	482	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	keyword.operator.arithmetic.python
+482	483	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+483	484	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.end.python
+484	485	source.python
+485	487	source.python	keyword.operator.comparison.python
+487	488	source.python
+488	489	source.python	constant.numeric.dec.python
+489	490	source.python	punctuation.separator.colon.python
+491	495	source.python
+495	513	source.python
+513	514	source.python
+514	515	source.python	keyword.operator.assignment.python
+515	516	source.python
+516	522	source.python
+523	527	source.python	keyword.control.flow.python
+527	528	source.python	punctuation.separator.colon.python
+529	533	source.python
+533	550	source.python
+550	551	source.python
+551	552	source.python	keyword.operator.assignment.python
+552	553	source.python
+553	559	source.python
+561	563	source.python	keyword.control.flow.python
+563	564	source.python
+564	565	source.python	punctuation.parenthesis.begin.python
+565	566	source.python	constant.numeric.dec.python
+566	567	source.python	punctuation.separator.element.python
+567	568	source.python
+568	570	source.python	constant.numeric.dec.python
+570	571	source.python	punctuation.parenthesis.end.python
+571	572	source.python	meta.member.access.python	punctuation.separator.period.python
+572	577	source.python	meta.member.access.python	meta.attribute.python
+577	578	source.python
+578	580	source.python	keyword.operator.comparison.python
+580	581	source.python
+581	582	source.python	constant.numeric.dec.python
+582	583	source.python	punctuation.separator.colon.python
+584	588	source.python
+588	607	source.python
+607	608	source.python
+608	609	source.python	keyword.operator.assignment.python
+609	610	source.python
+610	616	source.python
+617	621	source.python	keyword.control.flow.python
+621	622	source.python	punctuation.separator.colon.python
+623	627	source.python
+627	645	source.python
+645	646	source.python
+646	647	source.python	keyword.operator.assignment.python
+647	648	source.python
+648	654	source.python
+656	658	source.python	keyword.control.flow.python
+658	659	source.python
+659	662	source.python
+662	663	source.python	meta.member.access.python	punctuation.separator.period.python
+663	675	source.python	meta.member.access.python	meta.item-access.python	meta.indexed-name.python
+675	676	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.begin.python
+676	677	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	keyword.operator.arithmetic.python
+677	679	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+679	680	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.end.python
+680	681	source.python
+681	683	source.python	keyword.operator.comparison.python
+683	684	source.python
+684	685	source.python	constant.numeric.dec.python
+685	686	source.python	punctuation.separator.colon.python
+687	691	source.python
+691	708	source.python
+708	709	source.python
+709	710	source.python	keyword.operator.assignment.python
+710	711	source.python
+711	717	source.python
+718	722	source.python	keyword.control.flow.python
+722	723	source.python	punctuation.separator.colon.python
+724	728	source.python
+728	744	source.python
+744	745	source.python
+745	746	source.python	keyword.operator.assignment.python
+746	747	source.python
+747	753	source.python
+755	757	source.python	keyword.control.flow.python
+757	758	source.python
+758	761	source.python
+761	762	source.python	meta.member.access.python	punctuation.separator.period.python
+762	774	source.python	meta.member.access.python	meta.item-access.python	meta.indexed-name.python
+774	775	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.begin.python
+775	776	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+776	777	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	punctuation.separator.slice.python
+777	778	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+778	779	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	punctuation.separator.slice.python
+779	780	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+780	781	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.end.python
+781	782	source.python
+782	784	source.python	keyword.operator.comparison.python
+784	785	source.python
+785	786	source.python	punctuation.parenthesis.begin.python
+786	787	source.python	constant.numeric.dec.python
+787	788	source.python	punctuation.separator.element.python
+788	789	source.python
+789	791	source.python	constant.numeric.dec.python
+791	792	source.python	punctuation.parenthesis.end.python
+792	793	source.python	punctuation.separator.colon.python
+794	798	source.python
+798	811	source.python
+811	812	source.python
+812	813	source.python	keyword.operator.assignment.python
+813	814	source.python
+814	820	source.python
+821	825	source.python	keyword.control.flow.python
+825	826	source.python	punctuation.separator.colon.python
+827	831	source.python
+831	843	source.python
+843	844	source.python
+844	845	source.python	keyword.operator.assignment.python
+845	846	source.python
+846	852	source.python
+854	856	source.python	keyword.control.flow.python
+856	857	source.python
+857	860	source.python
+860	861	source.python	meta.member.access.python	punctuation.separator.period.python
+861	873	source.python	meta.member.access.python	meta.item-access.python	meta.indexed-name.python
+873	874	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.begin.python
+874	875	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+875	876	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	punctuation.separator.slice.python
+876	877	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+877	878	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	punctuation.separator.slice.python
+878	879	source.python	meta.member.access.python	meta.item-access.python	meta.item-access.arguments.python	constant.numeric.dec.python
+879	880	source.python	meta.member.access.python	meta.item-access.python	punctuation.definition.arguments.end.python
+880	881	source.python
+881	883	source.python	keyword.operator.comparison.python
+883	884	source.python
+884	885	source.python	punctuation.parenthesis.begin.python
+885	886	source.python	constant.numeric.dec.python
+886	887	source.python	punctuation.separator.element.python
+887	888	source.python	punctuation.parenthesis.end.python
+888	889	source.python	punctuation.separator.colon.python
+890	894	source.python
+894	907	source.python
+907	908	source.python
+908	909	source.python	keyword.operator.assignment.python
+909	910	source.python
+910	916	source.python
+917	921	source.python	keyword.control.flow.python
+921	922	source.python	punctuation.separator.colon.python
+923	927	source.python
+927	939	source.python
+939	940	source.python
+940	941	source.python	keyword.operator.assignment.python
+941	942	source.python
+942	948	source.python

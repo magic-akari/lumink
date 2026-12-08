@@ -1,0 +1,37 @@
+# {"rootScope":"source.python","source":{"sha256":"c2b75e406c075ea8ccd9bdf99224480c37c3b3e029f2dd8688388f2cf1ae04da","byteLength":142}}
+0	1	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+1	44	source.python	comment.line.number-sign.python
+46	49	source.python	meta.function.python	storage.type.function.python
+49	50	source.python	meta.function.python
+50	55	source.python	meta.function.python	entity.name.function.python
+55	56	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.begin.python
+56	62	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python
+62	63	source.python	meta.function.python	meta.function.parameters.python	punctuation.separator.annotation.python
+63	64	source.python	meta.function.python	meta.function.parameters.python
+64	67	source.python	meta.function.python	meta.function.parameters.python	support.type.python
+67	68	source.python	meta.function.python	meta.function.parameters.python
+68	69	source.python	meta.function.python	meta.function.parameters.python	keyword.operator.assignment.python
+69	70	source.python	meta.function.python	meta.function.parameters.python
+70	71	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python	punctuation.definition.string.begin.python
+71	73	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python
+73	74	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python	punctuation.definition.string.end.python
+74	75	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.end.python
+75	76	source.python	meta.function.python	punctuation.section.function.begin.python
+78	82	source.python
+82	83	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+83	96	source.python	comment.line.number-sign.python
+98	102	source.python
+102	108	source.python	keyword.control.flow.python
+108	109	source.python
+109	110	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python	storage.type.string.python
+110	111	source.python	meta.fstring.python	punctuation.definition.string.begin.python	string.interpolated.python	string.quoted.single.python
+111	112	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+112	118	source.python	meta.fstring.python
+118	119	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+119	121	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python
+121	122	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+122	127	source.python	meta.fstring.python
+127	128	source.python	meta.fstring.python	meta.member.access.python	punctuation.separator.period.python
+128	136	source.python	meta.fstring.python	meta.member.access.python	support.variable.magic.python
+136	137	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+137	138	source.python	meta.fstring.python	punctuation.definition.string.end.python	string.interpolated.python	string.quoted.single.python

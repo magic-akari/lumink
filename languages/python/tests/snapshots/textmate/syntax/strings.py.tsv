@@ -1,0 +1,172 @@
+# {"rootScope":"source.python","source":{"sha256":"f496524d729152cea6ea8f070e56601c47aeb5ea1ffce73d22f4e2e03102583f","byteLength":527}}
+0	3	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.begin.python
+3	29	source.python	string.quoted.docstring.multi.python
+29	31	source.python	string.quoted.docstring.multi.python	constant.character.escape.python
+31	36	source.python	string.quoted.docstring.multi.python
+36	42	source.python	string.quoted.docstring.multi.python	constant.character.escape.python
+42	43	source.python	string.quoted.docstring.multi.python
+44	56	source.python	string.quoted.docstring.multi.python
+57	60	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.end.python
+61	66	source.python
+66	67	source.python
+67	68	source.python	keyword.operator.assignment.python
+68	69	source.python
+69	70	source.python	string.quoted.single.python	punctuation.definition.string.begin.python
+70	76	source.python	string.quoted.single.python
+76	78	source.python	string.quoted.single.python	constant.character.escape.python
+78	79	source.python	string.quoted.single.python
+79	81	source.python	string.quoted.single.python	constant.character.escape.python
+81	82	source.python	string.quoted.single.python
+82	86	source.python	string.quoted.single.python	constant.character.escape.python
+86	87	source.python	string.quoted.single.python
+87	93	source.python	string.quoted.single.python	constant.character.escape.python
+93	94	source.python	string.quoted.single.python
+94	104	source.python	string.quoted.single.python	constant.character.escape.python
+104	105	source.python	string.quoted.single.python
+105	130	source.python	string.quoted.single.python	constant.character.escape.python
+130	131	source.python	string.quoted.single.python	punctuation.definition.string.end.python
+132	138	source.python
+138	139	source.python
+139	140	source.python	keyword.operator.assignment.python
+140	141	source.python
+141	142	source.python	string.quoted.single.python	punctuation.definition.string.begin.python
+142	146	source.python	string.quoted.single.python
+146	148	source.python	string.quoted.single.python	constant.character.escape.python
+148	151	source.python	string.quoted.single.python
+151	153	source.python	string.quoted.single.python	constant.character.escape.python
+153	158	source.python	string.quoted.single.python
+158	160	source.python	string.quoted.single.python	constant.character.escape.python
+160	161	source.python	string.quoted.single.python	punctuation.definition.string.end.python
+162	168	source.python
+168	169	source.python
+169	170	source.python	keyword.operator.assignment.python
+170	171	source.python
+171	172	source.python	string.quoted.binary.single.python	storage.type.string.python
+172	173	source.python	string.quoted.binary.single.python	punctuation.definition.string.begin.python
+173	179	source.python	string.quoted.binary.single.python
+179	183	source.python	string.quoted.binary.single.python	constant.character.escape.python
+183	184	source.python	string.quoted.binary.single.python
+184	188	source.python	string.quoted.binary.single.python	constant.character.escape.python
+188	189	source.python	string.quoted.binary.single.python	punctuation.definition.string.end.python
+190	193	source.python
+193	194	source.python
+194	195	source.python	keyword.operator.assignment.python
+195	196	source.python
+196	197	source.python	string.quoted.raw.single.python	storage.type.string.python
+197	198	source.python	string.quoted.raw.single.python	punctuation.definition.string.begin.python
+198	214	source.python	string.quoted.raw.single.python
+214	215	source.python	string.quoted.raw.single.python	punctuation.definition.string.end.python
+216	226	source.python
+226	227	source.python
+227	228	source.python	keyword.operator.assignment.python
+228	229	source.python
+229	231	source.python	string.quoted.raw.binary.single.python	storage.type.string.python
+231	232	source.python	string.quoted.raw.binary.single.python	punctuation.definition.string.begin.python
+232	243	source.python	string.quoted.raw.binary.single.python
+243	244	source.python	string.quoted.raw.binary.single.python	punctuation.definition.string.end.python
+245	252	source.python
+252	253	source.python
+253	254	source.python	keyword.operator.assignment.python
+254	255	source.python
+255	256	source.python	string.regexp.quoted.single.python	storage.type.string.python
+256	257	source.python	string.regexp.quoted.single.python	punctuation.definition.string.begin.python
+257	258	source.python	string.regexp.quoted.single.python	meta.character.set.regexp	punctuation.character.set.begin.regexp	constant.other.set.regexp
+258	259	source.python	string.regexp.quoted.single.python	meta.character.set.regexp	constant.character.set.regexp
+259	260	source.python	string.regexp.quoted.single.python	meta.character.set.regexp	constant.character.set.regexp
+260	261	source.python	string.regexp.quoted.single.python	meta.character.set.regexp	constant.character.set.regexp
+261	262	source.python	string.regexp.quoted.single.python	meta.character.set.regexp	punctuation.character.set.end.regexp	constant.other.set.regexp
+262	263	source.python	string.regexp.quoted.single.python	keyword.operator.quantifier.regexp
+263	265	source.python	string.regexp.quoted.single.python	support.other.escape.special.regexp
+265	268	source.python	string.regexp.quoted.single.python	keyword.operator.quantifier.regexp
+268	271	source.python	string.regexp.quoted.single.python	support.other.parenthesis.regexp	punctuation.parenthesis.non-capturing.begin.regexp
+271	274	source.python	string.regexp.quoted.single.python
+274	275	source.python	string.regexp.quoted.single.python	support.other.parenthesis.regexp	punctuation.parenthesis.non-capturing.end.regexp
+275	276	source.python	string.regexp.quoted.single.python	keyword.operator.quantifier.regexp
+276	277	source.python	string.regexp.quoted.single.python	punctuation.definition.string.end.python
+278	287	source.python
+287	288	source.python
+288	289	source.python	keyword.operator.assignment.python
+289	290	source.python
+290	293	source.python	string.quoted.multi.python	punctuation.definition.string.begin.python
+293	295	source.python	string.quoted.multi.python
+295	297	source.python	string.quoted.multi.python	constant.character.escape.python
+297	303	source.python	string.quoted.multi.python
+304	321	source.python	string.quoted.multi.python
+321	324	source.python	string.quoted.multi.python	punctuation.definition.string.end.python
+325	332	source.python
+332	333	source.python
+333	334	source.python	keyword.operator.assignment.python
+334	335	source.python
+335	336	source.python	string.quoted.single.python	punctuation.definition.string.begin.python
+336	344	source.python	string.quoted.single.python	meta.format.percent.python	constant.character.format.placeholder.other.python
+344	346	source.python	string.quoted.single.python
+346	350	source.python	string.quoted.single.python	meta.format.percent.python	constant.character.format.placeholder.other.python
+350	351	source.python	string.quoted.single.python
+351	353	source.python	string.quoted.single.python	meta.format.percent.python	constant.character.format.placeholder.other.python
+353	354	source.python	string.quoted.single.python	punctuation.definition.string.end.python
+355	361	source.python
+361	362	source.python
+362	363	source.python	keyword.operator.assignment.python
+363	364	source.python
+364	365	source.python	string.quoted.single.python	punctuation.definition.string.begin.python
+365	371	source.python	string.quoted.single.python	meta.format.brace.python	constant.character.format.placeholder.other.python
+371	373	source.python	string.quoted.single.python	meta.format.brace.python	constant.character.format.placeholder.other.python	storage.type.format.python
+373	377	source.python	string.quoted.single.python	meta.format.brace.python	constant.character.format.placeholder.other.python	storage.type.format.python
+377	378	source.python	string.quoted.single.python	meta.format.brace.python	constant.character.format.placeholder.other.python
+378	379	source.python	string.quoted.single.python
+379	381	source.python	string.quoted.single.python	meta.format.brace.python	constant.character.format.placeholder.other.python
+381	388	source.python	string.quoted.single.python
+388	390	source.python	string.quoted.single.python	meta.format.brace.python	constant.character.format.placeholder.other.python
+390	391	source.python	string.quoted.single.python	punctuation.definition.string.end.python
+392	401	source.python
+401	402	source.python
+402	403	source.python	keyword.operator.assignment.python
+403	404	source.python
+404	405	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python	storage.type.string.python
+405	406	source.python	meta.fstring.python	punctuation.definition.string.begin.python	string.interpolated.python	string.quoted.single.python
+406	412	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python
+412	413	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+413	417	source.python	meta.fstring.python
+417	419	source.python	meta.fstring.python	storage.type.format.python
+419	420	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+420	428	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python
+428	429	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+429	434	source.python	meta.fstring.python
+434	438	source.python	meta.fstring.python	storage.type.format.python
+438	439	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+439	441	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python
+441	443	source.python	meta.fstring.python	constant.character.escape.python
+443	450	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python
+450	452	source.python	meta.fstring.python	constant.character.escape.python
+452	453	source.python	meta.fstring.python	punctuation.definition.string.end.python	string.interpolated.python	string.quoted.single.python
+454	467	source.python
+467	468	source.python
+468	469	source.python	keyword.operator.assignment.python
+469	470	source.python
+470	472	source.python	meta.fstring.python	string.interpolated.python	string.quoted.raw.single.python	storage.type.string.python
+472	473	source.python	meta.fstring.python	punctuation.definition.string.begin.python	string.quoted.raw.single.python
+473	477	source.python	meta.fstring.python	string.interpolated.python	string.quoted.raw.single.python
+477	478	source.python	meta.fstring.python	string.interpolated.python	string.quoted.raw.single.python
+478	479	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+479	483	source.python	meta.fstring.python
+483	484	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+484	485	source.python	meta.fstring.python	punctuation.definition.string.end.python	string.interpolated.python	string.quoted.raw.single.python
+486	492	source.python
+492	493	source.python
+493	494	source.python	keyword.operator.assignment.python
+494	495	source.python
+495	496	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python	storage.type.string.python
+496	497	source.python	meta.fstring.python	punctuation.definition.string.begin.python	string.interpolated.python	string.quoted.single.python
+497	498	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+498	503	source.python	meta.fstring.python
+503	504	source.python	meta.fstring.python	storage.type.format.python
+504	505	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+505	510	source.python	meta.fstring.python
+510	511	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+511	512	source.python	meta.fstring.python
+512	513	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+513	522	source.python	meta.fstring.python
+522	523	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+523	524	source.python	meta.fstring.python	storage.type.format.python
+524	525	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+525	526	source.python	meta.fstring.python	punctuation.definition.string.end.python	string.interpolated.python	string.quoted.single.python

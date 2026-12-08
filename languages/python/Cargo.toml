@@ -1,0 +1,26 @@
+[package]
+name = "lumink-language-python"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.98"
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "Python highlighting for Lumink"
+include = ["src/**", "DEPENDENCY_NOTICES.md", "*-LICENSE.txt", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[dependencies]
+lumink-core.workspace = true
+ruff_python_ast = "=0.0.23"
+ruff_python_parser = "=0.0.23"
+ruff_text_size = "=0.0.23"
+
+[dev-dependencies]
+insta.workspace = true
+lumink-test-support.workspace = true
+lumink-theme-compiler = { workspace = true, features = ["source"] }
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

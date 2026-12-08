@@ -1,0 +1,251 @@
+# {"rootScope":"source.python","source":{"sha256":"67b4911cfeec5656ea1b426b5ed8cef90352e432bac0acb42149f5b6db9fb9ad","byteLength":751}}
+0	3	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.begin.python
+3	77	source.python	string.quoted.docstring.multi.python
+77	80	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.end.python
+81	87	source.python	keyword.control.import.python
+87	88	source.python
+88	95	source.python
+95	96	source.python
+96	98	source.python	keyword.control.import.python
+98	99	source.python
+99	103	source.python
+104	108	source.python	keyword.control.import.python
+108	109	source.python
+109	115	source.python
+115	116	source.python
+116	122	source.python	keyword.control.import.python
+122	123	source.python
+123	131	source.python
+133	138	source.python	constant.other.caps.python
+138	139	source.python
+139	140	source.python	keyword.operator.assignment.python
+140	141	source.python
+141	143	source.python	constant.numeric.dec.python
+144	151	source.python
+151	152	source.python
+152	153	source.python	keyword.operator.assignment.python
+153	154	source.python
+154	169	source.python	meta.function-call.python	meta.function-call.generic.python
+169	170	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+170	171	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.begin.python
+171	175	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python
+175	177	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	constant.character.escape.python
+177	178	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.end.python
+178	179	source.python	meta.function-call.python	meta.function-call.arguments.python	punctuation.separator.arguments.python
+179	180	source.python	meta.function-call.python	meta.function-call.arguments.python
+180	183	source.python	meta.function-call.python	meta.function-call.arguments.python	constant.numeric.float.python
+183	184	source.python	meta.function-call.python	meta.function-call.arguments.python	punctuation.separator.arguments.python
+184	185	source.python	meta.function-call.python	meta.function-call.arguments.python
+185	189	source.python	meta.function-call.python	meta.function-call.arguments.python	constant.language.python
+189	190	source.python	meta.function-call.python	meta.function-call.arguments.python	punctuation.separator.arguments.python
+190	191	source.python	meta.function-call.python	meta.function-call.arguments.python
+191	195	source.python	meta.function-call.python	meta.function-call.arguments.python	constant.language.python
+195	196	source.python	meta.function-call.python	punctuation.definition.arguments.end.python
+198	199	source.python	meta.function.decorator.python	entity.name.function.decorator.python	punctuation.definition.decorator.python
+199	210	source.python	meta.function.decorator.python	support.type.python
+211	214	source.python	meta.function.python	storage.type.function.python
+214	215	source.python	meta.function.python
+215	220	source.python	meta.function.python	entity.name.function.python
+220	221	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.begin.python
+221	224	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python	variable.parameter.function.language.special.cls.python
+224	225	source.python	meta.function.python	meta.function.parameters.python	punctuation.separator.parameters.python
+225	226	source.python	meta.function.python	meta.function.parameters.python
+226	230	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python
+230	231	source.python	meta.function.python	meta.function.parameters.python	punctuation.separator.annotation.python
+231	232	source.python	meta.function.python	meta.function.parameters.python
+232	235	source.python	meta.function.python	meta.function.parameters.python	support.type.python
+235	236	source.python	meta.function.python	meta.function.parameters.python
+236	237	source.python	meta.function.python	meta.function.parameters.python	keyword.operator.assignment.python
+237	238	source.python	meta.function.python	meta.function.parameters.python
+238	239	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python	punctuation.definition.string.begin.python
+239	240	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python
+240	242	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python	constant.character.escape.python
+242	243	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python
+243	244	source.python	meta.function.python	meta.function.parameters.python	string.quoted.single.python	punctuation.definition.string.end.python
+244	245	source.python	meta.function.python	meta.function.parameters.python	punctuation.separator.parameters.python
+245	246	source.python	meta.function.python	meta.function.parameters.python
+246	247	source.python	meta.function.python	meta.function.parameters.python	keyword.operator.unpacking.parameter.python
+247	251	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python
+251	252	source.python	meta.function.python	meta.function.parameters.python	punctuation.separator.parameters.python
+252	253	source.python	meta.function.python	meta.function.parameters.python
+253	255	source.python	meta.function.python	meta.function.parameters.python	keyword.operator.unpacking.parameter.python
+255	261	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python
+261	262	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.end.python
+262	263	source.python	meta.function.python
+263	265	source.python	meta.function.python	punctuation.separator.annotation.result.python
+265	266	source.python	meta.function.python
+266	270	source.python	meta.function.python	meta.item-access.python	meta.indexed-name.python
+270	271	source.python	meta.function.python	meta.item-access.python	punctuation.definition.arguments.begin.python
+271	274	source.python	meta.function.python	meta.item-access.python	meta.item-access.arguments.python	support.type.python
+274	275	source.python	meta.function.python	meta.item-access.python	punctuation.definition.arguments.end.python
+275	276	source.python	meta.function.python	punctuation.section.function.begin.python
+277	281	source.python
+281	287	source.python
+287	288	source.python
+288	289	source.python	keyword.operator.assignment.python
+289	290	source.python
+290	291	source.python	punctuation.definition.list.begin.python
+291	296	source.python
+296	297	source.python	meta.member.access.python	punctuation.separator.period.python
+297	302	source.python	meta.member.access.python	meta.function-call.python	meta.function-call.generic.python
+302	303	source.python	meta.member.access.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+303	304	source.python	meta.member.access.python	meta.function-call.python	punctuation.definition.arguments.end.python
+304	305	source.python
+305	308	source.python	keyword.control.flow.python
+308	309	source.python
+309	314	source.python
+314	315	source.python
+315	317	source.python	keyword.control.flow.python
+317	318	source.python
+318	322	source.python
+322	323	source.python
+323	325	source.python	keyword.control.flow.python
+325	326	source.python
+326	331	source.python
+331	332	source.python	punctuation.definition.list.end.python
+333	337	source.python
+337	343	source.python	keyword.control.flow.python
+343	344	source.python
+344	350	source.python
+352	357	source.python	meta.class.python	storage.type.class.python
+357	358	source.python	meta.class.python
+358	364	source.python	meta.class.python	entity.name.type.class.python
+364	365	source.python	meta.class.python	meta.class.inheritance.python	punctuation.definition.inheritance.begin.python
+365	369	source.python	meta.class.python	meta.class.inheritance.python	entity.other.inherited-class.python
+369	370	source.python	meta.class.python	meta.class.inheritance.python	punctuation.definition.inheritance.end.python
+370	371	source.python	meta.class.python	punctuation.section.class.begin.python
+372	376	source.python
+376	379	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.begin.python
+379	400	source.python	string.quoted.docstring.multi.python
+400	403	source.python	string.quoted.docstring.multi.python	punctuation.definition.string.end.python
+404	408	source.python	meta.function.python
+408	411	source.python	meta.function.python	storage.type.function.python
+411	412	source.python	meta.function.python
+412	420	source.python	meta.function.python	support.function.magic.python
+420	421	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.begin.python
+421	425	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python	variable.parameter.function.language.special.self.python
+425	426	source.python	meta.function.python	meta.function.parameters.python	punctuation.separator.parameters.python
+426	427	source.python	meta.function.python	meta.function.parameters.python
+427	432	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python
+432	433	source.python	meta.function.python	meta.function.parameters.python	punctuation.separator.annotation.python
+433	434	source.python	meta.function.python	meta.function.parameters.python
+434	437	source.python	meta.function.python	meta.function.parameters.python	support.type.python
+437	438	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.end.python
+438	439	source.python	meta.function.python	punctuation.section.function.begin.python
+440	448	source.python
+448	452	source.python	variable.language.special.self.python
+452	453	source.python	meta.member.access.python	punctuation.separator.period.python
+453	458	source.python	meta.member.access.python	meta.attribute.python
+458	459	source.python
+459	460	source.python	keyword.operator.assignment.python
+460	461	source.python
+461	466	source.python
+468	472	source.python	meta.function.decorator.python
+472	473	source.python	meta.function.decorator.python	entity.name.function.decorator.python	punctuation.definition.decorator.python
+473	481	source.python	meta.function.decorator.python	support.type.python
+482	486	source.python	meta.function.python
+486	489	source.python	meta.function.python	storage.type.function.python
+489	490	source.python	meta.function.python
+490	494	source.python	meta.function.python	entity.name.function.python
+494	495	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.begin.python
+495	499	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python	variable.parameter.function.language.special.self.python
+499	500	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.end.python
+500	501	source.python	meta.function.python	punctuation.section.function.begin.python
+502	510	source.python
+510	516	source.python	keyword.control.flow.python
+516	517	source.python
+517	518	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python	storage.type.string.python
+518	519	source.python	meta.fstring.python	punctuation.definition.string.begin.python	string.interpolated.python	string.quoted.single.python
+519	525	source.python	meta.fstring.python	string.interpolated.python	string.quoted.single.python
+525	526	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+526	530	source.python	meta.fstring.python	variable.language.special.self.python
+530	531	source.python	meta.fstring.python	meta.member.access.python	punctuation.separator.period.python
+531	536	source.python	meta.fstring.python	meta.member.access.python	meta.attribute.python
+536	538	source.python	meta.fstring.python	storage.type.format.python
+538	541	source.python	meta.fstring.python	storage.type.format.python
+541	542	source.python	meta.fstring.python	constant.character.format.placeholder.other.python
+542	543	source.python	meta.fstring.python	punctuation.definition.string.end.python	string.interpolated.python	string.quoted.single.python
+545	550	source.python
+550	551	source.python
+551	552	source.python	keyword.operator.assignment.python
+552	553	source.python
+553	559	source.python	meta.function-call.python	meta.function-call.generic.python
+559	560	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+560	561	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.begin.python
+561	562	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python
+562	563	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.end.python
+563	564	source.python	meta.function-call.python	punctuation.definition.arguments.end.python
+565	570	source.python
+570	571	source.python	meta.member.access.python	punctuation.separator.period.python
+571	575	source.python	meta.member.access.python	meta.attribute.python
+576	580	source.python
+580	581	source.python	meta.member.access.python	punctuation.separator.period.python
+581	585	source.python	meta.member.access.python	meta.function-call.python	meta.function-call.generic.python
+585	586	source.python	meta.member.access.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+586	587	source.python	meta.member.access.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.begin.python
+587	592	source.python	meta.member.access.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python
+592	593	source.python	meta.member.access.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.end.python
+593	594	source.python	meta.member.access.python	meta.function-call.python	punctuation.definition.arguments.end.python
+595	600	source.python	keyword.control.flow.python
+600	601	source.python
+601	606	source.python
+606	607	source.python	punctuation.separator.colon.python
+608	612	source.python
+612	616	source.python	keyword.control.flow.python
+616	617	source.python
+617	621	source.python	constant.language.python
+621	622	source.python	punctuation.separator.colon.python
+623	631	source.python
+631	635	source.python	keyword.control.flow.python
+636	640	source.python
+640	644	source.python	keyword.control.flow.python
+644	645	source.python
+645	646	source.python
+646	647	source.python	punctuation.separator.colon.python
+648	656	source.python
+656	661	source.python	meta.function-call.python	support.function.builtin.python
+661	662	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+662	667	source.python	meta.function-call.python	meta.function-call.arguments.python	constant.other.caps.python
+667	668	source.python	meta.function-call.python	punctuation.definition.arguments.end.python
+670	675	source.python
+675	676	source.python
+676	677	source.python	keyword.operator.assignment.python
+677	678	source.python
+678	679	source.python	string.regexp.quoted.single.python	storage.type.string.python
+679	680	source.python	string.regexp.quoted.single.python	punctuation.definition.string.begin.python
+680	687	source.python	string.regexp.quoted.single.python
+687	689	source.python	string.regexp.quoted.single.python	constant.character.escape.regexp
+689	690	source.python	string.regexp.quoted.single.python	punctuation.definition.string.end.python
+691	697	source.python
+697	698	source.python
+698	699	source.python	keyword.operator.assignment.python
+699	700	source.python
+700	706	source.python	meta.lambda-function.python	storage.type.function.lambda.python
+706	707	source.python	meta.lambda-function.python	meta.function.lambda.parameters.python
+707	708	source.python	meta.lambda-function.python	meta.function.lambda.parameters.python	variable.parameter.function.language.python
+708	709	source.python	meta.lambda-function.python	punctuation.section.function.lambda.begin.python
+709	710	source.python
+710	711	source.python
+711	712	source.python
+712	714	source.python	keyword.control.flow.python
+714	715	source.python
+715	716	source.python
+716	717	source.python
+717	719	source.python	keyword.operator.logical.python
+719	720	source.python
+720	723	source.python	keyword.operator.logical.python
+723	724	source.python
+724	728	source.python	constant.language.python
+728	729	source.python
+729	733	source.python	keyword.control.flow.python
+733	734	source.python
+734	735	source.python	constant.numeric.dec.python
+736	742	source.python
+742	743	source.python
+743	744	source.python	keyword.operator.assignment.python
+744	745	source.python
+745	746	source.python
+746	747	source.python
+747	748	source.python	keyword.operator.arithmetic.python
+748	749	source.python
+749	750	source.python

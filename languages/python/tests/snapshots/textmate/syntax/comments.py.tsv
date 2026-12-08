@@ -1,0 +1,95 @@
+# {"rootScope":"source.python","source":{"sha256":"e752a16d572d08b465c868febbe697368d0620207afa631a4bc967cc9155a90b","byteLength":332}}
+0	1	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+1	22	source.python	comment.line.number-sign.python
+23	24	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+24	25	source.python	comment.line.number-sign.python
+25	29	source.python	comment.line.number-sign.python	keyword.codetag.notation.python
+29	47	source.python	comment.line.number-sign.python
+47	51	source.python	comment.line.number-sign.python	keyword.codetag.notation.python
+51	56	source.python	comment.line.number-sign.python
+56	61	source.python	comment.line.number-sign.python	keyword.codetag.notation.python
+61	67	source.python	comment.line.number-sign.python
+68	73	source.python
+73	74	source.python
+74	75	source.python	keyword.operator.assignment.python
+75	76	source.python
+76	77	source.python	constant.numeric.dec.python
+77	79	source.python
+79	81	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+81	86	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.directive.notation.python
+86	87	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+87	90	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.type.notation.python
+91	96	source.python
+96	97	source.python
+97	98	source.python	keyword.operator.assignment.python
+98	99	source.python
+99	100	source.python	punctuation.definition.list.begin.python
+100	101	source.python	punctuation.definition.list.end.python
+101	103	source.python
+103	105	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+105	110	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.directive.notation.python
+110	111	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+111	115	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.type.notation.python
+115	116	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+116	121	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.variable.notation.python
+121	122	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+122	125	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.type.notation.python
+125	126	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+126	127	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+127	130	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.type.notation.python
+130	131	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+131	132	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+133	140	source.python
+140	141	source.python
+141	142	source.python	keyword.operator.assignment.python
+142	143	source.python
+143	150	source.python
+150	152	source.python
+152	154	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+154	159	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.directive.notation.python
+159	160	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+160	166	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.ignore.notation.python
+166	168	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+168	169	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+169	183	source.python	comment.line.number-sign.python
+184	192	source.python
+192	193	source.python
+193	194	source.python	keyword.operator.assignment.python
+194	195	source.python
+195	203	source.python
+203	205	source.python
+205	207	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+207	212	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.directive.notation.python
+212	213	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+213	214	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+214	217	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.type.notation.python
+217	218	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+218	219	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+219	220	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+220	223	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.type.notation.python
+223	224	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+224	225	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+225	227	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.punctuation.notation.python
+227	228	source.python	comment.line.number-sign.python	meta.typehint.comment.python
+228	232	source.python	comment.line.number-sign.python	meta.typehint.comment.python	comment.typehint.type.notation.python
+233	234	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+234	240	source.python	comment.line.number-sign.python
+241	242	source.python	comment.line.number-sign.python	punctuation.definition.comment.python
+242	268	source.python	comment.line.number-sign.python
+270	276	source.python	meta.function-call.python	meta.function-call.generic.python
+276	277	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+277	279	source.python	meta.function-call.python	meta.function-call.arguments.python
+279	280	source.python	meta.function-call.python	meta.function-call.arguments.python	comment.line.number-sign.python	punctuation.definition.comment.python
+280	290	source.python	meta.function-call.python	meta.function-call.arguments.python	comment.line.number-sign.python
+291	295	source.python	meta.function-call.python	meta.function-call.arguments.python
+295	296	source.python	meta.function-call.python	meta.function-call.arguments.python	keyword.operator.unpacking.arguments.python
+296	301	source.python	meta.function-call.python	meta.function-call.arguments.python
+301	302	source.python	meta.function-call.python	meta.function-call.arguments.python	punctuation.separator.arguments.python
+302	304	source.python	meta.function-call.python	meta.function-call.arguments.python
+304	305	source.python	meta.function-call.python	meta.function-call.arguments.python	comment.line.number-sign.python	punctuation.definition.comment.python
+305	314	source.python	meta.function-call.python	meta.function-call.arguments.python	comment.line.number-sign.python
+315	319	source.python	meta.function-call.python	meta.function-call.arguments.python
+319	321	source.python	meta.function-call.python	meta.function-call.arguments.python	keyword.operator.unpacking.arguments.python
+321	328	source.python	meta.function-call.python	meta.function-call.arguments.python
+328	329	source.python	meta.function-call.python	meta.function-call.arguments.python	punctuation.separator.arguments.python
+330	331	source.python	meta.function-call.python	punctuation.definition.arguments.end.python

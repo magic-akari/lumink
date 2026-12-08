@@ -1,0 +1,375 @@
+//! Walk recovering AST structure and register its enclosing syntax contexts.
+
+use super::Projection;
+use super::lexical;
+use super::strings;
+use ruff_python_ast::token::TokenKind;
+use ruff_python_ast::visitor::{self, Visitor};
+use ruff_python_ast::{
+    Decorator, Expr, FString, InterpolatedStringElement, Pattern, Stmt, TString,
+};
+use ruff_text_size::{Ranged, TextRange, TextSize};
+
+impl<'a> Visitor<'a> for Projection<'_> {
+    fn visit_stmt(&mut self, stmt: &'a Stmt) {
+        match stmt {
+            Stmt::Expr(statement) => {
+                if let Expr::StringLiteral(string) = statement.value.as_ref() {
+                    for part in string.value.iter() {
+                        self.docstrings.insert(part.range());
+                    }
+                }
+            }
+            Stmt::FunctionDef(function) => {
+                let end = function.body.first().map_or(function.end(), Ranged::start);
+                if let Some(colon) = self.header_colon(function.parameters.end(), end) {
+                    let start = self.declaration_start(function.name.start(), function.is_async);
+                    self.layer(
+                        TextRange::new(start, colon.end()),
+                        &["meta.function.python"],
+                    );
+                    self.leaf(
+                        colon.range(),
+                        &["punctuation.section.function.begin.python"],
+                    );
+                }
+                self.leaf(
+                    function.name.range(),
+                    lexical::callable(
+                        function.name.as_str(),
+                        false,
+                        &["entity.name.function.python"],
+                    ),
+                );
+                if let Some(first) = self
+                    .index
+                    .after(self.declaration_start(function.name.start(), function.is_async))
+                    && first.kind() == TokenKind::Async
+                {
+                    self.leaf(first.range(), &["storage.type.function.async.python"]);
+                }
+                self.parameters(&function.parameters, false);
+                if let Some(returns) = &function.returns
+                    && let Some(arrow) = self.index.before(returns.start())
+                {
+                    self.leaf(
+                        arrow.range(),
+                        &["punctuation.separator.annotation.result.python"],
+                    );
+                }
+            }
+            Stmt::ClassDef(class) => {
+                let after = class
+                    .arguments
+                    .as_ref()
+                    .map_or(class.name.end(), |arguments| arguments.end());
+                let end = class.body.first().map_or(class.end(), Ranged::start);
+                if let Some(colon) = self.header_colon(after, end) {
+                    self.layer(
+                        TextRange::new(
+                            self.declaration_start(class.name.start(), false),
+                            colon.end(),
+                        ),
+                        &["meta.class.python"],
+                    );
+                    self.leaf(colon.range(), &["punctuation.section.class.begin.python"]);
+                }
+                self.leaf(
+                    class.name.range(),
+                    lexical::callable(
+                        class.name.as_str(),
+                        false,
+                        &["entity.name.type.class.python"],
+                    ),
+                );
+                if let Some(arguments) = &class.arguments {
+                    self.arguments(arguments.range(), true);
+                    let previous = self.inheritance;
+                    self.inheritance = true;
+                    for arg in &arguments.args {
+                        self.visit_expr(arg);
+                    }
+                    for keyword in &arguments.keywords {
+                        if let Some(name) = &keyword.arg {
+                            self.leaf(
+                                name.range(),
+                                if name.as_str() == "metaclass" {
+                                    &["support.type.metaclass.python"]
+                                } else {
+                                    &[
+                                        "entity.other.inherited-class.python",
+                                        "variable.parameter.class.python",
+                                    ]
+                                },
+                            );
+                        }
+                        self.visit_expr(&keyword.value);
+                    }
+                    self.inheritance = previous;
+                }
+                for decorator in &class.decorator_list {
+                    self.visit_decorator(decorator);
+                }
+                if let Some(parameters) = &class.type_params {
+                    self.visit_type_params(parameters);
+                }
+                self.visit_body(&class.body);
+                return;
+            }
+            Stmt::ImportFrom(import) => {
+                if let Some(first) = self.index.after(import.start()) {
+                    self.leaf(first.range(), &["keyword.control.import.python"]);
+                }
+                let tokens = self.index.within(import.range()).to_vec();
+                for token in tokens {
+                    if token.kind() == TokenKind::As {
+                        self.leaf(token.range(), &["keyword.control.import.python"]);
+                    }
+                }
+            }
+            Stmt::Import(import) => {
+                let tokens = self.index.within(import.range()).to_vec();
+                for token in tokens {
+                    if token.kind() == TokenKind::As {
+                        self.leaf(token.range(), &["keyword.control.import.python"]);
+                    }
+                }
+                for alias in &import.names {
+                    self.import_members(alias.name.range());
+                }
+            }
+            _ => {}
+        }
+        visitor::walk_stmt(self, stmt);
+    }
+
+    fn visit_decorator(&mut self, decorator: &'a Decorator) {
+        let span = decorator.range();
+        let end = self.source.as_bytes()[u32::from(span.end()) as usize..]
+            .iter()
+            .position(|byte| matches!(byte, b'\r' | b'\n' | b'#'))
+            .map_or(self.source.len(), |offset| {
+                u32::from(span.end()) as usize + offset
+            });
+        self.layer(
+            TextRange::new(self.prefix(span.start()), TextSize::new(end as u32)),
+            &["meta.function.decorator.python"],
+        );
+        self.leaf(
+            TextRange::new(span.start(), span.start() + TextSize::new(1)),
+            &[
+                "entity.name.function.decorator.python",
+                "punctuation.definition.decorator.python",
+            ],
+        );
+        let target = match &decorator.expression {
+            Expr::Call(call) => {
+                self.arguments(call.arguments.range(), false);
+                call.func.as_ref()
+            }
+            expr => expr,
+        };
+        for token in self.index.top_level(target.range()) {
+            let scopes = match token.kind() {
+                TokenKind::Identifier => lexical::callable(
+                    self.text(token.range()),
+                    false,
+                    &["entity.name.function.decorator.python"],
+                ),
+                TokenKind::Dot => &[
+                    "entity.name.function.decorator.python",
+                    "punctuation.separator.period.python",
+                ],
+                _ => continue,
+            };
+            self.leaves.entry(token.range()).or_insert(scopes);
+        }
+        if let Expr::Call(call) = &decorator.expression {
+            for arg in &call.arguments.args {
+                self.visit_expr(arg);
+            }
+            for keyword in &call.arguments.keywords {
+                if let Some(name) = &keyword.arg {
+                    self.leaf(name.range(), &["variable.parameter.function-call.python"]);
+                }
+                self.visit_expr(&keyword.value);
+            }
+        }
+    }
+
+    fn visit_expr(&mut self, expr: &'a Expr) {
+        match expr {
+            Expr::Call(call) if matches!(call.func.as_ref(), Expr::Call(_)) => {
+                self.call_chain(call);
+                return;
+            }
+            Expr::Call(call) => {
+                self.call(call);
+                self.visit_expr(&call.func);
+                let previous = self.inheritance;
+                self.inheritance = false;
+                for argument in &call.arguments.args {
+                    self.visit_expr(argument);
+                }
+                for keyword in &call.arguments.keywords {
+                    self.visit_expr(&keyword.value);
+                }
+                self.inheritance = previous;
+                return;
+            }
+            Expr::Attribute(attr) => self.attribute(attr, attr.end()),
+            Expr::Name(name) if self.inheritance => self.leaf(
+                name.range(),
+                lexical::callable(
+                    name.id.as_str(),
+                    false,
+                    &["entity.other.inherited-class.python"],
+                ),
+            ),
+            Expr::Subscript(subscript) => {
+                let name = match subscript.value.as_ref() {
+                    Expr::Name(name) => Some((name.range(), name.id.as_str(), false)),
+                    Expr::Attribute(attr) => {
+                        self.attribute(attr, subscript.end());
+                        Some((attr.attr.range(), attr.attr.as_str(), true))
+                    }
+                    _ => None,
+                };
+                if let Some((name, text, member)) = name {
+                    self.layer(
+                        TextRange::new(name.start(), subscript.end()),
+                        &["meta.item-access.python"],
+                    );
+                    let special = if member {
+                        lexical::member(text)
+                    } else {
+                        lexical::identifier(text)
+                    };
+                    self.leaves.insert(
+                        name,
+                        if special.is_empty()
+                            || special == ["support.type.python"]
+                            || special == ["meta.attribute.python"]
+                        {
+                            &["meta.indexed-name.python"]
+                        } else {
+                            special
+                        },
+                    );
+                    if let Some(open) = self.index.after(name.end()) {
+                        self.leaf(
+                            open.range(),
+                            &["punctuation.definition.arguments.begin.python"],
+                        );
+                        let closed = self.text(subscript.range()).ends_with(']');
+                        let end = subscript.end() - TextSize::new(u32::from(closed));
+                        self.layer(
+                            TextRange::new(open.end().min(end), end),
+                            &["meta.item-access.arguments.python"],
+                        );
+                        if closed {
+                            self.leaf(
+                                TextRange::new(end, subscript.end()),
+                                &["punctuation.definition.arguments.end.python"],
+                            );
+                        }
+                    }
+                }
+            }
+            Expr::Slice(slice) => {
+                for token in self.index.top_level(slice.range()) {
+                    if token.kind() == TokenKind::Colon {
+                        self.leaves
+                            .entry(token.range())
+                            .or_insert(&["punctuation.separator.slice.python"]);
+                    }
+                }
+            }
+            Expr::Lambda(lambda) => {
+                if let Some(colon) = self.header_colon(lambda.start(), lambda.body.start()) {
+                    self.layer(
+                        TextRange::new(lambda.start(), colon.end()),
+                        &["meta.lambda-function.python"],
+                    );
+                    if let Some(keyword) = self.index.after(lambda.start()) {
+                        self.leaf(keyword.range(), &["storage.type.function.lambda.python"]);
+                        self.layer(
+                            TextRange::new(keyword.end(), colon.start()),
+                            &["meta.function.lambda.parameters.python"],
+                        );
+                    }
+                    self.leaf(
+                        colon.range(),
+                        &["punctuation.section.function.lambda.begin.python"],
+                    );
+                }
+                if let Some(parameters) = &lambda.parameters {
+                    self.parameters(parameters, true);
+                }
+            }
+            Expr::Dict(dict) => self.dict_colons(dict.range()),
+            Expr::DictComp(dict) => self.dict_colons(dict.range()),
+            _ => {}
+        }
+        visitor::walk_expr(self, expr);
+    }
+
+    fn visit_pattern(&mut self, pattern: &'a Pattern) {
+        if let Pattern::MatchMapping(mapping) = pattern {
+            self.dict_colons(mapping.range());
+        }
+        visitor::walk_pattern(self, pattern);
+    }
+
+    fn visit_f_string(&mut self, string: &'a FString) {
+        self.fstring(string.range());
+        let previous = self.fstring_context;
+        self.fstring_context = Some(strings::flags(self.text(string.range())));
+        visitor::walk_f_string(self, string);
+        self.fstring_context = previous;
+    }
+
+    fn visit_t_string(&mut self, string: &'a TString) {
+        // The bundled grammar predates template strings and sees a name followed
+        // by an ordinary quoted literal. The semantic visitor retains its role.
+        let span = string.range();
+        let Some(prefix) = self.text(span).find(['\'', '"']) else {
+            return;
+        };
+        self.string(
+            TextRange::new(span.start() + TextSize::new(prefix as u32), span.end()),
+            false,
+        );
+        let tokens = self.index.within(span).to_vec();
+        for token in tokens {
+            self.leaves.insert(token.range(), &[]);
+        }
+    }
+
+    fn visit_interpolated_string_element(&mut self, element: &'a InterpolatedStringElement) {
+        match element {
+            InterpolatedStringElement::Interpolation(interpolation) => {
+                self.interpolation(interpolation);
+                self.visit_expr(&interpolation.expression);
+                if let Some(spec) = &interpolation.format_spec
+                    && spec.elements.iter().any(|element| {
+                        matches!(element, InterpolatedStringElement::Interpolation(_))
+                    })
+                {
+                    self.format_depth += 1;
+                    for element in &spec.elements {
+                        self.visit_interpolated_string_element(element);
+                    }
+                    self.format_depth -= 1;
+                }
+            }
+            InterpolatedStringElement::Literal(literal) => {
+                if self.format_depth == 0 {
+                    self.fstring_literal(literal.range());
+                } else {
+                    self.format_literal(literal.range());
+                }
+            }
+        }
+    }
+}

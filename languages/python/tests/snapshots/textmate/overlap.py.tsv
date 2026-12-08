@@ -1,0 +1,27 @@
+# {"rootScope":"source.python","source":{"sha256":"29a3e0b7c3e8275a72c6f10ec93e288d87adb0511354c63a4460895bb3ed8de9","byteLength":56}}
+0	4	source.python	keyword.control.flow.python
+4	5	source.python
+5	9	source.python	meta.function-call.python	support.function.builtin.python
+9	10	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+10	11	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.begin.python
+11	12	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python
+12	13	source.python	meta.function-call.python	meta.function-call.arguments.python	string.quoted.single.python	punctuation.definition.string.end.python
+13	14	source.python	meta.function-call.python	punctuation.definition.arguments.end.python
+14	15	source.python
+15	17	source.python	keyword.control.flow.python
+17	18	source.python
+18	19	source.python	punctuation.parenthesis.begin.python
+19	23	source.python
+23	24	source.python	punctuation.separator.element.python
+24	25	source.python
+25	30	source.python
+30	31	source.python	punctuation.parenthesis.end.python
+31	32	source.python	punctuation.separator.colon.python
+33	37	source.python
+37	42	source.python	meta.function-call.python	support.function.builtin.python
+42	43	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+43	47	source.python	meta.function-call.python	meta.function-call.arguments.python
+47	48	source.python	meta.function-call.python	meta.function-call.arguments.python	punctuation.separator.arguments.python
+48	49	source.python	meta.function-call.python	meta.function-call.arguments.python
+49	54	source.python	meta.function-call.python	meta.function-call.arguments.python
+54	55	source.python	meta.function-call.python	punctuation.definition.arguments.end.python

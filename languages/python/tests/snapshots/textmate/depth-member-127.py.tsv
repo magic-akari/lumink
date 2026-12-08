@@ -1,0 +1,299 @@
+# {"rootScope":"source.python","source":{"sha256":"6cfce050c61a4aa62eb54f309f04d63c4415dc5ff5d4186515dfabee87c3df1f","byteLength":766}}
+0	5	source.python	meta.class.python	storage.type.class.python
+5	6	source.python	meta.class.python
+6	10	source.python	meta.class.python	entity.name.type.class.python
+10	11	source.python	meta.class.python	punctuation.section.class.begin.python
+12	16	source.python	meta.function.python
+16	19	source.python	meta.function.python	storage.type.function.python
+19	20	source.python	meta.function.python
+20	28	source.python	meta.function.python	support.function.magic.python
+28	29	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.begin.python
+29	33	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python	variable.parameter.function.language.special.self.python
+33	34	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.end.python
+34	35	source.python	meta.function.python	punctuation.section.function.begin.python
+36	44	source.python
+44	48	source.python	variable.language.special.self.python
+48	49	source.python	meta.member.access.python	punctuation.separator.period.python
+49	53	source.python	meta.member.access.python	meta.attribute.python
+53	54	source.python
+54	55	source.python	keyword.operator.assignment.python
+55	56	source.python
+56	60	source.python	variable.language.special.self.python
+62	66	source.python	meta.function.python
+66	69	source.python	meta.function.python	storage.type.function.python
+69	70	source.python	meta.function.python
+70	76	source.python	meta.function.python	entity.name.function.python
+76	77	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.begin.python
+77	81	source.python	meta.function.python	meta.function.parameters.python	variable.parameter.function.language.python	variable.parameter.function.language.special.self.python
+81	82	source.python	meta.function.python	meta.function.parameters.python	punctuation.definition.parameters.end.python
+82	83	source.python	meta.function.python	punctuation.section.function.begin.python
+84	92	source.python
+92	98	source.python	keyword.control.flow.python
+98	99	source.python
+99	100	source.python	constant.numeric.dec.python
+103	107	source.python
+107	108	source.python
+108	109	source.python	keyword.operator.assignment.python
+109	110	source.python
+110	114	source.python	meta.function-call.python	meta.function-call.generic.python
+114	115	source.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+115	116	source.python	meta.function-call.python	punctuation.definition.arguments.end.python
+117	121	source.python
+121	122	source.python	meta.member.access.python	punctuation.separator.period.python
+122	126	source.python	meta.member.access.python	meta.attribute.python
+126	127	source.python	meta.member.access.python	punctuation.separator.period.python
+127	131	source.python	meta.member.access.python	meta.attribute.python
+131	132	source.python	meta.member.access.python	punctuation.separator.period.python
+132	136	source.python	meta.member.access.python	meta.attribute.python
+136	137	source.python	meta.member.access.python	punctuation.separator.period.python
+137	141	source.python	meta.member.access.python	meta.attribute.python
+141	142	source.python	meta.member.access.python	punctuation.separator.period.python
+142	146	source.python	meta.member.access.python	meta.attribute.python
+146	147	source.python	meta.member.access.python	punctuation.separator.period.python
+147	151	source.python	meta.member.access.python	meta.attribute.python
+151	152	source.python	meta.member.access.python	punctuation.separator.period.python
+152	156	source.python	meta.member.access.python	meta.attribute.python
+156	157	source.python	meta.member.access.python	punctuation.separator.period.python
+157	161	source.python	meta.member.access.python	meta.attribute.python
+161	162	source.python	meta.member.access.python	punctuation.separator.period.python
+162	166	source.python	meta.member.access.python	meta.attribute.python
+166	167	source.python	meta.member.access.python	punctuation.separator.period.python
+167	171	source.python	meta.member.access.python	meta.attribute.python
+171	172	source.python	meta.member.access.python	punctuation.separator.period.python
+172	176	source.python	meta.member.access.python	meta.attribute.python
+176	177	source.python	meta.member.access.python	punctuation.separator.period.python
+177	181	source.python	meta.member.access.python	meta.attribute.python
+181	182	source.python	meta.member.access.python	punctuation.separator.period.python
+182	186	source.python	meta.member.access.python	meta.attribute.python
+186	187	source.python	meta.member.access.python	punctuation.separator.period.python
+187	191	source.python	meta.member.access.python	meta.attribute.python
+191	192	source.python	meta.member.access.python	punctuation.separator.period.python
+192	196	source.python	meta.member.access.python	meta.attribute.python
+196	197	source.python	meta.member.access.python	punctuation.separator.period.python
+197	201	source.python	meta.member.access.python	meta.attribute.python
+201	202	source.python	meta.member.access.python	punctuation.separator.period.python
+202	206	source.python	meta.member.access.python	meta.attribute.python
+206	207	source.python	meta.member.access.python	punctuation.separator.period.python
+207	211	source.python	meta.member.access.python	meta.attribute.python
+211	212	source.python	meta.member.access.python	punctuation.separator.period.python
+212	216	source.python	meta.member.access.python	meta.attribute.python
+216	217	source.python	meta.member.access.python	punctuation.separator.period.python
+217	221	source.python	meta.member.access.python	meta.attribute.python
+221	222	source.python	meta.member.access.python	punctuation.separator.period.python
+222	226	source.python	meta.member.access.python	meta.attribute.python
+226	227	source.python	meta.member.access.python	punctuation.separator.period.python
+227	231	source.python	meta.member.access.python	meta.attribute.python
+231	232	source.python	meta.member.access.python	punctuation.separator.period.python
+232	236	source.python	meta.member.access.python	meta.attribute.python
+236	237	source.python	meta.member.access.python	punctuation.separator.period.python
+237	241	source.python	meta.member.access.python	meta.attribute.python
+241	242	source.python	meta.member.access.python	punctuation.separator.period.python
+242	246	source.python	meta.member.access.python	meta.attribute.python
+246	247	source.python	meta.member.access.python	punctuation.separator.period.python
+247	251	source.python	meta.member.access.python	meta.attribute.python
+251	252	source.python	meta.member.access.python	punctuation.separator.period.python
+252	256	source.python	meta.member.access.python	meta.attribute.python
+256	257	source.python	meta.member.access.python	punctuation.separator.period.python
+257	261	source.python	meta.member.access.python	meta.attribute.python
+261	262	source.python	meta.member.access.python	punctuation.separator.period.python
+262	266	source.python	meta.member.access.python	meta.attribute.python
+266	267	source.python	meta.member.access.python	punctuation.separator.period.python
+267	271	source.python	meta.member.access.python	meta.attribute.python
+271	272	source.python	meta.member.access.python	punctuation.separator.period.python
+272	276	source.python	meta.member.access.python	meta.attribute.python
+276	277	source.python	meta.member.access.python	punctuation.separator.period.python
+277	281	source.python	meta.member.access.python	meta.attribute.python
+281	282	source.python	meta.member.access.python	punctuation.separator.period.python
+282	286	source.python	meta.member.access.python	meta.attribute.python
+286	287	source.python	meta.member.access.python	punctuation.separator.period.python
+287	291	source.python	meta.member.access.python	meta.attribute.python
+291	292	source.python	meta.member.access.python	punctuation.separator.period.python
+292	296	source.python	meta.member.access.python	meta.attribute.python
+296	297	source.python	meta.member.access.python	punctuation.separator.period.python
+297	301	source.python	meta.member.access.python	meta.attribute.python
+301	302	source.python	meta.member.access.python	punctuation.separator.period.python
+302	306	source.python	meta.member.access.python	meta.attribute.python
+306	307	source.python	meta.member.access.python	punctuation.separator.period.python
+307	311	source.python	meta.member.access.python	meta.attribute.python
+311	312	source.python	meta.member.access.python	punctuation.separator.period.python
+312	316	source.python	meta.member.access.python	meta.attribute.python
+316	317	source.python	meta.member.access.python	punctuation.separator.period.python
+317	321	source.python	meta.member.access.python	meta.attribute.python
+321	322	source.python	meta.member.access.python	punctuation.separator.period.python
+322	326	source.python	meta.member.access.python	meta.attribute.python
+326	327	source.python	meta.member.access.python	punctuation.separator.period.python
+327	331	source.python	meta.member.access.python	meta.attribute.python
+331	332	source.python	meta.member.access.python	punctuation.separator.period.python
+332	336	source.python	meta.member.access.python	meta.attribute.python
+336	337	source.python	meta.member.access.python	punctuation.separator.period.python
+337	341	source.python	meta.member.access.python	meta.attribute.python
+341	342	source.python	meta.member.access.python	punctuation.separator.period.python
+342	346	source.python	meta.member.access.python	meta.attribute.python
+346	347	source.python	meta.member.access.python	punctuation.separator.period.python
+347	351	source.python	meta.member.access.python	meta.attribute.python
+351	352	source.python	meta.member.access.python	punctuation.separator.period.python
+352	356	source.python	meta.member.access.python	meta.attribute.python
+356	357	source.python	meta.member.access.python	punctuation.separator.period.python
+357	361	source.python	meta.member.access.python	meta.attribute.python
+361	362	source.python	meta.member.access.python	punctuation.separator.period.python
+362	366	source.python	meta.member.access.python	meta.attribute.python
+366	367	source.python	meta.member.access.python	punctuation.separator.period.python
+367	371	source.python	meta.member.access.python	meta.attribute.python
+371	372	source.python	meta.member.access.python	punctuation.separator.period.python
+372	376	source.python	meta.member.access.python	meta.attribute.python
+376	377	source.python	meta.member.access.python	punctuation.separator.period.python
+377	381	source.python	meta.member.access.python	meta.attribute.python
+381	382	source.python	meta.member.access.python	punctuation.separator.period.python
+382	386	source.python	meta.member.access.python	meta.attribute.python
+386	387	source.python	meta.member.access.python	punctuation.separator.period.python
+387	391	source.python	meta.member.access.python	meta.attribute.python
+391	392	source.python	meta.member.access.python	punctuation.separator.period.python
+392	396	source.python	meta.member.access.python	meta.attribute.python
+396	397	source.python	meta.member.access.python	punctuation.separator.period.python
+397	401	source.python	meta.member.access.python	meta.attribute.python
+401	402	source.python	meta.member.access.python	punctuation.separator.period.python
+402	406	source.python	meta.member.access.python	meta.attribute.python
+406	407	source.python	meta.member.access.python	punctuation.separator.period.python
+407	411	source.python	meta.member.access.python	meta.attribute.python
+411	412	source.python	meta.member.access.python	punctuation.separator.period.python
+412	416	source.python	meta.member.access.python	meta.attribute.python
+416	417	source.python	meta.member.access.python	punctuation.separator.period.python
+417	421	source.python	meta.member.access.python	meta.attribute.python
+421	422	source.python	meta.member.access.python	punctuation.separator.period.python
+422	426	source.python	meta.member.access.python	meta.attribute.python
+426	427	source.python	meta.member.access.python	punctuation.separator.period.python
+427	431	source.python	meta.member.access.python	meta.attribute.python
+431	432	source.python	meta.member.access.python	punctuation.separator.period.python
+432	436	source.python	meta.member.access.python	meta.attribute.python
+436	437	source.python	meta.member.access.python	punctuation.separator.period.python
+437	441	source.python	meta.member.access.python	meta.attribute.python
+441	442	source.python	meta.member.access.python	punctuation.separator.period.python
+442	446	source.python	meta.member.access.python	meta.attribute.python
+446	447	source.python	meta.member.access.python	punctuation.separator.period.python
+447	451	source.python	meta.member.access.python	meta.attribute.python
+451	452	source.python	meta.member.access.python	punctuation.separator.period.python
+452	456	source.python	meta.member.access.python	meta.attribute.python
+456	457	source.python	meta.member.access.python	punctuation.separator.period.python
+457	461	source.python	meta.member.access.python	meta.attribute.python
+461	462	source.python	meta.member.access.python	punctuation.separator.period.python
+462	466	source.python	meta.member.access.python	meta.attribute.python
+466	467	source.python	meta.member.access.python	punctuation.separator.period.python
+467	471	source.python	meta.member.access.python	meta.attribute.python
+471	472	source.python	meta.member.access.python	punctuation.separator.period.python
+472	476	source.python	meta.member.access.python	meta.attribute.python
+476	477	source.python	meta.member.access.python	punctuation.separator.period.python
+477	481	source.python	meta.member.access.python	meta.attribute.python
+481	482	source.python	meta.member.access.python	punctuation.separator.period.python
+482	486	source.python	meta.member.access.python	meta.attribute.python
+486	487	source.python	meta.member.access.python	punctuation.separator.period.python
+487	491	source.python	meta.member.access.python	meta.attribute.python
+491	492	source.python	meta.member.access.python	punctuation.separator.period.python
+492	496	source.python	meta.member.access.python	meta.attribute.python
+496	497	source.python	meta.member.access.python	punctuation.separator.period.python
+497	501	source.python	meta.member.access.python	meta.attribute.python
+501	502	source.python	meta.member.access.python	punctuation.separator.period.python
+502	506	source.python	meta.member.access.python	meta.attribute.python
+506	507	source.python	meta.member.access.python	punctuation.separator.period.python
+507	511	source.python	meta.member.access.python	meta.attribute.python
+511	512	source.python	meta.member.access.python	punctuation.separator.period.python
+512	516	source.python	meta.member.access.python	meta.attribute.python
+516	517	source.python	meta.member.access.python	punctuation.separator.period.python
+517	521	source.python	meta.member.access.python	meta.attribute.python
+521	522	source.python	meta.member.access.python	punctuation.separator.period.python
+522	526	source.python	meta.member.access.python	meta.attribute.python
+526	527	source.python	meta.member.access.python	punctuation.separator.period.python
+527	531	source.python	meta.member.access.python	meta.attribute.python
+531	532	source.python	meta.member.access.python	punctuation.separator.period.python
+532	536	source.python	meta.member.access.python	meta.attribute.python
+536	537	source.python	meta.member.access.python	punctuation.separator.period.python
+537	541	source.python	meta.member.access.python	meta.attribute.python
+541	542	source.python	meta.member.access.python	punctuation.separator.period.python
+542	546	source.python	meta.member.access.python	meta.attribute.python
+546	547	source.python	meta.member.access.python	punctuation.separator.period.python
+547	551	source.python	meta.member.access.python	meta.attribute.python
+551	552	source.python	meta.member.access.python	punctuation.separator.period.python
+552	556	source.python	meta.member.access.python	meta.attribute.python
+556	557	source.python	meta.member.access.python	punctuation.separator.period.python
+557	561	source.python	meta.member.access.python	meta.attribute.python
+561	562	source.python	meta.member.access.python	punctuation.separator.period.python
+562	566	source.python	meta.member.access.python	meta.attribute.python
+566	567	source.python	meta.member.access.python	punctuation.separator.period.python
+567	571	source.python	meta.member.access.python	meta.attribute.python
+571	572	source.python	meta.member.access.python	punctuation.separator.period.python
+572	576	source.python	meta.member.access.python	meta.attribute.python
+576	577	source.python	meta.member.access.python	punctuation.separator.period.python
+577	581	source.python	meta.member.access.python	meta.attribute.python
+581	582	source.python	meta.member.access.python	punctuation.separator.period.python
+582	586	source.python	meta.member.access.python	meta.attribute.python
+586	587	source.python	meta.member.access.python	punctuation.separator.period.python
+587	591	source.python	meta.member.access.python	meta.attribute.python
+591	592	source.python	meta.member.access.python	punctuation.separator.period.python
+592	596	source.python	meta.member.access.python	meta.attribute.python
+596	597	source.python	meta.member.access.python	punctuation.separator.period.python
+597	601	source.python	meta.member.access.python	meta.attribute.python
+601	602	source.python	meta.member.access.python	punctuation.separator.period.python
+602	606	source.python	meta.member.access.python	meta.attribute.python
+606	607	source.python	meta.member.access.python	punctuation.separator.period.python
+607	611	source.python	meta.member.access.python	meta.attribute.python
+611	612	source.python	meta.member.access.python	punctuation.separator.period.python
+612	616	source.python	meta.member.access.python	meta.attribute.python
+616	617	source.python	meta.member.access.python	punctuation.separator.period.python
+617	621	source.python	meta.member.access.python	meta.attribute.python
+621	622	source.python	meta.member.access.python	punctuation.separator.period.python
+622	626	source.python	meta.member.access.python	meta.attribute.python
+626	627	source.python	meta.member.access.python	punctuation.separator.period.python
+627	631	source.python	meta.member.access.python	meta.attribute.python
+631	632	source.python	meta.member.access.python	punctuation.separator.period.python
+632	636	source.python	meta.member.access.python	meta.attribute.python
+636	637	source.python	meta.member.access.python	punctuation.separator.period.python
+637	641	source.python	meta.member.access.python	meta.attribute.python
+641	642	source.python	meta.member.access.python	punctuation.separator.period.python
+642	646	source.python	meta.member.access.python	meta.attribute.python
+646	647	source.python	meta.member.access.python	punctuation.separator.period.python
+647	651	source.python	meta.member.access.python	meta.attribute.python
+651	652	source.python	meta.member.access.python	punctuation.separator.period.python
+652	656	source.python	meta.member.access.python	meta.attribute.python
+656	657	source.python	meta.member.access.python	punctuation.separator.period.python
+657	661	source.python	meta.member.access.python	meta.attribute.python
+661	662	source.python	meta.member.access.python	punctuation.separator.period.python
+662	666	source.python	meta.member.access.python	meta.attribute.python
+666	667	source.python	meta.member.access.python	punctuation.separator.period.python
+667	671	source.python	meta.member.access.python	meta.attribute.python
+671	672	source.python	meta.member.access.python	punctuation.separator.period.python
+672	676	source.python	meta.member.access.python	meta.attribute.python
+676	677	source.python	meta.member.access.python	punctuation.separator.period.python
+677	681	source.python	meta.member.access.python	meta.attribute.python
+681	682	source.python	meta.member.access.python	punctuation.separator.period.python
+682	686	source.python	meta.member.access.python	meta.attribute.python
+686	687	source.python	meta.member.access.python	punctuation.separator.period.python
+687	691	source.python	meta.member.access.python	meta.attribute.python
+691	692	source.python	meta.member.access.python	punctuation.separator.period.python
+692	696	source.python	meta.member.access.python	meta.attribute.python
+696	697	source.python	meta.member.access.python	punctuation.separator.period.python
+697	701	source.python	meta.member.access.python	meta.attribute.python
+701	702	source.python	meta.member.access.python	punctuation.separator.period.python
+702	706	source.python	meta.member.access.python	meta.attribute.python
+706	707	source.python	meta.member.access.python	punctuation.separator.period.python
+707	711	source.python	meta.member.access.python	meta.attribute.python
+711	712	source.python	meta.member.access.python	punctuation.separator.period.python
+712	716	source.python	meta.member.access.python	meta.attribute.python
+716	717	source.python	meta.member.access.python	punctuation.separator.period.python
+717	721	source.python	meta.member.access.python	meta.attribute.python
+721	722	source.python	meta.member.access.python	punctuation.separator.period.python
+722	726	source.python	meta.member.access.python	meta.attribute.python
+726	727	source.python	meta.member.access.python	punctuation.separator.period.python
+727	731	source.python	meta.member.access.python	meta.attribute.python
+731	732	source.python	meta.member.access.python	punctuation.separator.period.python
+732	736	source.python	meta.member.access.python	meta.attribute.python
+736	737	source.python	meta.member.access.python	punctuation.separator.period.python
+737	741	source.python	meta.member.access.python	meta.attribute.python
+741	742	source.python	meta.member.access.python	punctuation.separator.period.python
+742	746	source.python	meta.member.access.python	meta.attribute.python
+746	747	source.python	meta.member.access.python	punctuation.separator.period.python
+747	751	source.python	meta.member.access.python	meta.attribute.python
+751	752	source.python	meta.member.access.python	punctuation.separator.period.python
+752	756	source.python	meta.member.access.python	meta.attribute.python
+756	757	source.python	meta.member.access.python	punctuation.separator.period.python
+757	763	source.python	meta.member.access.python	meta.function-call.python	meta.function-call.generic.python
+763	764	source.python	meta.member.access.python	meta.function-call.python	punctuation.definition.arguments.begin.python
+764	765	source.python	meta.member.access.python	meta.function-call.python	punctuation.definition.arguments.end.python

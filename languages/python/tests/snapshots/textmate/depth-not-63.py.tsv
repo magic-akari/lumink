@@ -1,0 +1,151 @@
+# {"rootScope":"source.python","source":{"sha256":"dba7f282c4c20fa7014166b32c6a74d2a826f684326ca498286e48b8a156cdab","byteLength":343}}
+0	5	source.python	meta.class.python	storage.type.class.python
+5	6	source.python	meta.class.python
+6	12	source.python	meta.class.python	entity.name.type.class.python
+12	13	source.python	meta.class.python	punctuation.section.class.begin.python
+14	18	source.python
+18	22	source.python	keyword.control.flow.python
+25	27	source.python	keyword.control.flow.python
+27	28	source.python
+28	31	source.python	keyword.operator.logical.python
+31	32	source.python
+32	35	source.python	keyword.operator.logical.python
+35	36	source.python
+36	39	source.python	keyword.operator.logical.python
+39	40	source.python
+40	43	source.python	keyword.operator.logical.python
+43	44	source.python
+44	47	source.python	keyword.operator.logical.python
+47	48	source.python
+48	51	source.python	keyword.operator.logical.python
+51	52	source.python
+52	55	source.python	keyword.operator.logical.python
+55	56	source.python
+56	59	source.python	keyword.operator.logical.python
+59	60	source.python
+60	63	source.python	keyword.operator.logical.python
+63	64	source.python
+64	67	source.python	keyword.operator.logical.python
+67	68	source.python
+68	71	source.python	keyword.operator.logical.python
+71	72	source.python
+72	75	source.python	keyword.operator.logical.python
+75	76	source.python
+76	79	source.python	keyword.operator.logical.python
+79	80	source.python
+80	83	source.python	keyword.operator.logical.python
+83	84	source.python
+84	87	source.python	keyword.operator.logical.python
+87	88	source.python
+88	91	source.python	keyword.operator.logical.python
+91	92	source.python
+92	95	source.python	keyword.operator.logical.python
+95	96	source.python
+96	99	source.python	keyword.operator.logical.python
+99	100	source.python
+100	103	source.python	keyword.operator.logical.python
+103	104	source.python
+104	107	source.python	keyword.operator.logical.python
+107	108	source.python
+108	111	source.python	keyword.operator.logical.python
+111	112	source.python
+112	115	source.python	keyword.operator.logical.python
+115	116	source.python
+116	119	source.python	keyword.operator.logical.python
+119	120	source.python
+120	123	source.python	keyword.operator.logical.python
+123	124	source.python
+124	127	source.python	keyword.operator.logical.python
+127	128	source.python
+128	131	source.python	keyword.operator.logical.python
+131	132	source.python
+132	135	source.python	keyword.operator.logical.python
+135	136	source.python
+136	139	source.python	keyword.operator.logical.python
+139	140	source.python
+140	143	source.python	keyword.operator.logical.python
+143	144	source.python
+144	147	source.python	keyword.operator.logical.python
+147	148	source.python
+148	151	source.python	keyword.operator.logical.python
+151	152	source.python
+152	155	source.python	keyword.operator.logical.python
+155	156	source.python
+156	159	source.python	keyword.operator.logical.python
+159	160	source.python
+160	163	source.python	keyword.operator.logical.python
+163	164	source.python
+164	167	source.python	keyword.operator.logical.python
+167	168	source.python
+168	171	source.python	keyword.operator.logical.python
+171	172	source.python
+172	175	source.python	keyword.operator.logical.python
+175	176	source.python
+176	179	source.python	keyword.operator.logical.python
+179	180	source.python
+180	183	source.python	keyword.operator.logical.python
+183	184	source.python
+184	187	source.python	keyword.operator.logical.python
+187	188	source.python
+188	191	source.python	keyword.operator.logical.python
+191	192	source.python
+192	195	source.python	keyword.operator.logical.python
+195	196	source.python
+196	199	source.python	keyword.operator.logical.python
+199	200	source.python
+200	203	source.python	keyword.operator.logical.python
+203	204	source.python
+204	207	source.python	keyword.operator.logical.python
+207	208	source.python
+208	211	source.python	keyword.operator.logical.python
+211	212	source.python
+212	215	source.python	keyword.operator.logical.python
+215	216	source.python
+216	219	source.python	keyword.operator.logical.python
+219	220	source.python
+220	223	source.python	keyword.operator.logical.python
+223	224	source.python
+224	227	source.python	keyword.operator.logical.python
+227	228	source.python
+228	231	source.python	keyword.operator.logical.python
+231	232	source.python
+232	235	source.python	keyword.operator.logical.python
+235	236	source.python
+236	239	source.python	keyword.operator.logical.python
+239	240	source.python
+240	243	source.python	keyword.operator.logical.python
+243	244	source.python
+244	247	source.python	keyword.operator.logical.python
+247	248	source.python
+248	251	source.python	keyword.operator.logical.python
+251	252	source.python
+252	255	source.python	keyword.operator.logical.python
+255	256	source.python
+256	259	source.python	keyword.operator.logical.python
+259	260	source.python
+260	263	source.python	keyword.operator.logical.python
+263	264	source.python
+264	267	source.python	keyword.operator.logical.python
+267	268	source.python
+268	271	source.python	keyword.operator.logical.python
+271	272	source.python
+272	275	source.python	keyword.operator.logical.python
+275	276	source.python
+276	279	source.python	keyword.operator.logical.python
+279	280	source.python
+280	284	source.python	constant.language.python
+284	285	source.python	punctuation.separator.colon.python
+286	290	source.python
+290	301	source.python
+301	302	source.python
+302	303	source.python	keyword.operator.assignment.python
+303	304	source.python
+304	310	source.python
+311	315	source.python	keyword.control.flow.python
+315	316	source.python	punctuation.separator.colon.python
+317	321	source.python
+321	333	source.python
+333	334	source.python
+334	335	source.python	keyword.operator.assignment.python
+335	336	source.python
+336	342	source.python
