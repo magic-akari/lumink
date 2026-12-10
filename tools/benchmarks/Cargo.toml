@@ -13,6 +13,7 @@ toml = ["dep:lumink-language-toml"]
 rust = ["dep:lumink-language-rust"]
 php = ["dep:lumink-language-php"]
 graphql = ["dep:lumink-language-graphql"]
+yaml = ["dep:lumink-language-yaml"]
 
 [package.metadata.cargo-shear]
 # Dev-dependencies cannot be optional; keep unselected language adapters out of the build.
@@ -24,6 +25,7 @@ ignored = [
   "lumink-language-python",
   "lumink-language-rust",
   "lumink-language-toml",
+  "lumink-language-yaml",
 ]
 
 [dependencies]
@@ -34,6 +36,7 @@ lumink-language-toml = { workspace = true, optional = true }
 lumink-language-rust = { workspace = true, optional = true }
 lumink-language-php = { workspace = true, optional = true }
 lumink-language-graphql = { workspace = true, optional = true }
+lumink-language-yaml = { workspace = true, optional = true }
 
 [dev-dependencies]
 lumink-core.workspace = true
@@ -99,6 +102,11 @@ required-features = ["php"]
 name = "graphql_collection"
 harness = false
 required-features = ["graphql"]
+
+[[bench]]
+name = "yaml_collection"
+harness = false
+required-features = ["yaml"]
 
 [lints]
 workspace = true
