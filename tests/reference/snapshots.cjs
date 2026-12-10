@@ -15,6 +15,7 @@ const suffixes = {
   rust: ['rs'],
   toml: ['toml'],
   typescript: ['js', 'jsx', 'ts', 'tsx', 'json', 'jsonc'],
+  yaml: ['yaml', 'yml'],
 };
 
 const tsgo = {
@@ -85,7 +86,7 @@ async function main([language, producer, ...args]) {
   fs.mkdirSync(stage);
   try {
     if (producer === 'textmate') {
-      const groups = language === 'typescript' ? ['variants', 'syntax', 'modern'] : language === 'markdown' ? ['syntax'] : language === 'graphql' ? [''] : ['', 'syntax'];
+      const groups = language === 'typescript' ? ['variants', 'syntax', 'modern'] : language === 'markdown' ? ['syntax'] : ['graphql', 'yaml'].includes(language) ? [''] : ['', 'syntax'];
       await require('./textmate.cjs').textmate(language, inputs, names(inputs, groups, language), stage);
     } else if (producer === 'textmate-colors' && language === 'typescript') {
       require('./typescript-colors.cjs')(tests, names(inputs, ['modern'], language), stage);

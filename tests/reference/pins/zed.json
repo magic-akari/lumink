@@ -73,5 +73,16 @@
     },
     "queryRepo": "zed-industries/zed",
     "queryRevision": "e231594b6b8818ea8d668ee2eb73e1fb09300654"
+  },
+  "yaml": {
+    "repo": "tree-sitter-grammars/tree-sitter-yaml",
+    "revision": "baff0b51c64ef6a1fb1f8390f3ad6015b83ec13a",
+    "src": "src",
+    "queryRepo": "zed-industries/zed",
+    "queryRevision": "e231594b6b8818ea8d668ee2eb73e1fb09300654",
+    "queries": {
+      "highlights": "crates/grammars/src/yaml/highlights.scm"
+    },
+    "querySha256": "e33fb16f368af5f963385a39e0b29ee9327ada7d1aa25da5b51cc752bf969d50"
   }
 }

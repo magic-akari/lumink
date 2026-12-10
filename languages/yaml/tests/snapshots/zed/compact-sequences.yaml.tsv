@@ -1,0 +1,24 @@
+# {"source":{"sha256":"251a9a21fded4aefd1d675a22e5569c45dd0f1e6d0b7ae1796467747def505c6","byteLength":89}}
+0	1	punctuation.delimiter
+2	3	punctuation.delimiter
+4	7	string
+10	11	punctuation.delimiter
+12	15	string
+16	17	punctuation.delimiter
+18	19	punctuation.delimiter
+20	24	boolean
+27	28	punctuation.delimiter
+29	33	constant.builtin
+34	38	string
+34	38	property
+38	39	punctuation.delimiter
+42	50	string
+42	50	property
+50	51	punctuation.delimiter
+56	57	punctuation.delimiter
+58	59	punctuation.delimiter
+60	64	string
+71	72	punctuation.delimiter
+73	77	string
+82	83	punctuation.delimiter
+84	88	string

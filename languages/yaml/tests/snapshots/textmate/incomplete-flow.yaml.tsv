@@ -1,0 +1,4 @@
+# {"rootScope":"source.yaml","source":{"sha256":"54f726dafe662c73356b317a650be5057ca689bb0e35ed2425f85f3e4c54bd86","byteLength":6}}
+0	1	source.yaml	meta.stream.yaml	meta.document.yaml	meta.flow.sequence.yaml	punctuation.definition.sequence.begin.yaml
+1	4	source.yaml	meta.stream.yaml	meta.document.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml
+4	5	source.yaml	meta.stream.yaml	meta.document.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml

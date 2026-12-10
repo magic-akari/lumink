@@ -1,0 +1,11 @@
+? [first, second]
+: complex key
+mapping:
+  quoted: "line one
+    line two"
+  escaped: "newline\nunicode\u00e9"
+  folded: >2-
+    folded text
+  plain: a multiline
+    plain scalar
+  flow: ["flow":true, {number: 2.5}]

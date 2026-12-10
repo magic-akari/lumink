@@ -1,0 +1,188 @@
+//! Editor classifications shared by both syntax vocabularies.
+use crate::parser::{Event, EventKind, ScalarStyle};
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Kind {
+    Key,
+    String,
+    BlockString,
+    Number,
+    Boolean,
+    Null,
+    Comment,
+    Anchor,
+    Alias,
+    Tag,
+    Punctuation,
+    Directive,
+    DocumentMarker,
+    BlockHeader,
+}
+
+impl Kind {
+    // Only string keys get both string and property captures in Zed.
+    // TextMate receives the key role independently on the scalar event.
+    fn with_key_role(self, key: bool) -> Self {
+        if key && self == Self::String {
+            Self::Key
+        } else {
+            self
+        }
+    }
+}
+
+pub(crate) fn plain_scalar(text: &str) -> Kind {
+    match text {
+        "true" | "True" | "TRUE" | "false" | "False" | "FALSE" => Kind::Boolean,
+        "null" | "Null" | "NULL" | "~" => Kind::Null,
+        ".nan" | ".NaN" | ".NAN" => Kind::Number,
+        _ if is_number(text) => Kind::Number,
+        _ => Kind::String,
+    }
+}
+
+fn is_number(text: &str) -> bool {
+    let unsigned = text.strip_prefix(['+', '-']).unwrap_or(text);
+    if matches!(unsigned, ".inf" | ".Inf" | ".INF") {
+        return true;
+    }
+    if let Some(hex) = text.strip_prefix("0x") {
+        return !hex.is_empty() && hex.bytes().all(|byte| byte.is_ascii_hexdigit());
+    }
+    if let Some(octal) = text.strip_prefix("0o") {
+        return !octal.is_empty() && octal.bytes().all(|byte| matches!(byte, b'0'..=b'7'));
+    }
+
+    let bytes = unsigned.as_bytes();
+    let integer_end = digits_end(bytes, 0);
+    let mut end = integer_end;
+    if bytes.get(end) == Some(&b'.') {
+        end = digits_end(bytes, end + 1);
+        if integer_end == 0 && end == 1 {
+            return false;
+        }
+    } else if integer_end == 0 {
+        return false;
+    }
+    if matches!(bytes.get(end), Some(b'e' | b'E')) {
+        end += 1;
+        if matches!(bytes.get(end), Some(b'+' | b'-')) {
+            end += 1;
+        }
+        let exponent_start = end;
+        end = digits_end(bytes, end);
+        if end == exponent_start {
+            return false;
+        }
+    }
+
+    end == bytes.len()
+}
+
+fn digits_end(bytes: &[u8], start: usize) -> usize {
+    start
+        + bytes[start..]
+            .iter()
+            .take_while(|byte| byte.is_ascii_digit())
+            .count()
+}
+
+/// Zero-width collection boundaries carry structure alone. Scalar tags
+/// are a projection of the source spelling and the parser's key role.
+pub(crate) fn classify(source: &str, event: &Event) -> Option<Kind> {
+    if event.range.is_empty() {
+        return None;
+    }
+    Some(match event.kind {
+        EventKind::DocumentStart | EventKind::DocumentEnd => Kind::DocumentMarker,
+        EventKind::Directive => Kind::Directive,
+        EventKind::Comment => Kind::Comment,
+        EventKind::Tag => Kind::Tag,
+        EventKind::Anchor => Kind::Anchor,
+        EventKind::Alias => Kind::Alias,
+        EventKind::BlockHeader => Kind::BlockHeader,
+        EventKind::BlockBody(_) => Kind::BlockString,
+        EventKind::Scalar(style) => {
+            let kind = match style {
+                ScalarStyle::Plain => plain_scalar(&source[event.range.clone()]),
+                ScalarStyle::SingleQuoted | ScalarStyle::DoubleQuoted => Kind::String,
+            };
+            kind.with_key_role(event.is_key)
+        }
+        EventKind::SequenceEntry
+        | EventKind::FlowEntry
+        | EventKind::MappingKey
+        | EventKind::MappingValue
+        | EventKind::CollectionStart { .. }
+        | EventKind::CollectionEnd => Kind::Punctuation,
+    })
+}
+
+pub(crate) fn quote_escapes(
+    token: &str,
+    mut emit: impl FnMut(usize, usize, &'static [&'static str]),
+) {
+    let bytes = token.as_bytes();
+    match bytes.first() {
+        Some(b'\'') => {
+            let mut at = 1;
+            while let Some(relative) = bytes[at..].iter().position(|&byte| byte == b'\'') {
+                let start = at + relative;
+                at = start + 1;
+                if bytes.get(at) != Some(&b'\'') {
+                    break;
+                }
+                at += 1;
+                emit(start, at, &["constant.character.escape.single-quote.yaml"]);
+            }
+            return;
+        }
+        Some(b'"') => {}
+        _ => return,
+    }
+    let mut at = 1;
+    while let Some(relative) = bytes[at..].iter().position(|&b| b == b'\\') {
+        let start = at + relative;
+        at = start + 1;
+        let Some(&next) = bytes.get(at) else { break };
+        at += 1;
+        let (digits, scope): (usize, &'static [&'static str]) = match next {
+            b'\r' | b'\n' => {
+                // The escape is the backslash alone. The physical line break
+                // remains outside the highlight range in both editors.
+                emit(start, start + 1, &["constant.character.escape.yaml"]);
+                continue;
+            }
+            b'x' => (2, &["constant.character.escape.unicode.8-bit.yaml"]),
+            b'u' => (4, &["constant.character.escape.unicode.16-bit.yaml"]),
+            b'U' => (8, &["constant.character.escape.unicode.32-bit.yaml"]),
+            b'0' | b'a' | b'b' | b't' | b'\t' | b'n' | b'v' | b'f' | b'r' | b'e' | b' ' | b'"'
+            | b'/' | b'\\' | b'N' | b'_' | b'L' | b'P' => (0, &["constant.character.escape.yaml"]),
+            _ => continue,
+        };
+        if bytes
+            .get(at..at + digits)
+            .is_some_and(|run| run.iter().all(u8::is_ascii_hexdigit))
+        {
+            at += digits;
+            emit(start, at, scope);
+        }
+    }
+}
+
+// Only a separated hash starts a comment. Anchors, tags and plain
+// scalars can contain a hash as part of their spelling.
+pub(crate) fn skip_trivia(source: &[u8], mut pos: usize) -> usize {
+    while let Some(&byte) = source.get(pos) {
+        match byte {
+            b' ' | b'\t' | b'\r' | b'\n' => pos += 1,
+            b'#' if pos == 0 || matches!(source[pos - 1], b' ' | b'\t' | b'\r' | b'\n') => {
+                while source.get(pos).is_some_and(|b| !matches!(b, b'\r' | b'\n')) {
+                    pos += 1;
+                }
+            }
+            _ => break,
+        }
+    }
+    pos
+}

@@ -17,6 +17,7 @@ lumink-language-python.workspace = true
 lumink-language-rust.workspace = true
 lumink-language-toml.workspace = true
 lumink-language-typescript.workspace = true
+lumink-language-yaml.workspace = true
 lumink-test-support.workspace = true
 
 [dev-dependencies]

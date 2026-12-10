@@ -1,0 +1,17 @@
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    dependencies:
+      example:
+        specifier: ^2.1.0
+        version: 2.1.0
+
+packages:
+  example@2.1.0:
+    resolution: {integrity: sha512-example}
+    engines: {node: '>=20'}
+    hasBin: true
+
+snapshots:
+  example@2.1.0: {}

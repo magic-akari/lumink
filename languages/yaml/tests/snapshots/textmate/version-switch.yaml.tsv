@@ -1,0 +1,96 @@
+# {"rootScope":"source.yaml","source":{"sha256":"12af6eec545a58ddbb05cbb23b4b720c1b2fb4d3fae72f1786ce44ba510bf481","byteLength":254}}
+0	1	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	punctuation.definition.directive.begin.yaml
+1	5	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	keyword.other.directive.yaml.yaml
+5	6	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	punctuation.whitespace.separator.yaml
+6	9	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	constant.numeric.yaml-version.yaml
+10	11	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	punctuation.definition.directive.begin.yaml
+11	14	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	keyword.other.directive.tag.yaml
+14	15	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	punctuation.whitespace.separator.yaml
+15	16	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	storage.type.tag-handle.yaml	punctuation.definition.tag.begin.yaml
+16	17	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	storage.type.tag-handle.yaml
+17	18	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	storage.type.tag-handle.yaml	punctuation.definition.tag.end.yaml
+18	19	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	punctuation.whitespace.separator.yaml
+19	40	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.directives.yaml	meta.directives.yaml	support.type.tag-prefix.yaml
+41	44	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	entity.other.document.begin.yaml
+45	51	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.key.yaml	string.unquoted.plain.yaml	entity.name.tag.yaml
+51	52	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.separator.map.value.yaml
+52	53	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+53	55	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	string.unquoted.plain.out.yaml	constant.language.boolean.yaml
+56	62	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.key.yaml	string.unquoted.plain.yaml	entity.name.tag.yaml
+62	63	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.separator.map.value.yaml
+63	64	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+64	67	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	string.unquoted.plain.out.yaml	constant.numeric.integer.octal.yaml
+68	81	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.key.yaml	string.unquoted.plain.yaml	entity.name.tag.yaml
+81	82	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.separator.map.value.yaml
+82	83	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+83	84	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.definition.sequence.begin.yaml
+84	88	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.integer.octal.yaml
+88	89	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+89	90	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+90	94	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.integer.octal.yaml
+94	95	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+95	96	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+96	100	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.integer.hexadecimal.yaml
+100	101	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+101	102	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+102	107	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.integer.binary.yaml
+107	108	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+108	109	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+109	114	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.integer.decimal.yaml
+114	115	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+115	116	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+116	119	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.float.decimal.yaml
+119	120	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+120	121	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+121	123	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml
+123	124	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.definition.sequence.end.yaml
+125	129	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.key.yaml	string.unquoted.plain.yaml	entity.name.tag.yaml
+129	130	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.separator.map.value.yaml
+130	131	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+131	132	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	storage.type.tag.shorthand.yaml	punctuation.definition.tag.named.yaml
+132	133	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	storage.type.tag.shorthand.yaml
+133	134	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	storage.type.tag.shorthand.yaml	punctuation.definition.tag.named.yaml
+134	140	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	storage.type.tag.shorthand.yaml
+140	141	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+141	146	source.yaml	meta.stream.yaml	meta.1.1.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	string.unquoted.plain.out.yaml
+147	150	source.yaml	meta.stream.yaml	meta.1.1.yaml	entity.other.document.end.yaml
+151	152	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.directives.yaml	punctuation.definition.directive.begin.yaml
+152	156	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.directives.yaml	keyword.other.directive.yaml.yaml
+156	157	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.directives.yaml	punctuation.whitespace.separator.yaml
+157	160	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.directives.yaml	constant.numeric.yaml-version.yaml
+161	164	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	entity.other.document.begin.yaml
+165	171	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.key.yaml	string.unquoted.plain.yaml	entity.name.tag.yaml
+171	172	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.separator.map.value.yaml
+172	173	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+173	175	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	string.unquoted.plain.out.yaml
+176	182	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.key.yaml	string.unquoted.plain.yaml	entity.name.tag.yaml
+182	183	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.separator.map.value.yaml
+183	184	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+184	187	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	string.unquoted.plain.out.yaml	constant.numeric.integer.decimal.yaml
+188	201	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.key.yaml	string.unquoted.plain.yaml	entity.name.tag.yaml
+201	202	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.separator.map.value.yaml
+202	203	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	punctuation.whitespace.separator.yaml
+203	204	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.definition.sequence.begin.yaml
+204	205	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	meta.flow.mapping.yaml	punctuation.definition.mapping.begin.yaml
+205	211	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	meta.flow.mapping.yaml	meta.flow.map.implicit.yaml	meta.flow.map.key.yaml	string.unquoted.plain.in.yaml	entity.name.tag.yaml
+211	212	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	meta.flow.mapping.yaml	meta.flow.map.implicit.yaml	meta.flow.pair.value.yaml	punctuation.separator.map.value.yaml
+212	213	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	meta.flow.mapping.yaml	meta.flow.map.implicit.yaml	meta.flow.pair.value.yaml	punctuation.whitespace.separator.yaml
+213	217	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	meta.flow.mapping.yaml	meta.flow.map.implicit.yaml	meta.flow.pair.value.yaml	string.unquoted.plain.in.yaml	constant.numeric.float.inf.yaml
+217	218	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	meta.flow.mapping.yaml	punctuation.definition.mapping.end.yaml
+218	219	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+219	220	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+220	225	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.float.inf.yaml
+225	226	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+226	227	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+227	231	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.float.nan.yaml
+231	232	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+232	233	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+233	237	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.integer.octal.yaml
+237	238	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+238	239	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+239	243	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.integer.hexadecimal.yaml
+243	244	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.separator.sequence.yaml
+244	245	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.whitespace.separator.yaml
+245	248	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	string.unquoted.plain.in.yaml	constant.numeric.float.yaml
+248	249	source.yaml	meta.stream.yaml	meta.1.2.yaml	meta.document.yaml	meta.mapping.yaml	meta.map.value.yaml	meta.flow.sequence.yaml	punctuation.definition.sequence.end.yaml
+250	253	source.yaml	meta.stream.yaml	entity.other.document.end.yaml

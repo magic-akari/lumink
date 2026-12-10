@@ -20,6 +20,7 @@ use lumink::python::Python;
 use lumink::rust::Rust;
 use lumink::toml::Toml;
 use lumink::typescript::{JavaScript, Json, Jsonc, Jsx, Tsx, TypeScript};
+use lumink::yaml::Yaml;
 use lumink::{EmbeddedHighlighter, Highlighter, Language, Mode, Theme, render_ansi};
 
 use lumink_themes::THEMES;
@@ -84,6 +85,11 @@ const LANGUAGES: &[SourceLanguage] = &[
         id: "toml",
         extensions: &["toml"],
         highlight: |source, theme| highlight(Toml, source, theme),
+    },
+    SourceLanguage {
+        id: "yaml",
+        extensions: &["yaml", "yml"],
+        highlight: |source, theme| highlight(Yaml, source, theme),
     },
     SourceLanguage {
         id: "typescript",
@@ -153,6 +159,7 @@ where
 fn highlight_markdown(source: &str, theme: &Theme<'_>) -> Result<String> {
     let root = Highlighter::new(Markdown, theme, Mode::Combined)?;
     let mut highlighter = EmbeddedHighlighter::new(root);
+    highlighter.register(Highlighter::new(Yaml, theme, Mode::Combined)?)?;
     highlighter.register(Highlighter::new(
         TypeScript::default(),
         theme,

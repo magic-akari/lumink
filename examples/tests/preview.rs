@@ -119,6 +119,8 @@ fn ansi_preview_preserves_unicode_and_crlf_for_every_supported_language() {
             "-- 😀\r\nlocal value = 42\r\nprint(value)\r\n",
         ),
         ("sample.toml", "title = \"😀\"\r\n[table]\r\nvalue = 42\r\n"),
+        ("sample.yaml", "标题: \"😀\"\r\nitems: [true, 42]\r\n"),
+        ("sample.yml", "标题: |\r\n  😀\r\n"),
         ("sample.md", "# Héllo 😀\r\n\r\n*word*\r\n"),
     ] {
         let path = directory.path().join(name);
@@ -213,6 +215,55 @@ fn markdown_extensions_and_explicit_language_select_both_syntax_modes() {
                 String::from_utf8_lossy(&inferred.stderr)
             );
             assert_eq!(inferred.stdout, explicit.stdout, "{extension}");
+        }
+    }
+}
+
+#[test]
+fn yaml_uses_the_same_key_style_for_explicit_language_and_markdown_fences() {
+    let directory = tempfile::tempdir().unwrap();
+    let yaml = "flavor: café\r\n";
+    let markdown = format!("```yaml\r\n{yaml}```\r\n");
+    let key = StylePatch {
+        foreground: ColorPatch::Set([10, 20, 30, 255]),
+        ..StylePatch::default()
+    };
+    let themes = [
+        Theme {
+            styles: [("property", key)].into_iter().collect(),
+            ..Theme::default()
+        },
+        Theme {
+            vscode_syntax: Some(vec![(
+                VscodeSelector::parse("entity.name.tag.yaml").unwrap(),
+                key,
+            )]),
+            ..Theme::default()
+        },
+    ];
+    for theme in themes {
+        let path = directory.path().join("keys.lumink");
+        fs::write(&path, theme.encode().unwrap()).unwrap();
+        for (name, source) in [("config", yaml), ("example.md", markdown.as_str())] {
+            let input = directory.path().join(name);
+            fs::write(&input, source).unwrap();
+            let mut command = Command::new(env!("CARGO_BIN_EXE_lumink-preview"));
+            if name == "config" {
+                command.args(["--language", "yaml"]);
+            }
+            let output = command
+                .arg("--theme")
+                .arg(&path)
+                .arg(input)
+                .output()
+                .unwrap();
+            assert!(
+                output.status.success(),
+                "{}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+            assert_eq!(source_bytes(&output.stdout), source.as_bytes());
+            assert!(String::from_utf8_lossy(&output.stdout).contains("\x1b[38;2;10;20;30mflavor"));
         }
     }
 }

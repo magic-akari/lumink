@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !e! tag:example.com,2026:
+---
+legacy: On
+number: 077
+legacyNumbers: [-077, 0_77, +0xF, 0b101, 1_234, 2.5, 08]
+kind: !e!record café
+...
+%YAML 1.2
+---
+modern: On
+number: 077
+modernNumbers: [{number: .inf}, -.Inf, .NaN, 0o77, 0x1e, 1e4]
+...

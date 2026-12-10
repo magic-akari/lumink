@@ -17,6 +17,8 @@ const scopes = {
   jsx: 'source.js.jsx',
   json: 'source.json',
   jsonc: 'source.json.comments',
+  yaml: 'source.yaml',
+  yml: 'source.yaml',
 };
 const grammarHashes = {
   graphql: '163350abd98686f1a0c8abfd1c882f2356d480872701a18eab7a1aeb49f694f1',
@@ -36,10 +38,15 @@ async function textmate(language, inputs, names, output) {
   const root = process.env.VSCODE_APP;
   if (!root) throw new Error('set VSCODE_APP to the Visual Studio Code application resources directory');
   const revision = JSON.parse(fs.readFileSync(path.join(root, 'product.json'))).commit;
-  if (revision !== 'c4453f8ea430795f941c1b2ff6c9321135a74a02') throw new Error('unexpected VS Code revision ' + revision);
+  const expectedRevision = language === 'yaml'
+    ? 'fd90a6deb021003d28f232fd2199a70348aa3d28'
+    : 'c4453f8ea430795f941c1b2ff6c9321135a74a02';
+  if (revision !== expectedRevision) throw new Error('unexpected VS Code revision ' + revision);
   const extensions = path.join(root, 'extensions');
-  const extension = fs.readdirSync(extensions).sort().map(name => path.join(extensions, name))
-    .filter(dir => fs.existsSync(path.join(dir, 'package.json')));
+  const extension = language === 'yaml'
+    ? [path.join(extensions, 'yaml')]
+    : fs.readdirSync(extensions).sort().map(name => path.join(extensions, name))
+      .filter(dir => fs.existsSync(path.join(dir, 'package.json')));
   async function captureFile(name, profile = name) {
     const scope = scopes[path.extname(profile).slice(1)];
     if (!scope) throw new Error('unknown TextMate root for ' + profile);

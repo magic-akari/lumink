@@ -98,6 +98,14 @@ fn typescript_semantic_export_is_independent_of_coloring() {
 }
 
 #[test]
+fn yaml_semantic_export_remains_empty_in_both_syntax_modes() {
+    assert_semantic_export(
+        lumink_language_yaml::Yaml,
+        "名称: 😀\r\nserver:\r\n  ports: [80, 443]\r\n",
+    );
+}
+
+#[test]
 fn markdown_semantic_export_remains_empty_in_both_syntax_modes() {
     assert_semantic_export(
         lumink_language_markdown::Markdown,

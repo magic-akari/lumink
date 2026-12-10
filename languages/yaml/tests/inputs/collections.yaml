@@ -1,0 +1,14 @@
+%YAML 1.2
+---
+records:
+  - name: '🌱é:#literal'
+    active: true
+    length: 2.5
+    note: |-
+      content: still content # not a comment
+      第二行
+    empty: null # comment
+    inline: {key: [one, "x:y", 3]}
+    anchor: &name !tag value
+    alias: *name
+...

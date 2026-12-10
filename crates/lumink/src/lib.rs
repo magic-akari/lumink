@@ -37,6 +37,8 @@ pub use lumink_language_rust as rust;
 pub use lumink_language_toml as toml;
 #[cfg(feature = "typescript")]
 pub use lumink_language_typescript as typescript;
+#[cfg(feature = "yaml")]
+pub use lumink_language_yaml as yaml;
 
 #[cfg(feature = "builtin_themes")]
 pub use lumink_themes as themes;

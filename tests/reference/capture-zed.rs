@@ -28,6 +28,12 @@ fn capture_range_order(left: &Value, right: &Value) -> std::cmp::Ordering {
 fn load(root: &Path, name: &str, manifest: &Value) -> Result<Grammar> {
     let info = &manifest["languages"][name];
     let directory = root.join(name);
+    let highlights = "queries/highlights.scm";
+    if let Some(expected) = info["querySha256"].as_str()
+        && info["files"][highlights] != expected
+    {
+        return Err(format!("pinned highlights query checksum mismatch: {name}").into());
+    }
     for (file, hash) in info["files"]
         .as_object()
         .ok_or("missing source hashes; run prepare-zed.cjs")?
@@ -80,10 +86,7 @@ fn load(root: &Path, name: &str, manifest: &Value) -> Result<Grammar> {
         return Err(String::from_utf8_lossy(&result.stderr).into_owned().into());
     }
     let language = Loader::load_language(&binary, &format!("tree_sitter_{name}"))?;
-    let query = Query::new(
-        &language,
-        &fs::read_to_string(directory.join("queries/highlights.scm"))?,
-    )?;
+    let query = Query::new(&language, &fs::read_to_string(directory.join(highlights))?)?;
     Ok(Grammar {
         language,
         query,
@@ -166,6 +169,28 @@ fn lua_tsv(rows: &[Value], header: &str) -> Result<String> {
             row["end"],
             row["capture"].as_str().ok_or("missing capture name")?,
             row["pattern_index"]
+        )?;
+    }
+    Ok(text)
+}
+
+fn yaml_tsv(rows: &[Value], source: &str) -> Result<String> {
+    let mut text = String::new();
+    writeln!(
+        text,
+        r#"# {{"source":{{"sha256":"{}","byteLength":{}}}}}"#,
+        files::sha256(source.as_bytes()),
+        source.len()
+    )?;
+    // A key can be both a string and a property at the same byte range.
+    // Preserve the query cursor's order, including ties and overlaps.
+    for row in rows {
+        writeln!(
+            text,
+            "{}\t{}\t{}",
+            row["start"],
+            row["end"],
+            row["capture"].as_str().ok_or("missing capture name")?
         )?;
     }
     Ok(text)
@@ -261,6 +286,12 @@ fn write_reference(
             }
             files::write(&output.join(format!("{filename}.tsv")), text)?;
         }
+        "yaml" => {
+            files::write(
+                &output.join(format!("{filename}.tsv")),
+                yaml_tsv(&rows, &source)?,
+            )?;
+        }
         _ => {
             if name == "toml" {
                 rows.sort_by(|a, b| {
@@ -330,6 +361,7 @@ fn main() -> Result<()> {
         "rust",
         "toml",
         "typescript",
+        "yaml",
     ]
     .contains(&name.as_str())
     {
@@ -378,4 +410,29 @@ fn main() -> Result<()> {
         )?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn yaml_preserves_utf8_byte_offsets_and_equal_range_capture_order() {
+        let rows = [
+            json!({ "start": 0, "end": 2, "capture": "string" }),
+            json!({ "start": 0, "end": 2, "capture": "property" }),
+            json!({ "start": 2, "end": 3, "capture": "punctuation.delimiter" }),
+            json!({ "start": 4, "end": 5, "capture": "number" }),
+        ];
+        let snapshot = yaml_tsv(&rows, "é: 1\r\n").unwrap();
+        let (header, captures) = snapshot.split_once('\n').unwrap();
+        assert_eq!(
+            header,
+            r#"# {"source":{"sha256":"fcbba9134d6773083da210e6651363380cbfa3c9df3c2e3416661d918431511e","byteLength":7}}"#
+        );
+        assert_eq!(
+            captures,
+            "0\t2\tstring\n0\t2\tproperty\n2\t3\tpunctuation.delimiter\n4\t5\tnumber\n"
+        );
+    }
 }
