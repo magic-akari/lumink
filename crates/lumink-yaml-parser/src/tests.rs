@@ -1,0 +1,183 @@
+use super::*;
+
+fn events(source: &str) -> Vec<(EventKind, &str, bool)> {
+    let mut out = Vec::new();
+    let mut cursor = 0;
+    let mut depth = 0usize;
+    parse(source, &mut |event: Event| {
+        assert!(event.range.start >= cursor);
+        cursor = event.range.end;
+        match event.kind {
+            EventKind::CollectionStart { .. } => depth += 1,
+            EventKind::CollectionEnd => depth = depth.checked_sub(1).unwrap(),
+            _ => {}
+        }
+        out.push((event.kind, &source[event.range], event.is_key));
+    });
+    assert_eq!(depth, 0);
+    out
+}
+
+#[test]
+fn nested_collections_emit_boundaries_and_scalar_roles_in_source_order() {
+    use EventKind::*;
+    let source = "- 名称: ['tea', \"珈琲\"] # menu\r\n";
+    assert_eq!(
+        events(source),
+        [
+            (
+                CollectionStart {
+                    kind: CollectionKind::Sequence,
+                    style: CollectionStyle::Block
+                },
+                "",
+                false
+            ),
+            (SequenceEntry, "-", false),
+            (
+                CollectionStart {
+                    kind: CollectionKind::Mapping,
+                    style: CollectionStyle::Block
+                },
+                "",
+                false
+            ),
+            (Scalar(ScalarStyle::Plain), "名称", true),
+            (MappingValue, ":", false),
+            (
+                CollectionStart {
+                    kind: CollectionKind::Sequence,
+                    style: CollectionStyle::Flow
+                },
+                "[",
+                false
+            ),
+            (Scalar(ScalarStyle::SingleQuoted), "'tea'", false),
+            (FlowEntry, ",", false),
+            (Scalar(ScalarStyle::DoubleQuoted), "\"珈琲\"", false),
+            (CollectionEnd, "]", false),
+            (Comment, "# menu", false),
+            (CollectionEnd, "", false),
+            (CollectionEnd, "", false),
+        ]
+    );
+}
+
+#[test]
+fn flow_continuations_and_nested_quoted_delimiters_keep_their_roles() {
+    let source = "[? multi\n key : value, true\n story, {field\n %: 1\n}, last\n# note\n]";
+    let scalars = events(source)
+        .into_iter()
+        .filter_map(|(kind, text, key)| matches!(kind, EventKind::Scalar(_)).then_some((text, key)))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        scalars,
+        [
+            ("multi\n key", true),
+            ("value", false),
+            ("true\n story", false),
+            ("field\n %", true),
+            ("1", false),
+            ("last", false),
+        ]
+    );
+
+    let source = "&key [x, {y: ']'}] : value\n";
+    let syntax = events(source);
+    assert_eq!(syntax[1], (EventKind::Anchor, "&key", false));
+    assert_eq!(
+        syntax[2],
+        (
+            EventKind::CollectionStart {
+                kind: CollectionKind::Sequence,
+                style: CollectionStyle::Flow,
+            },
+            "[",
+            true
+        )
+    );
+    assert_eq!(
+        syntax[syntax.len() - 2],
+        (EventKind::Scalar(ScalarStyle::Plain), "value", false)
+    );
+}
+
+#[test]
+fn block_body_indent_is_relative_to_the_owner_across_property_lines() {
+    let source = "outer:\n  nested:\n     !tag\n# note\n    >1\n   body\n  sibling: ok\n";
+    let syntax = events(source);
+    assert!(syntax.contains(&(EventKind::Tag, "!tag", false)));
+    assert!(syntax.contains(&(EventKind::BlockHeader, ">1", false)));
+    assert!(syntax.contains(&(
+        EventKind::BlockBody(BlockBody {
+            content_indent: 3,
+            explicit_indent: true,
+        }),
+        "   body\n",
+        false
+    )));
+    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "sibling", true)));
+}
+
+#[test]
+fn document_markers_close_unfinished_quotes_and_collections() {
+    let syntax = events("a: [\"unfinished\n---\n- x\n...\n");
+    let at = syntax
+        .iter()
+        .position(|(kind, _, _)| *kind == EventKind::DocumentStart)
+        .unwrap();
+    assert_eq!(
+        syntax[at - 3..at],
+        [
+            (
+                EventKind::Scalar(ScalarStyle::DoubleQuoted),
+                "\"unfinished\n",
+                false
+            ),
+            (EventKind::CollectionEnd, "", false),
+            (EventKind::CollectionEnd, "", false),
+        ]
+    );
+    assert_eq!(syntax.last(), Some(&(EventKind::DocumentEnd, "...", false)));
+}
+
+#[test]
+fn collection_keys_keep_their_role_without_marking_sequence_items_as_keys() {
+    use EventKind::*;
+    for source in ["{[a, b]: 1}", "[? [a, b] : 1]", "? - a\n  - b\n: 1\n"] {
+        let syntax = events(source);
+        assert!(
+            syntax.iter().any(|(kind, _, key)| *key
+                && matches!(
+                    kind,
+                    CollectionStart {
+                        kind: CollectionKind::Sequence,
+                        ..
+                    }
+                )),
+            "{source}"
+        );
+        assert!(syntax.contains(&(Scalar(ScalarStyle::Plain), "a", false)));
+        assert!(syntax.contains(&(Scalar(ScalarStyle::Plain), "b", false)));
+    }
+    assert!(events("{*name : one}").contains(&(Alias, "*name", true)));
+}
+
+#[test]
+fn mixed_line_endings_preserve_block_boundaries_and_original_bytes() {
+    let source = "a: |\r  one\r\n  二\nb: 42\r";
+    let syntax = events(source);
+    assert!(syntax.iter().any(|(kind, text, _)| {
+        matches!(kind, EventKind::BlockBody(_)) && *text == "  one\r\n  二\n"
+    }));
+    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "b", true)));
+    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "42", false)));
+}
+
+#[test]
+fn plain_scalar_separators_can_cross_a_word_boundary() {
+    let syntax = events("abcdefg: abcdefg:word # note\n");
+    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "abcdefg", true)));
+    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "abcdefg:word", false)));
+    assert!(syntax.contains(&(EventKind::Comment, "# note", false)));
+}

@@ -1,0 +1,13 @@
+[package]
+name = "lumink-yaml-parser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+license.workspace = true
+repository.workspace = true
+description = "A lightweight, SAX-style, event-driven YAML parser."
+include = ["src/**", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[lints]
+workspace = true
