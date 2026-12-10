@@ -182,10 +182,15 @@ impl<'a> PreparedTheme<'a> {
         }
     }
 
-    pub(crate) fn vscode_style(&self, scopes: &[&'static str]) -> StylePatch {
+    pub(crate) fn vscode_step<'s>(
+        &self,
+        inherited: StylePatch,
+        name: &str,
+        ancestors: impl Iterator<Item = &'s str> + Clone,
+    ) -> StylePatch {
         self.vscode
             .as_ref()
-            .map_or_else(StylePatch::default, |theme| theme.style(scopes))
+            .map_or(inherited, |theme| theme.step(inherited, name, ancestors))
     }
 
     pub(crate) fn add_rule<'s>(

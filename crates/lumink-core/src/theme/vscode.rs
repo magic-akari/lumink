@@ -37,15 +37,18 @@ impl Rule {
         })
     }
 
-    fn matches(&self, stack: &[&str], paths: &[Box<[Box<str>]>]) -> bool {
-        let mut ancestors = stack.iter().rev();
+    fn matches<'s>(
+        &self,
+        mut ancestors: impl Iterator<Item = &'s str>,
+        paths: &[Box<[Box<str>]>],
+    ) -> bool {
         let mut immediate = false;
         for parent in &paths[self.parents] {
             if parent.as_ref() == ">" {
                 immediate = true;
                 continue;
             }
-            let matches = |scope: &&str| {
+            let matches = |scope: &str| {
                 scope
                     .strip_prefix(parent.as_ref())
                     .is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
@@ -141,18 +144,28 @@ impl ScopeTheme {
         }
     }
 
-    pub(super) fn style(&self, stack: &[&str]) -> StylePatch {
-        let mut style = StylePatch::default();
-        for (index, scope) in stack.iter().enumerate() {
-            if let Some(rule) = self.rules(scope).and_then(|rules| {
+    pub(super) fn step<'s>(
+        &self,
+        inherited: StylePatch,
+        scope: &str,
+        ancestors: impl Iterator<Item = &'s str> + Clone,
+    ) -> StylePatch {
+        self.rules(scope)
+            .and_then(|rules| {
                 rules
                     .iter()
-                    .find(|rule| rule.matches(&stack[..index], &self.parents))
-            }) {
-                style = style.overlay(rule.style);
-            }
-        }
-        style
+                    .find(|rule| rule.matches(ancestors.clone(), &self.parents))
+            })
+            .map_or(inherited, |rule| inherited.overlay(rule.style))
+    }
+
+    pub(super) fn style(&self, stack: &[&str]) -> StylePatch {
+        stack
+            .iter()
+            .enumerate()
+            .fold(StylePatch::default(), |style, (index, name)| {
+                self.step(style, name, stack[..index].iter().rev().copied())
+            })
     }
 }
 

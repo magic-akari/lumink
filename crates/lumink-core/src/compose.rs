@@ -7,9 +7,7 @@ use std::{
     ops::Range,
 };
 
-use crate::{
-    ByteRange, MetadataMismatch, PreparedTheme, Style, StylePatch, Theme, TokenizedDocument,
-};
+use crate::{ByteRange, MetadataMismatch, PreparedTheme, Style, Theme, TokenizedDocument};
 
 #[derive(Debug, Eq, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -41,17 +39,10 @@ pub(crate) fn compose_prepared_over(
 ) -> Vec<StyledSpan> {
     let source = document.source();
     let vscode = document.vscode_syntax();
-    // Resolve each distinct stack once, even if it occurs on many ranges.
+    // Resolve each shared prefix once, in parent-before-child order.
     let stack_styles;
     let styles = if let Some(syntax) = vscode {
-        stack_styles = syntax
-            .stacks
-            .iter()
-            .map(|stack| {
-                let style = theme.vscode_style(stack);
-                (style != StylePatch::default()).then_some(style)
-            })
-            .collect::<Vec<_>>();
+        stack_styles = syntax.styles(theme);
         &stack_styles
     } else {
         &theme.captures
