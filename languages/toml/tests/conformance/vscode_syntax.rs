@@ -24,7 +24,7 @@ fn empty_and_whitespace_sources_keep_the_explicit_root_and_exclude_line_terminat
             tokenize_with_syntax(&mut Toml, source, Mode::Combined, SyntaxMode::Vscode).unwrap();
         let mut covered = vec![false; source.len()];
         for (range, scopes) in document.vscode_syntax().unwrap().runs() {
-            assert_eq!(scopes, ["source.toml"]);
+            assert_eq!(scopes, &["source.toml"][..]);
             covered[range.start as usize..range.end as usize].fill(true);
         }
         assert_eq!(
@@ -177,7 +177,7 @@ fn native_precision_keeps_valid_roles_beyond_the_reference_grammar() {
         assert!(
             actual[start..start + text.len()]
                 .iter()
-                .all(|candidate| *candidate == Some(scopes)),
+                .all(|candidate| candidate.is_some_and(|stack| stack == scopes)),
             "{text}"
         );
     }
@@ -193,7 +193,7 @@ fn native_precision_keeps_valid_roles_beyond_the_reference_grammar() {
             total += 1;
             let candidate = actual[offset as usize].unwrap();
             exact += usize::from(candidate == scopes.as_slice());
-            leaf += usize::from(candidate.last() == scopes.last());
+            leaf += usize::from(candidate.leaf() == scopes.last().copied());
         }
     }
     assert_eq!(

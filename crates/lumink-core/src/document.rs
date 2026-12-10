@@ -414,7 +414,7 @@ fn normalize(document: &mut TokenizedDocument<'_>) -> Result<(), InvalidOutput> 
             semantic
         }
         TokenStreams::Vscode { syntax, semantic } => {
-            syntax.normalize(valid)?;
+            syntax.validate(valid)?;
             semantic
         }
         TokenStreams::Standalone { semantic } => semantic,

@@ -24,7 +24,7 @@ fn empty_and_blank_sources_preserve_root_without_line_endings() {
         .unwrap();
         let mut covered = vec![false; source.len()];
         for (range, scopes) in document.vscode_syntax().unwrap().runs() {
-            assert_eq!(scopes, ["text.html.markdown"]);
+            assert_eq!(scopes, &["text.html.markdown"][..]);
             covered[range.start as usize..range.end as usize].fill(true);
         }
         assert_eq!(
@@ -51,11 +51,11 @@ fn multiline_link_fields_exclude_the_quote_prefix() {
             .find_map(|(range, scopes)| range.contains(&byte).then_some(scopes))
             .unwrap()
     };
-    assert!(scopes_at("second").contains(&"string.other.link.title.markdown"));
-    assert!(scopes_at("lines").contains(&"string.other.link.description.title.markdown"));
+    assert!(scopes_at("second").contains("string.other.link.title.markdown"));
+    assert!(scopes_at("lines").contains("string.other.link.description.title.markdown"));
     for prefix in ["> second", "> lines"] {
         assert_eq!(
-            scopes_at(prefix),
+            scopes_at(prefix).to_vec(),
             [
                 "text.html.markdown",
                 "markup.quote.markdown",

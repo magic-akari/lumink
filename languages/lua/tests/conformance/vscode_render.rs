@@ -2,7 +2,7 @@ use std::convert::Infallible;
 
 use lumink_core::{
     Language, LanguageMetadata, Mode, PositionEncoding, SemanticToken, Style, SyntaxMode, Theme,
-    TokenStreams, VscodeSyntax, encode_semantic_tokens, render_ansi, render_html, tokenize,
+    TokenStreams, VscodeSyntaxBuilder, encode_semantic_tokens, render_ansi, render_html, tokenize,
     tokenize_with_syntax,
 };
 use lumink_language_lua::Lua;
@@ -33,8 +33,8 @@ impl Language for Reference {
         })
     }
 
-    fn collect_vscode_tokens(&mut self, _: &str) -> Option<Result<TokenStreams, Self::Error>> {
-        let mut syntax = VscodeSyntax::new();
+    fn collect_vscode_tokens(&mut self, source: &str) -> Option<Result<TokenStreams, Self::Error>> {
+        let mut builder = VscodeSyntaxBuilder::new();
         for row in include_str!("../snapshots/textmate/syntax/theme.lua.tsv")
             .lines()
             .filter(|row| !row.starts_with('#'))
@@ -42,8 +42,9 @@ impl Language for Reference {
             let mut fields = row.split('\t');
             let start = fields.next().unwrap().parse().unwrap();
             let end = fields.next().unwrap().parse().unwrap();
-            syntax.push(start..end, &fields.collect::<Vec<_>>());
+            builder.push_run(start..end, &fields.collect::<Vec<_>>());
         }
+        let syntax = builder.finish(source).unwrap();
         Some(Ok(TokenStreams::Vscode {
             syntax,
             semantic: self.semantic.clone(),

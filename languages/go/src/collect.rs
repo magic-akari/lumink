@@ -206,7 +206,7 @@ func shadow(len func(string) int) int { return len("fmt") }
             .finish(source)
             .unwrap()
             .runs()
-            .filter(|(_, scopes)| scopes.contains(&"entity.name.import.go"))
+            .filter(|(_, scopes)| scopes.contains("entity.name.import.go"))
             .map(|(range, _)| range)
             .collect();
         assert_eq!(imports, [first_range("fmt")]);

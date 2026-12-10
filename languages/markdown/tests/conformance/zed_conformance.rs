@@ -114,7 +114,7 @@ fn every_fixture_retains_source_and_empty_semantics_in_both_syntax_modes() {
                             .get(range.start as usize..range.end as usize)
                             .unwrap();
                         assert!(!text.is_empty() && !text.contains(['\r', '\n']), "{id}");
-                        assert_eq!(scopes.first(), Some(&"text.html.markdown"), "{id}");
+                        assert_eq!(scopes.iter_rev().last(), Some("text.html.markdown"), "{id}");
                     }
                 }
             }

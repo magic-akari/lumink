@@ -46,7 +46,7 @@ fn ordinary_format_strings_preserve_unicode_and_only_style_valid_conversions() {
             .vscode_syntax()
             .unwrap()
             .runs()
-            .filter(|(_, stack)| stack.contains(&"storage.type.format.python"))
+            .filter(|(_, stack)| stack.contains("storage.type.format.python"))
             .map(|(range, _)| &source[range.start as usize..range.end as usize])
             .collect();
         assert_eq!(actual, styled, "{source}");
@@ -94,7 +94,7 @@ fn every_python_input_matches_textmate_or_its_reviewed_differences() {
                 diff.range.start,
                 diff.range.end,
                 diff.expected.join(" "),
-                diff.actual.join(" ")
+                diff.actual.to_vec().join(" ")
             )
             .unwrap();
         }
@@ -154,7 +154,7 @@ fn every_character_prefix_preserves_original_coordinates_and_semantics() {
             }
             let mut covered = vec![false; prefix.len()];
             for (range, scopes) in vscode.vscode_syntax().unwrap().runs() {
-                assert_eq!(scopes.first(), Some(&"source.python"));
+                assert_eq!(scopes.iter_rev().last(), Some("source.python"));
                 let text = &prefix[range.start as usize..range.end as usize];
                 assert!(!text.contains(['\r', '\n']));
                 covered[range.start as usize..range.end as usize].fill(true);

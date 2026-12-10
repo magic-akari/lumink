@@ -2,7 +2,7 @@
 
 use std::{error::Error, ops::Range};
 
-use lumink_core::TokenizedDocument;
+use lumink_core::{ScopeStack, TokenizedDocument};
 
 pub struct Run<'a> {
     pub range: Range<u32>,
@@ -93,7 +93,7 @@ pub fn validate_ranges(
 pub struct Difference<'a> {
     pub range: Range<usize>,
     pub expected: &'a [&'a str],
-    pub actual: &'a [&'a str],
+    pub actual: ScopeStack<'a>,
 }
 
 /// Compare a document with runs parsed from the same source. Adjacent equal
@@ -112,7 +112,7 @@ pub fn differences<'a>(
         while start < run.range.end {
             let (range, scopes) = native.peek().expect("missing native scope run");
             let end = range.end.min(run.range.end);
-            if *scopes != run.scopes {
+            if *scopes != run.scopes.as_slice() {
                 if let Some(last) = differences.last_mut()
                     && last.range.end == start as usize
                     && last.expected == run.scopes
@@ -123,7 +123,7 @@ pub fn differences<'a>(
                     differences.push(Difference {
                         range: start as usize..end as usize,
                         expected: &run.scopes,
-                        actual: scopes,
+                        actual: *scopes,
                     });
                 }
             }
@@ -190,7 +190,7 @@ where
             diff.range.end,
             &input.source[diff.range.clone()],
             diff.expected.join(" "),
-            diff.actual.join(" ")
+            diff.actual.to_vec().join(" ")
         )
         .unwrap();
     }

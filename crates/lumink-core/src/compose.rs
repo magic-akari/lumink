@@ -54,7 +54,7 @@ pub(crate) fn compose_prepared_over(
         .map(|capture| (&capture.range, capture.kind.0 as usize));
     let vscode_runs = vscode
         .into_iter()
-        .flat_map(|syntax| &syntax.ranges)
+        .flat_map(|syntax| syntax.indexed_runs())
         .map(|(range, stack)| (range, *stack));
     let semantic = document.semantic_tokens();
     let mut syntax_runs =

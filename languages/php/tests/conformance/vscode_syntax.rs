@@ -29,7 +29,7 @@ fn compare(source: &str, reference: &str) -> String {
             .vscode_syntax()
             .unwrap()
             .runs()
-            .all(|(_, scopes)| scopes.iter().all(|scope| scope.ends_with(".php")))
+            .all(|(_, scopes)| scopes.iter_rev().all(|scope| scope.ends_with(".php")))
     );
     let mut report = String::new();
     for diff in lumink_test_support::textmate::differences(&document, &runs) {

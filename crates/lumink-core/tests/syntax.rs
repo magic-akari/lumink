@@ -8,6 +8,14 @@ use lumink_core::{
 };
 use support::{Fixture, capture, token};
 
+fn assert_runs(syntax: &VscodeSyntax, expected: &[(std::ops::Range<u32>, &[&str])]) {
+    assert_eq!(syntax.runs().len(), expected.len());
+    for ((range, stack), (expected_range, names)) in syntax.runs().zip(expected) {
+        assert_eq!(range, *expected_range);
+        assert_eq!(stack, *names);
+    }
+}
+
 struct Both(Option<TokenStreams>);
 
 impl Language for Both {
@@ -24,11 +32,12 @@ impl Language for Both {
 }
 
 #[test]
-fn sorts_runs_and_preserves_the_complete_stack() {
-    let mut syntax = VscodeSyntax::new();
+fn exact_runs_preserve_gaps_and_the_complete_stack() {
+    let mut builder = VscodeSyntaxBuilder::new();
     let parent = ["source.test", "meta.group.test", "variable.other.test"];
-    syntax.push(2..3, &parent);
-    syntax.push(0..1, &parent);
+    builder.push_run(0..1, &parent);
+    builder.push_run(2..3, &parent);
+    let syntax = builder.finish("a b").unwrap();
     let mut lang = Both(Some(TokenStreams::Vscode {
         syntax,
         semantic: vec![token(2, 3, 0, 1)],
@@ -36,9 +45,9 @@ fn sorts_runs_and_preserves_the_complete_stack() {
     let doc = tokenize_with_syntax(&mut lang, "a b", Mode::Combined, SyntaxMode::Vscode).unwrap();
     assert_eq!(doc.syntax_mode(), Some(SyntaxMode::Vscode));
     assert!(doc.captures().is_none());
-    assert_eq!(
-        doc.vscode_syntax().unwrap().runs().collect::<Vec<_>>(),
-        [(0..1, parent.as_slice()), (2..3, parent.as_slice())]
+    assert_runs(
+        doc.vscode_syntax().unwrap(),
+        &[(0..1, &parent), (2..3, &parent)],
     );
     assert_eq!(doc.semantic_tokens(), &[token(2, 3, 0, 1)]);
 }
@@ -53,18 +62,24 @@ fn rejects_invalid_stacks_ranges_overlap_and_wrong_vocabulary() {
             InvalidOutput::VscodeOverlap(1),
         ),
     ] {
-        let mut syntax = VscodeSyntax::new();
+        let mut builder = VscodeSyntaxBuilder::new();
         for (range, stack) in spans {
-            syntax.push(range, &stack);
+            builder.push_run(range, &stack);
         }
-        let mut lang = Both(Some(TokenStreams::Vscode {
-            syntax,
-            semantic: vec![],
-        }));
-        assert!(
-            matches!(tokenize_with_syntax(&mut lang, "中", Mode::Combined, SyntaxMode::Vscode), Err(TokenizeError::Invalid(e)) if e == expected)
-        );
+        assert_eq!(builder.finish("中").unwrap_err(), expected);
     }
+
+    let mut builder = VscodeSyntaxBuilder::new();
+    builder.push_run(1..3, &["source"]);
+    let mut lang = Both(Some(TokenStreams::Vscode {
+        syntax: builder.finish("abc").unwrap(),
+        semantic: vec![],
+    }));
+    assert!(matches!(
+        tokenize_with_syntax(&mut lang, "中", Mode::Combined, SyntaxMode::Vscode),
+        Err(TokenizeError::Invalid(InvalidOutput::VscodeRun(0)))
+    ));
+
     let mut lang = Both(Some(TokenStreams::Combined {
         captures: vec![capture(0, 1, 0)],
         semantic: vec![],
@@ -97,13 +112,12 @@ fn parser_layers_preserve_context_whitespace_and_unicode_line_coordinates() {
     builder.push_layer(0..3, &["entity.name.test"]);
     builder.push_layer(6..7, &["constant.numeric.test"]);
     let syntax = builder.finish(source).unwrap();
-    let actual = syntax.runs().collect::<Vec<_>>();
-    assert_eq!(
-        actual,
-        [
+    assert_runs(
+        &syntax,
+        &[
             (
                 0..3,
-                &["source.test", "meta.declaration.test", "entity.name.test"][..]
+                &["source.test", "meta.declaration.test", "entity.name.test"][..],
             ),
             (3..6, &["source.test", "meta.declaration.test"][..]),
             (
@@ -111,11 +125,11 @@ fn parser_layers_preserve_context_whitespace_and_unicode_line_coordinates() {
                 &[
                     "source.test",
                     "meta.declaration.test",
-                    "constant.numeric.test"
-                ][..]
+                    "constant.numeric.test",
+                ][..],
             ),
             (9..10, &["source.test"][..]),
-        ]
+        ],
     );
 }
 
@@ -131,8 +145,9 @@ fn coextensive_parser_layers_keep_registration_order() {
     let runs = syntax.runs().collect::<Vec<_>>();
     assert_eq!(runs.len(), 2);
     assert_eq!(runs[0].1.len(), 2001);
-    assert_eq!(runs[0].1[0], "source.test");
-    assert_eq!(runs[1], (1..2, &["source.test", "variable.test"][..]));
+    assert_eq!(runs[0].1.iter_rev().last(), Some("source.test"));
+    assert_eq!(runs[1].0, 1..2);
+    assert_eq!(runs[1].1, &["source.test", "variable.test"][..]);
 }
 
 #[test]
@@ -163,12 +178,12 @@ fn parser_boundary_events_settle_on_crlf_and_eof() {
     builder.push_layer(2..5, &["new.test"]);
     builder.push_layer(3..3, &["empty.test"]);
     let syntax = builder.finish("a\r\nβ").unwrap();
-    assert_eq!(
-        syntax.runs().collect::<Vec<_>>(),
-        [
+    assert_runs(
+        &syntax,
+        &[
             (0..1, &["source.test", "old.test"][..]),
             (3..5, &["source.test", "new.test"][..]),
-        ]
+        ],
     );
 
     let mut empty = VscodeSyntaxBuilder::new();
@@ -178,8 +193,9 @@ fn parser_boundary_events_settle_on_crlf_and_eof() {
 
 #[test]
 fn convenience_composition_checks_the_syntax_vocabulary() {
-    let mut syntax = VscodeSyntax::new();
-    syntax.push(0..1, &["source.test"]);
+    let mut builder = VscodeSyntaxBuilder::new();
+    builder.push_run(0..1, &["source.test"]);
+    let syntax = builder.finish("x").unwrap();
     let mut language = Both(Some(TokenStreams::Vscode {
         syntax,
         semantic: vec![],

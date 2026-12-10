@@ -4,7 +4,7 @@ use lumink_core::{
     Capture, CaptureId, EmbeddedError, EmbeddedHighlighter, EmbeddedLayer, EmbeddedRegion,
     Highlighter, InvalidOutput, Language, LanguageMetadata, LanguageOutput, Legend, Mode, Selector,
     SemanticToken, Style, StylePatch, SyntaxMode, Theme, TokenStreams, TokenTypeId,
-    TokenizedDocument, VscodeSelector, VscodeSyntax,
+    TokenizedDocument, VscodeSelector, VscodeSyntaxBuilder,
 };
 
 static METADATA: LanguageMetadata = LanguageMetadata::new(
@@ -127,10 +127,10 @@ impl TaggedText {
                 semantic,
             },
             SyntaxMode::Vscode => {
-                let mut scopes = VscodeSyntax::new();
-                scopes.push(0..end, &["source.markup", "entity.name.label"]);
+                let mut scopes = VscodeSyntaxBuilder::new();
+                scopes.push_run(0..end, &["source.markup", "entity.name.label"]);
                 TokenStreams::Vscode {
-                    syntax: scopes,
+                    syntax: scopes.finish(source).unwrap(),
                     semantic,
                 }
             }

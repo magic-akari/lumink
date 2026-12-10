@@ -50,7 +50,7 @@ fn multiline_strings_keep_complete_native_quote_ranges() {
         assert_eq!(runs.peek().unwrap().0.start as usize, range.start);
         let mut end = range.start;
         for (span, scopes) in runs {
-            assert!(scopes.contains(&if role == "comment" {
+            assert!(scopes.contains(if role == "comment" {
                 "comment.block.documentation.graphql"
             } else {
                 "string.quoted.triple.graphql"

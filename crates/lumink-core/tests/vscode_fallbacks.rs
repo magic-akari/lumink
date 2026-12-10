@@ -2,7 +2,7 @@ use std::convert::Infallible;
 
 use lumink_core::{
     ColorPatch, Language, LanguageMetadata, Legend, Mode, SemanticToken, Style, StylePatch,
-    SyntaxMode, Theme, TokenStreams, TokenTypeId, VscodeSelector, VscodeSyntax,
+    SyntaxMode, Theme, TokenStreams, TokenTypeId, VscodeSelector, VscodeSyntaxBuilder,
     tokenize_with_syntax,
 };
 
@@ -58,8 +58,9 @@ impl Language for Tokens {
     }
 
     fn collect_vscode_tokens(&mut self, source: &str) -> Option<Result<TokenStreams, Self::Error>> {
-        let mut syntax = VscodeSyntax::new();
-        syntax.push(0..source.len() as u32, &["source.test"]);
+        let mut builder = VscodeSyntaxBuilder::new();
+        builder.push_run(0..source.len() as u32, &["source.test"]);
+        let syntax = builder.finish(source).unwrap();
         Some(Ok(TokenStreams::Vscode {
             syntax,
             semantic: Self::semantic(),

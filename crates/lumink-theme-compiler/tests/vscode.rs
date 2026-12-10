@@ -4,7 +4,7 @@ use std::convert::Infallible;
 
 use lumink_core::{
     Language, LanguageMetadata, Legend, Mode, SemanticFallback, SemanticToken, Style, SyntaxMode,
-    Theme, TokenStreams, TokenTypeId, VscodeSelector, VscodeSyntax, tokenize_with_syntax,
+    Theme, TokenStreams, TokenTypeId, VscodeSelector, VscodeSyntaxBuilder, tokenize_with_syntax,
 };
 use lumink_theme_compiler::ThemeSource;
 
@@ -133,11 +133,12 @@ impl Language for Variables {
         else {
             unreachable!()
         };
-        let mut syntax = VscodeSyntax::new();
-        syntax.push(
+        let mut builder = VscodeSyntaxBuilder::new();
+        builder.push_run(
             0..4,
             &["source.ts", "meta.group.ts", "variable.other.readwrite.ts"],
         );
+        let syntax = builder.finish(source).unwrap();
         Some(Ok(TokenStreams::Vscode { syntax, semantic }))
     }
 }
