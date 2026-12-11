@@ -163,11 +163,11 @@ impl Plan<'_> {
         // shared assembler. Equal envelopes retain CST/lexical registration order.
         self.layers
             .sort_by_key(|layer| (layer.range.start, Reverse(layer.range.end)));
-        let mut builder = VscodeSyntaxBuilder::new();
-        for layer in self.layers {
-            builder.push_layer(layer.range, layer.scopes);
-        }
-        builder.finish(self.source)
+        self.layers
+            .into_iter()
+            .map(|layer| (layer.range, layer.scopes))
+            .collect::<VscodeSyntaxBuilder>()
+            .finish(self.source)
     }
 }
 

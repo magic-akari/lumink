@@ -192,6 +192,44 @@ fn parser_boundary_events_settle_on_crlf_and_eof() {
 }
 
 #[test]
+fn collected_layers_keep_registration_order_and_accept_more_input() {
+    let layers = vec![
+        (0..5, &["root"][..]),
+        (3..3, &["empty"][..]),
+        (1..4, &[][..]),
+        (3..5, &["parent"][..]),
+    ];
+    let mut builder = layers.into_iter().collect::<VscodeSyntaxBuilder>();
+    builder.push_layer(3..5, &["child"]);
+    builder.push_layer(0..1, &["first"]);
+    builder.push_run(3..4, &["exact"]);
+    assert_runs(
+        &builder.finish("a\r\nbc").unwrap(),
+        &[
+            (0..1, &["root", "first"][..]),
+            (3..4, &["exact"][..]),
+            (4..5, &["root", "parent", "child"][..]),
+        ],
+    );
+}
+
+#[test]
+fn collected_layers_report_invalid_ranges_after_filtering() {
+    let builder = [
+        (0..0, &["empty"][..]),
+        (0..2, &["valid"][..]),
+        (0..1, &[][..]),
+        (1..2, &["inside a character"][..]),
+    ]
+    .into_iter()
+    .collect::<VscodeSyntaxBuilder>();
+    assert!(matches!(
+        builder.finish("é"),
+        Err(InvalidOutput::VscodeLayer(1))
+    ));
+}
+
+#[test]
 fn convenience_composition_checks_the_syntax_vocabulary() {
     let mut builder = VscodeSyntaxBuilder::new();
     builder.push_run(0..1, &["source.test"]);

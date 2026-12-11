@@ -12,6 +12,12 @@ struct Layer {
     scopes: LayerScopes,
 }
 
+impl Layer {
+    fn new(range: ByteRange, scopes: LayerScopes) -> Option<Self> {
+        (range.start != range.end && !scopes.is_empty()).then_some(Self { range, scopes })
+    }
+}
+
 // Even indices open a layer, odd indices close it. The dense schedule
 // uses these indices as links without allocating two records per layer.
 #[derive(Clone, Copy)]
@@ -270,6 +276,19 @@ pub struct VscodeSyntaxBuilder {
     exact: Option<Box<ExactRuns>>,
 }
 
+impl FromIterator<(ByteRange, LayerScopes)> for VscodeSyntaxBuilder {
+    fn from_iter<T: IntoIterator<Item = (ByteRange, LayerScopes)>>(layers: T) -> Self {
+        // An owned layer buffer can be filtered and collected in place.
+        Self {
+            layers: layers
+                .into_iter()
+                .filter_map(|(range, scopes)| Layer::new(range, scopes))
+                .collect(),
+            exact: None,
+        }
+    }
+}
+
 impl VscodeSyntaxBuilder {
     #[must_use]
     pub fn new() -> Self {
@@ -280,10 +299,9 @@ impl VscodeSyntaxBuilder {
     /// Reversed ranges are rejected by [`Self::finish`].
     #[inline]
     pub fn push_layer(&mut self, range: ByteRange, scopes: LayerScopes) {
-        if range.start == range.end || scopes.is_empty() {
-            return;
+        if let Some(layer) = Layer::new(range, scopes) {
+            self.layers.push(layer);
         }
-        self.layers.push(Layer { range, scopes });
     }
 
     /// Supply a complete stack that replaces all layers over this range.

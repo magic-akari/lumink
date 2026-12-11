@@ -117,12 +117,12 @@ pub(super) fn collect(source: &str, file: ast::SourceFile) -> Result<VscodeSynta
         closed_at: None,
     };
     projection.add(0..source.len() as u32, &["source.rust"]);
-    let layers = projection.project();
-    let mut builder = VscodeSyntaxBuilder::new();
-    for layer in layers {
-        builder.push_layer(layer.range, layer.scopes);
-    }
-    builder.finish(source)
+    projection
+        .project()
+        .into_iter()
+        .map(|layer| (layer.range, layer.scopes))
+        .collect::<VscodeSyntaxBuilder>()
+        .finish(source)
 }
 
 fn collect_tokens<'source>(source: &'source str, file: &ast::SourceFile) -> Vec<Token<'source>> {
