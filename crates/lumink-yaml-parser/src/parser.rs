@@ -10,9 +10,9 @@ use crate::{BlockBody, CollectionKind, CollectionStyle, Event, EventKind, EventS
 pub fn parse(source: &str, sink: &mut (impl EventSink + ?Sized)) {
     let mut parser = Parser {
         sink,
-        flow: Vec::new(),
+        flow: CollectionStack::new(),
         after_json_node: false,
-        block_collections: Vec::new(),
+        block_collections: CollectionStack::new(),
         pending_parent: None,
         block: None,
         plain: None,
@@ -133,11 +133,51 @@ struct QuotedScalar {
     key: bool,
 }
 
+// Keep the current collection next to the parser state. A flat document
+// needs no allocation, and only nested collections spill their parents.
+struct CollectionStack<T> {
+    current: Option<T>,
+    parents: Vec<T>,
+}
+
+impl<T> CollectionStack<T> {
+    fn new() -> Self {
+        Self {
+            current: None,
+            parents: Vec::new(),
+        }
+    }
+
+    fn is_empty(&self) -> bool {
+        self.current.is_none()
+    }
+
+    fn last(&self) -> Option<&T> {
+        self.current.as_ref()
+    }
+
+    fn last_mut(&mut self) -> Option<&mut T> {
+        self.current.as_mut()
+    }
+
+    fn push(&mut self, item: T) {
+        if let Some(parent) = self.current.replace(item) {
+            self.parents.push(parent);
+        }
+    }
+
+    fn pop(&mut self) -> Option<T> {
+        let item = self.current.take()?;
+        self.current = self.parents.pop();
+        Some(item)
+    }
+}
+
 struct Parser<'a, S: ?Sized> {
     sink: &'a mut S,
-    flow: Vec<Flow>,
+    flow: CollectionStack<Flow>,
     after_json_node: bool,
-    block_collections: Vec<(usize, CollectionKind)>,
+    block_collections: CollectionStack<(usize, CollectionKind)>,
     pending_parent: Option<usize>,
     block: Option<BlockScalar>,
     plain: Option<PlainScalar>,
