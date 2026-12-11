@@ -41,34 +41,28 @@ impl Writer<'_> {
     // Uncovered whitespace has no token; consume it before applying the next
     // parser event so ownership remains with the currently open scopes.
     fn gap(&mut self, end: usize) {
-        if end <= self.cursor {
-            return;
-        }
+        let mut cursor = self.cursor;
         let bytes = self.source.as_bytes();
-        while self.cursor < end {
-            let start = self.cursor;
+        while cursor < end {
+            let start = cursor;
+            cursor += 1;
             let event = match bytes[start] {
-                b'\r' | b'\n' => {
-                    self.cursor += 1;
-                    if bytes.get(start..start + 2) == Some(b"\r\n") && self.cursor < end {
-                        self.cursor += 1;
+                byte @ (b'\r' | b'\n') => {
+                    if byte == b'\r' && cursor < end && bytes[cursor] == b'\n' {
+                        cursor += 1;
                     }
                     SyntaxEvent::LineBreak
                 }
                 b' ' | b'\t' => {
-                    self.cursor += 1;
-                    while self.cursor < end && matches!(bytes[self.cursor], b' ' | b'\t') {
-                        self.cursor += 1;
+                    while cursor < end && matches!(bytes[cursor], b' ' | b'\t') {
+                        cursor += 1;
                     }
                     SyntaxEvent::Whitespace
                 }
-                _ => {
-                    self.cursor += 1;
-                    continue;
-                }
+                _ => continue,
             };
             self.structure
-                .visit(self.source, event, start, self.cursor, false);
+                .visit(self.source, event, start, cursor, false);
         }
     }
 
