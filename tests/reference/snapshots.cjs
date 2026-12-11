@@ -47,7 +47,7 @@ function help() {
     '  Set VSCODE_APP to the VS Code resources/app directory. For TOML or GraphQL,',
     '  set TOML_GRAMMAR or GRAPHQL_GRAMMAR to the pinned grammar file.',
     'zed: use --grammars DIR for a reusable grammar cache.',
-    '  Set ZED_PATH for Markdown. For PHP run tests/reference/php/prepare.py first.',
+    '  For PHP run tests/reference/php/prepare.py first.',
     'gopls: pass --go PATH and --server PATH.',
     'luals, rust-analyzer, tombi: pass --server PATH to the pinned producer.',
     'graphql-js: pass --package DIR for the unpacked GraphQL.js package.',
@@ -119,8 +119,6 @@ async function main([language, producer, ...args]) {
         const binary = name.startsWith('variants' + path.sep) ? published : current;
         await capture(binary, path.join(inputs, name), path.join(stage, name + '.json'));
       }
-    } else if (producer === 'zed' && language === 'markdown') {
-      cargo('capture-zed-markdown', 'zed-markdown', '--inputs', inputs, '--output', stage);
     } else if (producer === 'zed' && language === 'php') {
       run('python3', path.join(reference, 'php/capture.py'), '--output', stage,
         ...names(inputs, [''], language).map(name => path.join(inputs, name)));

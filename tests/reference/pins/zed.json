@@ -40,6 +40,36 @@
       "highlights": "languages/emmyluadoc/highlights.scm"
     }
   },
+  "markdown": {
+    "repo": "zed-industries/tree-sitter-markdown",
+    "revision": "c3570720f7f7bbad22fe96603f106276618e0cf5",
+    "src": "tree-sitter-markdown/src",
+    "queryRepo": "zed-industries/zed",
+    "queryRevision": "b61f33f8b6bf811e640a9e83fede2cf4640ba061",
+    "queries": {
+      "highlights": "crates/grammars/src/markdown/highlights.scm",
+      "injections": "crates/grammars/src/markdown/injections.scm"
+    },
+    "querySha256": {
+      "highlights": "3bdbc8cc2ae50b540d470ba016b2a17654e8503c49a114757a0ea41ae24d4dfb",
+      "injections": "47e598555c0c9bc7934826287408adba901fe6e79b9b45ffae125f9ab308f36c"
+    }
+  },
+  "markdown_inline": {
+    "repo": "zed-industries/tree-sitter-markdown",
+    "revision": "c3570720f7f7bbad22fe96603f106276618e0cf5",
+    "src": "tree-sitter-markdown-inline/src",
+    "queryRepo": "zed-industries/zed",
+    "queryRevision": "b61f33f8b6bf811e640a9e83fede2cf4640ba061",
+    "queries": {
+      "highlights": "crates/grammars/src/markdown-inline/highlights.scm",
+      "injections": "crates/grammars/src/markdown-inline/injections.scm"
+    },
+    "querySha256": {
+      "highlights": "573c2f6b25ecfc99caa9ef5af4f82f363165384d29d81e8809c24658c4a61737",
+      "injections": "afd942f4b8f69e944ee3110f2900d630e0c7e128d08fca8843d7c5934aff4bb0"
+    }
+  },
   "python": {
     "crate": "tree-sitter-python",
     "version": "0.25.0",

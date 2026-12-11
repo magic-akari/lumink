@@ -12,9 +12,12 @@ use streaming_iterator::StreamingIterator;
 use tree_sitter::{Language, Parser, Query, QueryCursor};
 use tree_sitter_loader::Loader;
 
+mod markdown;
+
 struct Grammar {
     language: Language,
     query: Query,
+    injections: Option<Query>,
     info: Value,
 }
 
@@ -28,16 +31,27 @@ fn capture_range_order(left: &Value, right: &Value) -> std::cmp::Ordering {
 fn load(root: &Path, name: &str, manifest: &Value) -> Result<Grammar> {
     let info = &manifest["languages"][name];
     let directory = root.join(name);
-    let highlights = "queries/highlights.scm";
-    if let Some(expected) = info["querySha256"].as_str()
-        && info["files"][highlights] != expected
-    {
-        return Err(format!("pinned highlights query checksum mismatch: {name}").into());
-    }
-    for (file, hash) in info["files"]
+    let file_hashes = info["files"]
         .as_object()
-        .ok_or("missing source hashes; run prepare-zed.cjs")?
-    {
+        .ok_or("missing source hashes; run prepare-zed.cjs")?;
+    let check_query_pin = |kind: &str, expected: &str| -> Result<()> {
+        let file = format!("queries/{kind}.scm");
+        if file_hashes.get(&file).and_then(Value::as_str) != Some(expected) {
+            return Err(format!("pinned {kind} query checksum mismatch: {name}").into());
+        }
+        Ok(())
+    };
+    match &info["querySha256"] {
+        Value::Null => {}
+        Value::String(expected) => check_query_pin("highlights", expected)?,
+        Value::Object(pins) => {
+            for (kind, expected) in pins {
+                check_query_pin(kind, expected.as_str().ok_or("invalid query checksum")?)?;
+            }
+        }
+        _ => return Err("invalid query checksum".into()),
+    }
+    for (file, hash) in file_hashes {
         if files::sha256(&fs::read(directory.join(file))?)
             != hash.as_str().ok_or("invalid source hash")?
         {
@@ -86,10 +100,20 @@ fn load(root: &Path, name: &str, manifest: &Value) -> Result<Grammar> {
         return Err(String::from_utf8_lossy(&result.stderr).into_owned().into());
     }
     let language = Loader::load_language(&binary, &format!("tree_sitter_{name}"))?;
-    let query = Query::new(&language, &fs::read_to_string(directory.join(highlights))?)?;
+    let read_query = |file: &str| -> Result<Query> {
+        let source = fs::read_to_string(directory.join(file))?;
+        Ok(Query::new(&language, &source)?)
+    };
+    let query = read_query("queries/highlights.scm")?;
+    let injections_path = "queries/injections.scm";
+    let injections = file_hashes
+        .contains_key(injections_path)
+        .then(|| read_query(injections_path))
+        .transpose()?;
     Ok(Grammar {
         language,
         query,
+        injections,
         info: info.clone(),
     })
 }
@@ -357,6 +381,7 @@ fn main() -> Result<()> {
         "go",
         "graphql",
         "lua",
+        "markdown",
         "python",
         "rust",
         "toml",
@@ -386,16 +411,12 @@ fn main() -> Result<()> {
         return Err("source manifest uses a different Tree-sitter runtime pin".into());
     }
     let grammar = load(&root, &name, &manifest)?;
+    if name == "markdown" {
+        let inline = load(&root, "markdown_inline", &manifest)?;
+        return markdown::write_snapshots(grammar, inline, &sources, &output);
+    }
     let doc = if name == "lua" {
         Some(load(&root, "emmyluadoc", &manifest)?)
-    } else {
-        None
-    };
-    let injection = if name == "lua" {
-        Some(Query::new(
-            &grammar.language,
-            &fs::read_to_string(root.join("lua/queries/injections.scm"))?,
-        )?)
     } else {
         None
     };
@@ -404,7 +425,7 @@ fn main() -> Result<()> {
             &manifest,
             &name,
             &grammar,
-            doc.as_ref().zip(injection.as_ref()),
+            doc.as_ref().zip(grammar.injections.as_ref()),
             &source,
             &output,
         )?;

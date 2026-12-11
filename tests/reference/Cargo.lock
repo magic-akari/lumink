@@ -201,7 +201,6 @@ dependencies = [
  "tempfile",
  "tree-sitter",
  "tree-sitter-loader",
- "tree-sitter-md",
 ]
 
 [[package]]
@@ -450,15 +449,6 @@ dependencies = [
  "tree-sitter",
  "tree-sitter-highlight",
  "tree-sitter-tags",
-]
-
-[[package]]
-name = "tree-sitter-md"
-version = "0.5.3"
-source = "git+https://github.com/zed-industries/tree-sitter-markdown?rev=c3570720f7f7bbad22fe96603f106276618e0cf5#c3570720f7f7bbad22fe96603f106276618e0cf5"
-dependencies = [
- "cc",
- "tree-sitter-language",
 ]
 
 [[package]]

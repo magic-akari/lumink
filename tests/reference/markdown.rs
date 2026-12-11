@@ -1,34 +1,16 @@
 //! Capture pinned Zed Markdown queries against the original fixture bytes.
 
 use std::{
-    env, fs,
+    fs,
     path::{Path, PathBuf},
 };
 
 use lumink_reference::files::{self, Result};
 use serde_json::{Value, json};
 use streaming_iterator::StreamingIterator;
-use tree_sitter::{Language, Node, Parser, Point, Query, QueryCursor};
+use tree_sitter::{Node, Parser, Point, Query, QueryCursor};
 
-const ZED_REVISION: &str = "b61f33f8b6bf811e640a9e83fede2cf4640ba061";
-const QUERIES: [(&str, &str); 4] = [
-    (
-        "markdown/highlights.scm",
-        "3bdbc8cc2ae50b540d470ba016b2a17654e8503c49a114757a0ea41ae24d4dfb",
-    ),
-    (
-        "markdown/injections.scm",
-        "47e598555c0c9bc7934826287408adba901fe6e79b9b45ffae125f9ab308f36c",
-    ),
-    (
-        "markdown-inline/highlights.scm",
-        "573c2f6b25ecfc99caa9ef5af4f82f363165384d29d81e8809c24658c4a61737",
-    ),
-    (
-        "markdown-inline/injections.scm",
-        "afd942f4b8f69e944ee3110f2900d630e0c7e128d08fca8843d7c5934aff4bb0",
-    ),
-];
+use crate::Grammar;
 
 #[derive(Debug)]
 struct Capture {
@@ -90,29 +72,22 @@ struct Collector {
 }
 
 impl Collector {
-    fn new(zed: &Path) -> Result<Self> {
-        let root = zed.join("crates/grammars/src");
-        let mut queries = Vec::new();
-        for (path, expected) in QUERIES {
-            let bytes = fs::read(root.join(path))?;
-            if files::sha256(&bytes) != expected {
-                return Err(format!("query checksum mismatch: {path}").into());
-            }
-            queries.push(String::from_utf8(bytes)?);
-        }
-        let block_language: Language = tree_sitter_md::LANGUAGE.into();
-        let inline_language: Language = tree_sitter_md::INLINE_LANGUAGE.into();
-        let mut block = Parser::new();
-        let mut inline = Parser::new();
-        block.set_language(&block_language)?;
-        inline.set_language(&inline_language)?;
+    fn new(block: Grammar, inline: Grammar) -> Result<Self> {
+        let mut block_parser = Parser::new();
+        let mut inline_parser = Parser::new();
+        block_parser.set_language(&block.language)?;
+        inline_parser.set_language(&inline.language)?;
         Ok(Self {
-            block,
-            inline,
-            block_highlights: Query::new(&block_language, &queries[0])?,
-            block_injections: Query::new(&block_language, &queries[1])?,
-            inline_highlights: Query::new(&inline_language, &queries[2])?,
-            inline_injections: Query::new(&inline_language, &queries[3])?,
+            block: block_parser,
+            inline: inline_parser,
+            block_highlights: block.query,
+            block_injections: block
+                .injections
+                .ok_or("missing Markdown block injections")?,
+            inline_highlights: inline.query,
+            inline_injections: inline
+                .injections
+                .ok_or("missing Markdown inline injections")?,
         })
     }
 
@@ -309,46 +284,22 @@ fn collect_injections(
     Ok(output)
 }
 
-fn run() -> Result<()> {
-    let tests = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../languages/markdown/tests");
-    let mut inputs = tests.join("inputs");
-    let mut output = tests.join("snapshots/zed");
-    let mut args = env::args().skip(1);
-    while let Some(flag) = args.next() {
-        let value = args.next().ok_or("expected directory after flag")?;
-        match flag.as_str() {
-            "--inputs" => inputs = value.into(),
-            "--output" => output = value.into(),
-            _ => return Err(format!("unknown option: {flag}").into()),
-        }
-    }
-    let zed =
-        PathBuf::from(env::var_os("ZED_PATH").ok_or_else(|| {
-            format!("set ZED_PATH to Zed {ZED_REVISION} with its Markdown queries")
-        })?);
-    let mut collector = Collector::new(&zed)?;
-    let mut paths: Vec<_> = fs::read_dir(inputs)?
-        .map(|entry| entry.map(|e| e.path()))
-        .collect::<std::io::Result<_>>()?;
-    paths.sort();
-    for path in paths
-        .iter()
-        .filter(|p| p.extension().is_some_and(|e| e == "md"))
-    {
+pub(super) fn write_snapshots(
+    block: Grammar,
+    inline: Grammar,
+    sources: &[PathBuf],
+    output: &Path,
+) -> Result<()> {
+    let mut collector = Collector::new(block, inline)?;
+    for path in sources {
         let name = path
             .file_name()
-            .unwrap()
-            .to_str()
+            .and_then(|file| file.to_str())
             .ok_or("invalid filename")?;
-        let record = collector.collect(name, &fs::read_to_string(path)?)?;
+        let mut record = collector.collect(name, &fs::read_to_string(path)?)?;
+        // Keep snapshot key order independent of serde_json feature unification.
+        record.sort_all_objects();
         files::write_json(&output.join(format!("{name}.json")), &record)?;
     }
     Ok(())
-}
-
-fn main() {
-    if let Err(error) = run() {
-        eprintln!("capture-zed-markdown: {error}");
-        std::process::exit(1);
-    }
 }
