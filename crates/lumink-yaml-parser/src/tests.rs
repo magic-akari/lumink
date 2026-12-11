@@ -181,3 +181,19 @@ fn plain_scalar_separators_can_cross_a_word_boundary() {
     assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "abcdefg:word", false)));
     assert!(syntax.contains(&(EventKind::Comment, "# note", false)));
 }
+
+#[test]
+fn scalar_boundaries_preserve_embedded_delimiters_and_escapes() {
+    use EventKind::Scalar;
+    use ScalarStyle::*;
+
+    let syntax =
+        events("[https://example.org/a#b, '1234567''ok', \"123456789abcdef\\\"ok\"] # tail\r\n");
+    assert!(syntax.contains(&(Scalar(Plain), "https://example.org/a#b", false)));
+    assert!(syntax.contains(&(Scalar(SingleQuoted), "'1234567''ok'", false)));
+    assert!(syntax.contains(&(Scalar(DoubleQuoted), "\"123456789abcdef\\\"ok\"", false)));
+    assert!(syntax.contains(&(EventKind::Comment, "# tail", false)));
+
+    let syntax = events("name: \"unfinished\\");
+    assert!(syntax.contains(&(Scalar(DoubleQuoted), "\"unfinished\\", false)));
+}

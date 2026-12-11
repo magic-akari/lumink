@@ -1,5 +1,8 @@
 use std::ops::ControlFlow;
 
+use memchr::{memchr, memchr2};
+use swc_next_simd::memchr::AsciiByteSet;
+
 use crate::{BlockBody, CollectionKind, CollectionStyle, Event, EventKind, EventSink, ScalarStyle};
 
 /// Send source-backed syntax events to a consumer without building a tree.
@@ -18,10 +21,7 @@ pub fn parse(source: &str, sink: &mut (impl EventSink + ?Sized)) {
     let bytes = source.as_bytes();
     let mut start = 0;
     while start < bytes.len() {
-        let end = bytes[start..]
-            .iter()
-            .position(|&b| matches!(b, b'\r' | b'\n'))
-            .map_or(bytes.len(), |n| start + n);
+        let end = memchr2(b'\r', b'\n', &bytes[start..]).map_or(bytes.len(), |n| start + n);
         let next = match &bytes[end..] {
             [b'\r', b'\n', ..] => end + 2,
             [_, ..] => end + 1,
@@ -757,10 +757,7 @@ fn property(line: &[u8], at: usize) -> Option<(EventKind, usize)> {
     };
     let mut end = at + 1;
     if kind == EventKind::Tag && line.get(end) == Some(&b'<') {
-        end = line[end + 1..]
-            .iter()
-            .position(|&b| b == b'>')
-            .map_or(line.len(), |len| end + 2 + len);
+        end = memchr(b'>', &line[end + 1..]).map_or(line.len(), |len| end + 2 + len);
     } else {
         while line
             .get(end)
@@ -805,17 +802,26 @@ fn flow_key_separator(line: &[u8], start: usize) -> Option<usize> {
         .then_some(at)
 }
 
-fn quoted_end(line: &[u8], mut at: usize, quote: u8) -> Option<usize> {
-    while let Some(&byte) = line.get(at) {
-        at += 1;
-        match (quote, byte) {
-            (b'"', b'\\') => at += 1,
-            (b'\'', b'\'') if line.get(at) == Some(&b'\'') => at += 1,
-            _ if byte == quote => return Some(at),
-            _ => {}
+fn quoted_end(line: &[u8], start: usize, quote: u8) -> Option<usize> {
+    // Advance the suffix past each escape. Only the closing quote needs
+    // an offset in the original line.
+    let mut rest = &line[start..];
+    if quote == b'"' {
+        loop {
+            let pos = memchr2(b'"', b'\\', rest)?;
+            if rest[pos] == b'"' {
+                return Some(line.len() - rest.len() + pos + 1);
+            }
+            rest = rest.get(pos + 2..)?;
         }
     }
-    None
+    loop {
+        let pos = memchr(b'\'', rest)? + 1;
+        if rest.get(pos) != Some(&b'\'') {
+            return Some(line.len() - rest.len() + pos);
+        }
+        rest = &rest[pos + 1..];
+    }
 }
 
 fn skip_space(line: &[u8], mut at: usize) -> usize {
@@ -838,8 +844,10 @@ fn has_indicator(line: &[u8], at: usize, indicator: &[u8]) -> bool {
         .is_some_and(|rest| rest.first().is_none_or(u8::is_ascii_whitespace))
 }
 
+const FLOW_DELIMITERS: &[u8] = b",[]{}";
+
 fn flow_delimiter(b: u8) -> bool {
-    matches!(b, b',' | b'[' | b']' | b'{' | b'}')
+    FLOW_DELIMITERS.contains(&b)
 }
 
 fn separated(line: &[u8], at: usize, flow: bool) -> bool {
@@ -851,51 +859,27 @@ fn mapping_separator(line: &[u8], at: usize, flow: bool) -> bool {
     line.get(at) == Some(&b':') && separated(line, at + 1, flow)
 }
 
-// Whole-word equality check: false positives only send a chunk through
-// the bytewise path, which still owns all separator rules.
-#[inline]
-fn has_byte(word: u64, byte: u8) -> bool {
-    const LOW: u64 = 0x0101_0101_0101_0101;
-    const HIGH: u64 = 0x8080_8080_8080_8080;
-    let x = word ^ (LOW * u64::from(byte));
-    x.wrapping_sub(LOW) & !x & HIGH != 0
-}
-
 fn plain_end(line: &[u8], start: usize, flow: bool) -> ScalarLine {
-    let mut stop = start;
-    while stop < line.len() {
-        let end = if let Some(bytes) = line[stop..].first_chunk::<8>() {
-            let word = u64::from_ne_bytes(*bytes);
-            if !has_byte(word, b':')
-                && !has_byte(word, b'#')
-                && (!flow
-                    || !(has_byte(word, b',')
-                        || has_byte(word, b'[')
-                        || has_byte(word, b']')
-                        || has_byte(word, b'{')
-                        || has_byte(word, b'}')))
-            {
-                stop += 8;
-                continue;
-            }
-            stop + 8
+    const FLOW_STOPS: AsciiByteSet = AsciiByteSet::new(FLOW_DELIMITERS).with_bytes(b":#");
+    let mut at = start;
+    let stop = loop {
+        let rest = &line[at..];
+        let candidate = if flow {
+            FLOW_STOPS.find(rest)
         } else {
-            line.len()
+            memchr2(b':', b'#', rest)
         };
-        // Look at neighbors in the full line, not just this chunk.
-        for &c in &line[stop..end] {
-            if (c == b':' && mapping_separator(line, stop, flow))
-                || (flow && flow_delimiter(c))
-                || (c == b'#' && (stop == start || line[stop - 1].is_ascii_whitespace()))
-            {
-                break;
-            }
-            stop += 1;
+        let Some(offset) = candidate else {
+            break line.len();
+        };
+        at += offset;
+        // A colon or hash inside a scalar may be part of its spelling.
+        match line[at] {
+            b':' if !separated(line, at + 1, flow) => at += 1,
+            b'#' if at > start && !line[at - 1].is_ascii_whitespace() => at += 1,
+            _ => break at,
         }
-        if stop != end {
-            break;
-        }
-    }
+    };
     ScalarLine {
         end: trimmed_end(line, start, stop),
         stop,

@@ -9,5 +9,9 @@ repository.workspace = true
 description = "A lightweight, SAX-style, event-driven YAML parser."
 include = ["src/**", "LICENSE-MIT", "LICENSE-APACHE"]
 
+[dependencies]
+memchr = "2"
+swc_next_simd = { version = "=0.10.0", features = ["memchr"] }
+
 [lints]
 workspace = true
