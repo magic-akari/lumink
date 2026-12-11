@@ -3,7 +3,9 @@ use std::ops::ControlFlow;
 use memchr::{memchr, memchr2};
 use swc_next_simd::memchr::AsciiByteSet;
 
-use crate::{BlockBody, CollectionKind, CollectionStyle, Event, EventKind, EventSink, ScalarStyle};
+use crate::{
+    BlockBody, CollectionKind, CollectionStyle, Event, EventKind, EventSink, Scalar, ScalarStyle,
+};
 
 /// Send source-backed syntax events to a consumer without building a tree.
 /// This call finishes pending scalars and closes open collections at EOF.
@@ -32,9 +34,7 @@ pub fn parse(source: &str, sink: &mut (impl EventSink + ?Sized)) {
     }
     parser.finish_block();
     parser.finish_plain();
-    if let Some(quote) = parser.quote.take() {
-        parser.finish_quote(&quote, start, quote.key);
-    }
+    parser.finish_quote(start);
     parser.close_document(start);
 }
 
@@ -102,6 +102,7 @@ impl BlockScalar {
 
 // Delay one plain scalar until the following line establishes its end.
 struct PlainScalar {
+    multiline: bool,
     continuation: Continuation,
     start: usize,
     end: usize,
@@ -122,12 +123,32 @@ struct ScalarLine {
     stop: usize,
 }
 
+// Keep plain probes small. Scans that can encounter quotes also record
+// the style and escapes so callers never need to inspect the opener again.
+struct ScannedScalar {
+    line: ScalarLine,
+    style: ScalarStyle,
+    has_escapes: bool,
+}
+
+impl ScannedScalar {
+    fn plain(line: ScalarLine) -> Self {
+        Self {
+            line,
+            style: ScalarStyle::Plain,
+            has_escapes: false,
+        }
+    }
+}
+
 struct PlainProbe {
     start: usize,
     line: ScalarLine,
 }
 
 struct QuotedScalar {
+    has_escapes: bool,
+    first_line_end: usize,
     start: usize,
     mark: u8,
     key: bool,
@@ -259,15 +280,23 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         self.event(EventKind::BlockBody(body), block.start, block.end, false);
     }
 
-    fn finish_quote(&mut self, quote: &QuotedScalar, end: usize, key: bool) {
+    fn finish_quote(&mut self, end: usize) {
+        let Some(quote) = self.quote.take() else {
+            return;
+        };
         self.event(
-            EventKind::Scalar(scalar_style(quote.mark)),
+            EventKind::Scalar(Scalar {
+                style: scalar_style(quote.mark),
+                multiline: end > quote.first_line_end,
+                has_escapes: quote.has_escapes,
+            }),
             quote.start,
             end,
-            key,
+            quote.key,
         );
     }
 
+    #[inline]
     fn scalar_line(
         &mut self,
         line: &[u8],
@@ -275,18 +304,26 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         start: usize,
         flow: bool,
         key: bool,
-    ) -> Option<ScalarLine> {
+    ) -> Option<ScannedScalar> {
         let mark = line[start];
-        if !matches!(mark, b'\'' | b'"') {
-            return Some(plain_end(line, start, flow));
+        let style = scalar_style(mark);
+        if style == ScalarStyle::Plain {
+            return Some(ScannedScalar::plain(plain_end(line, start, flow)));
         }
-        match quoted_end(line, start + 1, mark) {
-            Some(end) => Some(ScalarLine {
-                end,
-                stop: skip_space(line, end),
+        let mut has_escapes = false;
+        match quoted_end(line, start + 1, mark, &mut has_escapes) {
+            Some(end) => Some(ScannedScalar {
+                line: ScalarLine {
+                    end,
+                    stop: skip_space(line, end),
+                },
+                style,
+                has_escapes,
             }),
             None => {
                 self.quote = Some(QuotedScalar {
+                    has_escapes,
+                    first_line_end: offset + line.len(),
                     start: offset + start,
                     mark,
                     key,
@@ -299,7 +336,11 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
     fn finish_plain(&mut self) {
         if let Some(plain) = self.plain.take() {
             self.event(
-                EventKind::Scalar(ScalarStyle::Plain),
+                EventKind::Scalar(Scalar {
+                    style: ScalarStyle::Plain,
+                    multiline: plain.multiline,
+                    has_escapes: false,
+                }),
                 plain.start,
                 plain.end,
                 plain.key,
@@ -328,6 +369,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
             // Flow delimiters end the node regardless of indentation.
             let scalar = plain_end(line, at, true);
             if scalar.end > at {
+                plain.multiline = true;
                 plain.end = offset + scalar.end;
             }
             if scalar.stop == line.len() {
@@ -357,6 +399,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                 line: scalar,
             }));
         }
+        plain.multiline = true;
         plain.end = offset + scalar.end;
         if scalar.stop < line.len() {
             self.finish_plain();
@@ -379,32 +422,28 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
 
         if document_marker {
             self.finish_plain();
+            self.finish_quote(offset);
         }
         let ControlFlow::Continue(probe) = self.continue_plain(line, offset, indent, at) else {
             return;
         };
 
-        if let Some(quote) = self.quote.take() {
-            if document_marker {
-                self.finish_quote(&quote, offset, quote.key);
-            } else if let Some(end) = quoted_end(line, 0, quote.mark) {
-                let next = skip_space(line, end);
-                let key = self
-                    .flow
-                    .last()
-                    .map_or(quote.key, |flow| flow.is_key(line.get(next) == Some(&b':')));
-                self.finish_quote(&quote, offset + end, key);
-                if self.flow.is_empty() {
-                    self.comment(line, offset, next);
-                } else {
-                    self.after_json_node = true;
-                    self.flow_entries(line, offset, next, false);
-                }
+        if let Some(quote) = &mut self.quote {
+            let Some(end) = quoted_end(line, 0, quote.mark, &mut quote.has_escapes) else {
                 return;
-            } else {
-                self.quote = Some(quote);
-                return;
+            };
+            let next = skip_space(line, end);
+            if let Some(flow) = self.flow.last() {
+                quote.key = flow.is_key(line.get(next) == Some(&b':'));
             }
+            self.finish_quote(offset + end);
+            if self.flow.is_empty() {
+                self.comment(line, offset, next);
+            } else {
+                self.after_json_node = true;
+                self.flow_entries(line, offset, next, false);
+            }
+            return;
         }
 
         // A top-level marker is also a recovery boundary for an unclosed flow.
@@ -506,13 +545,13 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
             None | Some(b'[' | b'{' | b'|' | b'>' | b'#') => None,
             Some(mark) => match probe {
                 Some(probe) if probe.start == at && !matches!(mark, b'\'' | b'"') => {
-                    Some(probe.line)
+                    Some(ScannedScalar::plain(probe.line))
                 }
                 _ => self.scalar_line(line, offset, at, false, explicit_key),
             },
         };
         let separator = match &scalar {
-            Some(s) => mapping_separator(line, s.stop, false).then_some(s.stop),
+            Some(s) => mapping_separator(line, s.line.stop, false).then_some(s.line.stop),
             None => flow_key_separator(line, at),
         };
         if separator.is_some() {
@@ -529,7 +568,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
 
         if let Some(separator) = separator {
             if let Some(scalar) = scalar {
-                self.scalar(line, offset, at, scalar.end, true);
+                self.scalar(offset, at, scalar, true);
             } else {
                 self.flow_entries(line, offset, at, true);
             }
@@ -607,15 +646,17 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         line: &[u8],
         offset: usize,
         at: usize,
-        ScalarLine {
-            end,
-            stop: trailing,
-        }: ScalarLine,
+        scalar: ScannedScalar,
         min_indent: usize,
         key: bool,
     ) {
-        if at < end && trailing == line.len() && !matches!(line[at], b'\'' | b'"') {
+        let ScalarLine {
+            end,
+            stop: trailing,
+        } = scalar.line;
+        if at < end && trailing == line.len() && scalar.style == ScalarStyle::Plain {
             self.plain = Some(PlainScalar {
+                multiline: false,
                 continuation: Continuation::Block {
                     min_indent,
                     sequence_value: min_indent
@@ -627,7 +668,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                 key,
             });
         } else {
-            self.scalar(line, offset, at, end, key);
+            self.scalar(offset, at, scalar, key);
             self.comment(line, offset, trailing);
         }
     }
@@ -724,17 +765,16 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                 }
                 _ => {
                     let key = self.flow.last().is_some_and(|flow| flow.is_key(false));
-                    let Some(ScalarLine { end, stop: colon }) =
-                        self.scalar_line(line, offset, at, true, key)
-                    else {
+                    let Some(scalar) = self.scalar_line(line, offset, at, true, key) else {
                         return;
                     };
+                    let ScalarLine { end, stop: colon } = scalar.line;
                     if end == at {
                         after_json = false;
                         at += 1;
                         continue;
                     }
-                    let quoted = matches!(b, b'\'' | b'"');
+                    let quoted = scalar.style != ScalarStyle::Plain;
                     // Flow sequences can contain implicit mapping pairs, too.
                     let key = key
                         || (matches!(self.flow.last(), Some(Flow::Sequence))
@@ -742,6 +782,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                             && (quoted || separated(line, colon + 1, true)));
                     if !quoted && colon == line.len() {
                         self.plain = Some(PlainScalar {
+                            multiline: false,
                             continuation: Continuation::Flow,
                             start: offset + at,
                             end: offset + end,
@@ -749,7 +790,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                         });
                         return;
                     }
-                    self.scalar(line, offset, at, end, key);
+                    self.scalar(offset, at, scalar, key);
                     at = colon;
                     quoted
                 }
@@ -773,10 +814,15 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         }
     }
 
-    fn scalar(&mut self, line: &[u8], offset: usize, start: usize, end: usize, key: bool) {
+    fn scalar(&mut self, offset: usize, start: usize, scalar: ScannedScalar, key: bool) {
+        let end = scalar.line.end;
         if start < end {
             self.event(
-                EventKind::Scalar(scalar_style(line[start])),
+                EventKind::Scalar(Scalar {
+                    style: scalar.style,
+                    multiline: false,
+                    has_escapes: scalar.has_escapes,
+                }),
                 offset + start,
                 offset + end,
                 key,
@@ -839,7 +885,8 @@ fn flow_key_separator(line: &[u8], start: usize) -> Option<usize> {
             b']' | b'}' => return None,
             b'#' if previous.is_ascii_whitespace() || b"[{,".contains(&previous) => return None,
             b'\'' | b'"' if b"[{,:? \t".contains(&previous) => {
-                at = quoted_end(line, at, byte)?;
+                let mut ignored = false;
+                at = quoted_end(line, at, byte, &mut ignored)?;
             }
             _ => {}
         }
@@ -851,7 +898,7 @@ fn flow_key_separator(line: &[u8], start: usize) -> Option<usize> {
         .then_some(at)
 }
 
-fn quoted_end(line: &[u8], start: usize, quote: u8) -> Option<usize> {
+fn quoted_end(line: &[u8], start: usize, quote: u8, has_escapes: &mut bool) -> Option<usize> {
     // Advance the suffix past each escape. Only the closing quote needs
     // an offset in the original line.
     let mut rest = &line[start..];
@@ -861,6 +908,7 @@ fn quoted_end(line: &[u8], start: usize, quote: u8) -> Option<usize> {
             if rest[pos] == b'"' {
                 return Some(line.len() - rest.len() + pos + 1);
             }
+            *has_escapes = true;
             rest = rest.get(pos + 2..)?;
         }
     }
@@ -869,6 +917,7 @@ fn quoted_end(line: &[u8], start: usize, quote: u8) -> Option<usize> {
         if rest.get(pos) != Some(&b'\'') {
             return Some(line.len() - rest.len() + pos);
         }
+        *has_escapes = true;
         rest = &rest[pos + 1..];
     }
 }

@@ -77,7 +77,7 @@ pub enum EventKind {
     MappingValue,
     /// A comma inside a flow collection.
     FlowEntry,
-    Scalar(ScalarStyle),
+    Scalar(Scalar),
     /// The `|` or `>` indicator and any indentation or chomping modifiers.
     BlockHeader,
     /// Raw content, including indentation and original line endings.
@@ -98,6 +98,17 @@ pub enum CollectionKind {
 pub enum CollectionStyle {
     Block,
     Flow,
+}
+
+/// An inline scalar, including its original quoting style.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Scalar {
+    pub style: ScalarStyle,
+    /// The source range contains a physical CR or LF, including during recovery.
+    pub multiline: bool,
+    /// The spelling contains a doubled single quote or a double-quoted
+    /// backslash. The following escape may be invalid or incomplete.
+    pub has_escapes: bool,
 }
 
 /// Inline scalar syntax. A scalar can continue across physical lines.

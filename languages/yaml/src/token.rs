@@ -102,8 +102,8 @@ pub(crate) fn classify(source: &str, event: &Event) -> Option<Kind> {
         EventKind::Alias => Kind::Alias,
         EventKind::BlockHeader => Kind::BlockHeader,
         EventKind::BlockBody(_) => Kind::BlockString,
-        EventKind::Scalar(style) => {
-            let kind = match style {
+        EventKind::Scalar(scalar) => {
+            let kind = match scalar.style {
                 ScalarStyle::Plain => plain_scalar(&source[event.range.clone()]),
                 ScalarStyle::SingleQuoted | ScalarStyle::DoubleQuoted => Kind::String,
             };

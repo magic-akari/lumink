@@ -1,5 +1,13 @@
 use super::*;
 
+fn scalar(style: ScalarStyle) -> EventKind {
+    EventKind::Scalar(Scalar {
+        style,
+        multiline: false,
+        has_escapes: false,
+    })
+}
+
 fn events(source: &str) -> Vec<(EventKind, &str, bool)> {
     let mut out = Vec::new();
     let mut cursor = 0;
@@ -42,7 +50,7 @@ fn nested_collections_emit_boundaries_and_scalar_roles_in_source_order() {
                 "",
                 false
             ),
-            (Scalar(ScalarStyle::Plain), "名称", true),
+            (scalar(ScalarStyle::Plain), "名称", true),
             (MappingValue, ":", false),
             (
                 CollectionStart {
@@ -52,9 +60,9 @@ fn nested_collections_emit_boundaries_and_scalar_roles_in_source_order() {
                 "[",
                 false
             ),
-            (Scalar(ScalarStyle::SingleQuoted), "'tea'", false),
+            (scalar(ScalarStyle::SingleQuoted), "'tea'", false),
             (FlowEntry, ",", false),
-            (Scalar(ScalarStyle::DoubleQuoted), "\"珈琲\"", false),
+            (scalar(ScalarStyle::DoubleQuoted), "\"珈琲\"", false),
             (CollectionEnd, "]", false),
             (Comment, "# menu", false),
             (CollectionEnd, "", false),
@@ -98,8 +106,23 @@ fn flow_continuations_and_nested_quoted_delimiters_keep_their_roles() {
     );
     assert_eq!(
         syntax[syntax.len() - 2],
-        (EventKind::Scalar(ScalarStyle::Plain), "value", false)
+        (scalar(ScalarStyle::Plain), "value", false)
     );
+}
+
+#[test]
+fn multiline_flow_keys_keep_escapes_from_intermediate_lines() {
+    let syntax = events("[\"first\n  second\\n\n  third\":value]");
+    assert!(syntax.contains(&(
+        EventKind::Scalar(Scalar {
+            style: ScalarStyle::DoubleQuoted,
+            multiline: true,
+            has_escapes: true,
+        }),
+        "\"first\n  second\\n\n  third\"",
+        true,
+    )));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "value", false)));
 }
 
 #[test]
@@ -141,7 +164,7 @@ fn block_body_indent_is_relative_to_the_owner_across_property_lines() {
         "   body\n",
         false
     )));
-    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "sibling", true)));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "sibling", true)));
 }
 
 #[test]
@@ -155,7 +178,11 @@ fn document_markers_close_unfinished_quotes_and_collections() {
         syntax[at - 3..at],
         [
             (
-                EventKind::Scalar(ScalarStyle::DoubleQuoted),
+                EventKind::Scalar(crate::Scalar {
+                    style: ScalarStyle::DoubleQuoted,
+                    multiline: true,
+                    has_escapes: false,
+                }),
                 "\"unfinished\n",
                 false
             ),
@@ -182,8 +209,8 @@ fn collection_keys_keep_their_role_without_marking_sequence_items_as_keys() {
                 )),
             "{source}"
         );
-        assert!(syntax.contains(&(Scalar(ScalarStyle::Plain), "a", false)));
-        assert!(syntax.contains(&(Scalar(ScalarStyle::Plain), "b", false)));
+        assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "a", false)));
+        assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "b", false)));
     }
     assert!(events("{*name : one}").contains(&(Alias, "*name", true)));
 }
@@ -195,32 +222,53 @@ fn mixed_line_endings_preserve_block_boundaries_and_original_bytes() {
     assert!(syntax.iter().any(|(kind, text, _)| {
         matches!(kind, EventKind::BlockBody(_)) && *text == "  one\r\n  二\n"
     }));
-    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "b", true)));
-    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "42", false)));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "b", true)));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "42", false)));
 }
 
 #[test]
 fn plain_scalar_separators_can_cross_a_word_boundary() {
     let syntax = events("abcdefg: abcdefg:word # note\n");
-    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "abcdefg", true)));
-    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "abcdefg:word", false)));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "abcdefg", true)));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "abcdefg:word", false)));
     assert!(syntax.contains(&(EventKind::Comment, "# note", false)));
 }
 
 #[test]
 fn scalar_boundaries_preserve_embedded_delimiters_and_escapes() {
-    use EventKind::Scalar;
-    use ScalarStyle::*;
-
     let syntax =
         events("[https://example.org/a#b, '1234567''ok', \"123456789abcdef\\\"ok\"] # tail\r\n");
-    assert!(syntax.contains(&(Scalar(Plain), "https://example.org/a#b", false)));
-    assert!(syntax.contains(&(Scalar(SingleQuoted), "'1234567''ok'", false)));
-    assert!(syntax.contains(&(Scalar(DoubleQuoted), "\"123456789abcdef\\\"ok\"", false)));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "https://example.org/a#b", false)));
+    assert!(syntax.contains(&(
+        EventKind::Scalar(crate::Scalar {
+            style: ScalarStyle::SingleQuoted,
+            multiline: false,
+            has_escapes: true,
+        }),
+        "'1234567''ok'",
+        false
+    )));
+    assert!(syntax.contains(&(
+        EventKind::Scalar(crate::Scalar {
+            style: ScalarStyle::DoubleQuoted,
+            multiline: false,
+            has_escapes: true,
+        }),
+        "\"123456789abcdef\\\"ok\"",
+        false
+    )));
     assert!(syntax.contains(&(EventKind::Comment, "# tail", false)));
 
     let syntax = events("name: \"unfinished\\");
-    assert!(syntax.contains(&(Scalar(DoubleQuoted), "\"unfinished\\", false)));
+    assert!(syntax.contains(&(
+        EventKind::Scalar(crate::Scalar {
+            style: ScalarStyle::DoubleQuoted,
+            multiline: false,
+            has_escapes: true,
+        }),
+        "\"unfinished\\",
+        false
+    )));
 }
 
 #[test]
@@ -234,7 +282,46 @@ fn block_indentation_stops_before_tabs_and_multibyte_text() {
         "                \tfirst\n                二\n",
         false
     )));
-    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "end", true)));
+    assert!(syntax.contains(&(scalar(ScalarStyle::Plain), "end", true)));
+}
+
+#[test]
+fn multiline_tracks_physical_breaks_in_the_emitted_range() {
+    for source in [
+        "x: a\n\nnext: b\n",
+        "x: a\r\n  b\n",
+        "[alpha\n , beta\n gamma]",
+        "x: \"escaped\\n\"",
+        "x: \"open",
+        "x: \"open\r\n---\n",
+        "x: 'a\rb'",
+    ] {
+        for (kind, text, _) in events(source) {
+            if let EventKind::Scalar(scalar) = kind {
+                assert_eq!(scalar.multiline, text.contains(['\r', '\n']), "{text:?}");
+            }
+        }
+    }
+}
+
+#[test]
+fn escape_markers_survive_continuations_and_incomplete_quotes() {
+    for (source, expected) in [
+        ("no\\escape", false),
+        ("'a\\b'", false),
+        ("'it''s'", true),
+        ("'a\r\n b''c'", true),
+        ("\"abc\"", false),
+        ("\"a\\q\"", true),
+        ("\"a\\\r\n b\"", true),
+        ("\"a\n b\\n\"", true),
+        ("\"open\\", true),
+    ] {
+        let [(EventKind::Scalar(scalar), _, _)] = events(source)[..] else {
+            panic!("expected a single scalar in {source:?}");
+        };
+        assert_eq!(scalar.has_escapes, expected, "{source:?}");
+    }
 }
 
 #[test]
