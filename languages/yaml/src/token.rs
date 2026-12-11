@@ -42,6 +42,12 @@ pub(crate) fn plain_scalar(text: &str) -> Kind {
 }
 
 fn is_number(text: &str) -> bool {
+    if !matches!(
+        text.as_bytes().first(),
+        Some(b'+' | b'-' | b'.' | b'0'..=b'9')
+    ) {
+        return false;
+    }
     let unsigned = text.strip_prefix(['+', '-']).unwrap_or(text);
     if matches!(unsigned, ".inf" | ".Inf" | ".INF") {
         return true;
@@ -185,4 +191,21 @@ pub(crate) fn skip_trivia(source: &[u8], mut pos: usize) -> usize {
         }
     }
     pos
+}
+
+#[cfg(test)]
+mod scalar_tests {
+    use super::{Kind, plain_scalar};
+
+    #[test]
+    fn numerical_prefixes_preserve_yaml_literals() {
+        for text in ["0", "0o77", "0xA", "-.5", "+.INF", ".NaN", "2e-3", "+7"] {
+            assert_eq!(plain_scalar(text), Kind::Number, "{text}");
+        }
+        for text in [
+            "", "name", "é", "１", ".", "-", "+", "1e", "0o8", "0x", "v1",
+        ] {
+            assert_eq!(plain_scalar(text), Kind::String, "{text}");
+        }
+    }
 }
