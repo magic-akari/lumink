@@ -163,7 +163,10 @@ pub(crate) fn quote_escapes(
             b'u' => (4, &["constant.character.escape.unicode.16-bit.yaml"]),
             b'U' => (8, &["constant.character.escape.unicode.32-bit.yaml"]),
             b'0' | b'a' | b'b' | b't' | b'\t' | b'n' | b'v' | b'f' | b'r' | b'e' | b' ' | b'"'
-            | b'/' | b'\\' | b'N' | b'_' | b'L' | b'P' => (0, &["constant.character.escape.yaml"]),
+            | b'/' | b'\\' | b'N' | b'_' | b'L' | b'P' => {
+                emit(start, at, &["constant.character.escape.yaml"]);
+                continue;
+            }
             _ => continue,
         };
         if bytes
@@ -195,7 +198,7 @@ pub(crate) fn skip_trivia(source: &[u8], mut pos: usize) -> usize {
 
 #[cfg(test)]
 mod scalar_tests {
-    use super::{Kind, plain_scalar};
+    use super::{Kind, plain_scalar, quote_escapes};
 
     #[test]
     fn numerical_prefixes_preserve_yaml_literals() {
@@ -207,5 +210,24 @@ mod scalar_tests {
         ] {
             assert_eq!(plain_scalar(text), Kind::String, "{text}");
         }
+    }
+
+    #[test]
+    fn ordinary_and_unicode_escapes_have_distinct_widths() {
+        let source = "\"\\n\\x2A\\u1234\\U0001F375\\t\\xQQ\\\r\n\\\"\"";
+        let mut spans = Vec::new();
+        quote_escapes(source, |start, end, _| spans.push(&source[start..end]));
+        assert_eq!(
+            spans,
+            [
+                "\\n",
+                "\\x2A",
+                "\\u1234",
+                "\\U0001F375",
+                "\\t",
+                "\\",
+                "\\\""
+            ]
+        );
     }
 }

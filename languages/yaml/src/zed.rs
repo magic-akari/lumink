@@ -1,6 +1,6 @@
 //! Ordered captures for the Zed YAML highlight query.
 use crate::{
-    parser::{self, Event},
+    parser::{self, Event, EventKind},
     token::{Kind, classify, quote_escapes, skip_trivia},
 };
 use lumink_core::{Capture, CaptureId};
@@ -122,7 +122,9 @@ pub(super) fn project(source: &str) -> Vec<Capture> {
         }
         let base = range.start;
         push(id, range);
-        if matches!(kind, Kind::Key | Kind::String) {
+        if let EventKind::Scalar(scalar) = event.kind
+            && scalar.has_escapes
+        {
             quote_escapes(token, |start, end, _| {
                 push(ESCAPE, base + start as u32..base + end as u32)
             });

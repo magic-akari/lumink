@@ -81,6 +81,7 @@ pub(super) struct Structure {
 impl Structure {
     pub(super) fn context(&self) -> Context {
         Context {
+            has_escapes: false,
             multiline: false,
             reserved_word: self.reserved_word,
             flow: self.frames.last().is_some_and(|frame| frame.flow),

@@ -12,6 +12,7 @@ mod tag;
 
 #[derive(Clone, Copy, Default)]
 struct Context {
+    has_escapes: bool,
     multiline: bool,
     flow: bool,
     mapping: bool,
@@ -115,6 +116,7 @@ impl EventSink for Writer<'_> {
             let mut context = before.unwrap_or_else(|| self.structure.context());
             if let EventKind::Scalar(scalar) = event.kind {
                 context.multiline = scalar.multiline;
+                context.has_escapes = scalar.has_escapes;
             }
             self.facts.push((kind, start, end, context));
         }

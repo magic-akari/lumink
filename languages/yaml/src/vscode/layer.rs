@@ -263,9 +263,11 @@ pub(super) fn write(
         if kind == Kind::String && ctx.multiline {
             scalar_lines(token, range.start, false, ctx.version, &mut push_layer);
         }
-        quote_escapes(token, |start, end, scope| {
-            push_layer(range.start + start as u32..range.start + end as u32, scope);
-        });
+        if ctx.has_escapes {
+            quote_escapes(token, |start, end, scope| {
+                push_layer(range.start + start as u32..range.start + end as u32, scope);
+            });
+        }
         if token.len() > 1 && token.as_bytes().first() == token.as_bytes().last() {
             push_layer(
                 range.end - 1..range.end,
