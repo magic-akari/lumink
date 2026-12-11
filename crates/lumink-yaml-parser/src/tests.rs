@@ -103,6 +103,31 @@ fn flow_continuations_and_nested_quoted_delimiters_keep_their_roles() {
 }
 
 #[test]
+fn comments_preserve_adjacent_flow_values_but_commas_reset_them() {
+    let syntax = events("['key' # gap\r\n :value, [a] # gap\n :other, 'x', :plain, plain:word]");
+    let tokens = syntax
+        .into_iter()
+        .filter_map(|(kind, text, _)| {
+            matches!(kind, EventKind::Scalar(_) | EventKind::MappingValue).then_some(text)
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        tokens,
+        [
+            "'key'",
+            ":",
+            "value",
+            "a",
+            ":",
+            "other",
+            "'x'",
+            ":plain",
+            "plain:word"
+        ]
+    );
+}
+
+#[test]
 fn block_body_indent_is_relative_to_the_owner_across_property_lines() {
     let source = "outer:\n  nested:\n     !tag\n# note\n    >1\n   body\n  sibling: ok\n";
     let syntax = events(source);

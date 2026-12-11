@@ -651,14 +651,14 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
     }
 
     fn flow_entries(&mut self, line: &[u8], offset: usize, mut at: usize, key: bool) {
+        // Only a quoted scalar or closing delimiter can precede an adjacent
+        // colon. Comments and whitespace preserve that role across lines.
+        let mut after_json = std::mem::take(&mut self.after_json_node);
         while let Some(b) = line.get(at).copied() {
-            // Only JSON-style keys permit an adjacent value. Whitespace
-            // and comments can separate the key and colon across lines.
-            let after_json =
-                !matches!(b, b' ' | b'\t' | b'#') && std::mem::take(&mut self.after_json_node);
-            match b {
+            after_json = match b {
                 b' ' | b'\t' => {
                     at += 1;
+                    continue;
                 }
                 b'#' => {
                     self.comment(line, offset, at);
@@ -684,6 +684,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                         Flow::MappingKey
                     });
                     at += 1;
+                    false
                 }
                 b']' | b'}' => {
                     // Recover from mismatched closers by closing one level.
@@ -694,12 +695,12 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                         false,
                     );
                     self.flow.pop();
-                    self.after_json_node = !self.flow.is_empty();
                     at += 1;
                     if self.flow.is_empty() {
                         self.comment(line, offset, skip_space(line, at));
-                        break;
+                        return;
                     }
+                    true
                 }
                 b',' | b':' | b'?'
                     if b == b',' || (b == b':' && after_json) || separated(line, at + 1, true) =>
@@ -714,10 +715,12 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                         context.indicator(b);
                     }
                     at += 1;
+                    false
                 }
                 b'!' | b'&' | b'*' => {
                     let key = b == b'*' && self.flow.last().is_some_and(|flow| flow.is_key(false));
                     at = self.properties(line, offset, at, key);
+                    false
                 }
                 _ => {
                     let key = self.flow.last().is_some_and(|flow| flow.is_key(false));
@@ -727,15 +730,16 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                         return;
                     };
                     if end == at {
+                        after_json = false;
                         at += 1;
                         continue;
                     }
                     let quoted = matches!(b, b'\'' | b'"');
-                    self.after_json_node = quoted;
                     // Flow sequences can contain implicit mapping pairs, too.
-                    let has_colon = mapping_separator(line, colon, true)
-                        || (quoted && line.get(colon) == Some(&b':'));
-                    let key = self.flow.last().is_some_and(|flow| flow.is_key(has_colon));
+                    let key = key
+                        || (matches!(self.flow.last(), Some(Flow::Sequence))
+                            && line.get(colon) == Some(&b':')
+                            && (quoted || separated(line, colon + 1, true)));
                     if !quoted && colon == line.len() {
                         self.plain = Some(PlainScalar {
                             continuation: Continuation::Flow,
@@ -747,9 +751,11 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                     }
                     self.scalar(line, offset, at, end, key);
                     at = colon;
+                    quoted
                 }
-            }
+            };
         }
+        self.after_json_node = after_json;
     }
 
     fn properties(&mut self, line: &[u8], offset: usize, mut at: usize, mut key: bool) -> usize {

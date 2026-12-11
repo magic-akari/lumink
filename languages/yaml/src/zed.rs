@@ -50,7 +50,10 @@ fn capture_id(kind: Kind, token: &str) -> Option<CaptureId> {
 // Standalone nodes in a flow mapping have no pair in the Zed grammar.
 // An explicit block key can still have a property without a colon.
 fn ends_flow_entry(source: &[u8], end: usize) -> bool {
-    matches!(source.get(skip_trivia(source, end)), Some(b',' | b'}'))
+    // An adjacent colon already establishes a pair. Only look through
+    // whitespace and comments when the key might be a standalone node.
+    source.get(end) != Some(&b':')
+        && matches!(source.get(skip_trivia(source, end)), Some(b',' | b'}'))
 }
 
 pub(super) fn project(source: &str) -> Vec<Capture> {
