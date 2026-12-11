@@ -197,3 +197,17 @@ fn scalar_boundaries_preserve_embedded_delimiters_and_escapes() {
     let syntax = events("name: \"unfinished\\");
     assert!(syntax.contains(&(Scalar(DoubleQuoted), "\"unfinished\\", false)));
 }
+
+#[test]
+fn block_indentation_stops_before_tabs_and_multibyte_text() {
+    let syntax = events("body: |\n                \tfirst\n                二\nend: value\n");
+    assert!(syntax.contains(&(
+        EventKind::BlockBody(BlockBody {
+            content_indent: 16,
+            explicit_indent: false,
+        }),
+        "                \tfirst\n                二\n",
+        false
+    )));
+    assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "end", true)));
+}

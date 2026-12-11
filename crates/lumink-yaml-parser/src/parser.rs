@@ -326,7 +326,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
     }
 
     fn line(&mut self, line: &[u8], offset: usize, next_line: usize) {
-        let indent = line.iter().take_while(|&&b| b == b' ').count();
+        let indent = indentation(line);
         let mut at = skip_space(line, indent);
         let document_end = at == 0 && has_indicator(line, at, b"...");
         let document_marker = document_end || (at == 0 && has_indicator(line, at, b"---"));
@@ -822,6 +822,23 @@ fn quoted_end(line: &[u8], start: usize, quote: u8) -> Option<usize> {
         }
         rest = &rest[pos + 1..];
     }
+}
+
+fn indentation(line: &[u8]) -> usize {
+    // Only spaces count towards indentation. A tab can still separate tokens.
+    let mut at = 0;
+    while let Some(chunk) = line[at..].first_chunk::<8>() {
+        // Little-endian order puts the first source byte in the lowest bits.
+        let different = u64::from_le_bytes(*chunk) ^ u64::from_le_bytes([b' '; 8]);
+        if different != 0 {
+            return at + different.trailing_zeros() as usize / 8;
+        }
+        at += 8;
+    }
+    while line.get(at) == Some(&b' ') {
+        at += 1;
+    }
+    at
 }
 
 fn skip_space(line: &[u8], mut at: usize) -> usize {
