@@ -1,7 +1,7 @@
 //! Token-local scopes inside the enclosing YAML regions.
-use super::{Context, line_breaks, structure::Scopes, tag};
+use super::{Context, indices, line_breaks, structure::Scopes, tag};
 use crate::token::{Kind, plain_scalar, quote_escapes};
-use lumink_core::VscodeSyntaxBuilder;
+use lumink_core::{ByteRange, VscodeSyntaxBuilder};
 
 // The grammar version only affects TextMate. Zed classifies plain scalars
 // independently of the version directive.
@@ -176,7 +176,7 @@ fn scalar_lines(
     base: u32,
     plain_value: bool,
     version: Option<tag::Version>,
-    mut push_layer: impl FnMut(std::ops::Range<u32>, Scopes),
+    mut push_layer: impl FnMut(ByteRange, Scopes),
 ) {
     let double_quoted = token.starts_with('"');
     let mut start = 0;
@@ -204,13 +204,11 @@ fn scalar_lines(
 pub(super) fn write(
     source: &str,
     kind: Kind,
-    start: usize,
-    end: usize,
+    range: ByteRange,
     ctx: Context,
     builder: &mut VscodeSyntaxBuilder,
 ) {
-    let token = &source[start..end];
-    let range = start as u32..end as u32;
+    let token = &source[indices(range.clone())];
     let mut push_layer = |range, scopes| builder.push_layer(range, scopes);
     if kind == Kind::BlockString {
         // The structural emitter splits block bodies by line.

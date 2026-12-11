@@ -3,7 +3,7 @@ use crate::{
     parser::{self, CollectionKind, Event, EventKind, EventSink},
     token::{self, Kind},
 };
-use lumink_core::{InvalidOutput, VscodeSyntax};
+use lumink_core::{ByteRange, InvalidOutput, VscodeSyntax};
 use structure::{Structure, SyntaxEvent};
 
 mod layer;
@@ -28,33 +28,37 @@ fn line_breaks(token: &str) -> impl Iterator<Item = usize> + '_ {
         .filter_map(|(i, b)| matches!(b, b'\r' | b'\n').then_some(i))
 }
 
+fn indices(range: ByteRange) -> std::ops::Range<usize> {
+    range.start as usize..range.end as usize
+}
+
 #[derive(Default)]
 struct Writer<'a> {
     source: &'a str,
     structure: Structure,
-    cursor: usize,
+    cursor: u32,
     document: bool,
-    facts: Vec<(Kind, usize, usize, Context)>,
+    facts: Vec<(Kind, ByteRange, Context)>,
 }
 
 impl Writer<'_> {
     // Uncovered whitespace has no token; consume it before applying the next
     // parser event so ownership remains with the currently open scopes.
-    fn gap(&mut self, end: usize) {
+    fn gap(&mut self, end: u32) {
         let mut cursor = self.cursor;
         let bytes = self.source.as_bytes();
         while cursor < end {
             let start = cursor;
             cursor += 1;
-            let event = match bytes[start] {
+            let event = match bytes[start as usize] {
                 byte @ (b'\r' | b'\n') => {
-                    if byte == b'\r' && cursor < end && bytes[cursor] == b'\n' {
+                    if byte == b'\r' && cursor < end && bytes[cursor as usize] == b'\n' {
                         cursor += 1;
                     }
                     SyntaxEvent::LineBreak
                 }
                 b' ' | b'\t' => {
-                    while cursor < end && matches!(bytes[cursor], b' ' | b'\t') {
+                    while cursor < end && matches!(bytes[cursor as usize], b' ' | b'\t') {
                         cursor += 1;
                     }
                     SyntaxEvent::Whitespace
@@ -66,7 +70,7 @@ impl Writer<'_> {
         }
     }
 
-    fn begin(&mut self, at: usize) {
+    fn begin(&mut self, at: u32) {
         if !self.document {
             self.structure
                 .visit(self.source, SyntaxEvent::DocumentStart, at, at, false);
@@ -74,7 +78,7 @@ impl Writer<'_> {
         }
     }
 
-    fn end(&mut self, at: usize) {
+    fn end(&mut self, at: u32) {
         if self.document {
             self.structure
                 .visit(self.source, SyntaxEvent::DocumentEnd, at, at, false);
@@ -112,7 +116,7 @@ impl EventSink for Writer<'_> {
                 context.multiline = scalar.multiline;
                 context.has_escapes = scalar.has_escapes;
             }
-            self.facts.push((kind, start, end, context));
+            self.facts.push((kind, event.range, context));
         }
         self.cursor = end;
     }
@@ -154,19 +158,15 @@ pub(super) fn project(source: &str) -> Result<VscodeSyntax, InvalidOutput> {
         ..Writer::default()
     };
     parser::parse(source, &mut writer);
-    writer.gap(source.len());
-    writer.end(source.len());
-    writer.structure.visit(
-        source,
-        SyntaxEvent::StreamEnd,
-        source.len(),
-        source.len(),
-        false,
-    );
+    writer.gap(size);
+    writer.end(size);
+    writer
+        .structure
+        .visit(source, SyntaxEvent::StreamEnd, size, size, false);
 
     let mut builder = writer.structure.into_builder(size);
-    for (kind, start, end, context) in writer.facts {
-        layer::write(source, kind, start, end, context, &mut builder);
+    for (kind, range, context) in writer.facts {
+        layer::write(source, kind, range, context, &mut builder);
     }
     builder.finish(source)
 }

@@ -2,14 +2,14 @@
 //! Track enclosing collections, mapping pairs and indentation as events arrive.
 
 use super::{
-    Context, line_breaks,
+    Context, indices, line_breaks,
     tag::{self, Directive, ReservedWord, Version},
 };
 use crate::{
     parser::{BlockBody, CollectionStyle, Scalar, ScalarStyle},
     token::skip_trivia,
 };
-use lumink_core::VscodeSyntaxBuilder;
+use lumink_core::{ByteRange, VscodeSyntaxBuilder};
 
 #[derive(Clone, Copy)]
 pub(super) enum SyntaxEvent {
@@ -37,8 +37,7 @@ pub(super) enum SyntaxEvent {
 pub(super) type Scopes = &'static [&'static str];
 
 struct Layer {
-    start: usize,
-    end: usize,
+    range: ByteRange,
     scopes: Scopes,
 }
 
@@ -52,13 +51,13 @@ enum ExplicitKey {
 struct Frame {
     layer: usize,
     value: Option<usize>,
-    value_content_start: Option<usize>,
+    value_content_start: Option<u32>,
     pair: Option<usize>,
     explicit_key: Option<(usize, ExplicitKey)>,
     explicit_block_value: bool,
     flow: bool,
     mapping: bool,
-    column: usize,
+    column: u32,
 }
 
 #[derive(Default)]
@@ -70,8 +69,8 @@ pub(super) struct Structure {
     version: Option<(Version, usize)>,
     directives: Option<usize>,
     reserved_word: Option<ReservedWord>,
-    line_start: usize,
-    trailing_trivia: Option<(usize, usize)>,
+    line_start: u32,
+    trailing_trivia: Option<ByteRange>,
     pending_indent: Option<usize>,
     builder: VscodeSyntaxBuilder,
     indent_stack: Vec<&'static str>,
@@ -91,25 +90,28 @@ impl Structure {
         }
     }
 
-    fn layer(&mut self, start: usize, end: usize, scopes: Scopes) -> usize {
+    fn layer(&mut self, start: u32, end: u32, scopes: Scopes) -> usize {
         let id = self.layers.len();
-        self.layers.push(Layer { start, end, scopes });
+        self.layers.push(Layer {
+            range: start..end,
+            scopes,
+        });
         id
     }
 
-    fn open(&mut self, start: usize, scopes: Scopes) -> usize {
+    fn open(&mut self, start: u32, scopes: Scopes) -> usize {
         self.layer(start, start, scopes)
     }
 
-    fn close(&mut self, id: usize, end: usize) {
-        let layer = &mut self.layers[id];
-        layer.end = end.max(layer.start);
+    fn close(&mut self, id: usize, end: u32) {
+        let range = &mut self.layers[id].range;
+        range.end = end.max(range.start);
     }
 
     // Properties at the block mapping's column can be emitted before the
     // parser identifies the key. Keep that prefix available to the writer
     // until the node arrives and confirms the entry boundary.
-    fn entry_start(&self, source: &str, at: usize) -> usize {
+    fn entry_start(&self, source: &str, at: u32) -> u32 {
         let Some(frame) = self.frames.last() else {
             return at;
         };
@@ -119,9 +121,9 @@ impl Structure {
         let previous = frame.value.or(frame.explicit_key.map(|(key, _)| key));
         let prefix = self.line_start + frame.column;
         if prefix < at
-            && matches!(source.as_bytes().get(prefix), Some(b'&' | b'!'))
-            && previous.is_some_and(|id| self.layers[id].start < self.line_start)
-            && source.as_bytes()[self.line_start..prefix]
+            && matches!(source.as_bytes().get(prefix as usize), Some(b'&' | b'!'))
+            && previous.is_some_and(|id| self.layers[id].range.start < self.line_start)
+            && source.as_bytes()[indices(self.line_start..prefix)]
                 .iter()
                 .all(|&b| b == b' ')
         {
@@ -130,7 +132,7 @@ impl Structure {
         at
     }
 
-    fn end_pair(&mut self, end: usize) {
+    fn end_pair(&mut self, end: u32) {
         if let Some(frame) = self.frames.last_mut() {
             let value = frame.value.take();
             let pair = frame.pair.take();
@@ -147,7 +149,7 @@ impl Structure {
         }
     }
 
-    fn block_body(&mut self, source: &str, start: usize, end: usize, header: BlockBody) {
+    fn block_body(&mut self, source: &str, start: u32, end: u32, header: BlockBody) {
         let Some(id) = self.block_scalar.take() else {
             return;
         };
@@ -159,22 +161,24 @@ impl Structure {
         // on the first content line are already part of the string.
         let mut content_indent = header.content_indent;
         if header.explicit_indent
-            && let Some(header_bytes) = source.as_bytes().get(self.layers[id].start..start)
+            && let Some(header_bytes) = source
+                .as_bytes()
+                .get(indices(self.layers[id].range.start..start))
             && let Some(&digit) = header_bytes.iter().take(3).find(|b| b.is_ascii_digit())
         {
             let parent = self.frames.last().map_or(0, |frame| frame.column);
-            content_indent = parent + usize::from(digit - b'0');
+            content_indent = parent + u32::from(digit - b'0');
         }
         let mut first_content = true;
         let mut leading_indent = 0;
         let mut offset = start;
         // The parser owns content and its indentation. The editor scopes
         // indentation separately from the actual scalar text on each line.
-        for part in source[start..end].split_inclusive(['\r', '\n']) {
+        for part in source[indices(start..end)].split_inclusive(['\r', '\n']) {
             let line = part.trim_end_matches(['\r', '\n']);
-            let line_end = offset + line.len();
+            let line_end = offset + line.len() as u32;
             let text = line.trim_start_matches(' ');
-            let spaces = line.len() - text.len();
+            let spaces = (line.len() - text.len()) as u32;
             if first_content && !header.explicit_indent {
                 // Initial empty lines establish a lower bound on the
                 // indentation of the first non-empty line.
@@ -202,15 +206,15 @@ impl Structure {
                 if underindented && let Some(first) = text.chars().next() {
                     self.layer(
                         indent_end,
-                        indent_end + first.len_utf8(),
+                        indent_end + first.len_utf8() as u32,
                         &["invalid.illegal.expected-indentation.yaml"],
                     );
                 }
                 first_content = false;
             }
-            offset += part.len();
+            offset += part.len() as u32;
         }
-        if source.as_bytes()[start..end]
+        if source.as_bytes()[indices(start..end)]
             .last()
             .is_some_and(|b| matches!(b, b'\r' | b'\n'))
         {
@@ -224,7 +228,7 @@ impl Structure {
         self.close(id, stop);
     }
 
-    fn whitespace(&mut self, source: &str, start: usize, end: usize) {
+    fn whitespace(&mut self, source: &str, start: u32, end: u32) {
         let parent = self.frames.last();
         if start != self.line_start {
             self.layer(start, end, &["punctuation.whitespace.separator.yaml"]);
@@ -253,14 +257,14 @@ impl Structure {
 
         // A blank or comment-only line cannot open a child collection.
         if matches!(
-            source.as_bytes().get(end),
+            source.as_bytes().get(end as usize),
             None | Some(b'\r' | b'\n' | b'#')
         ) {
             self.settle_indent(source, end, true);
         }
     }
 
-    fn settle_indent(&mut self, source: &str, end: usize, value_prefix: bool) {
+    fn settle_indent(&mut self, source: &str, end: u32, value_prefix: bool) {
         if self.frames.is_empty() {
             self.settle_document_prefix(end);
             return;
@@ -268,57 +272,57 @@ impl Structure {
         let Some(layer) = self.pending_indent.take() else {
             return;
         };
-        let Layer {
-            start, end: stop, ..
-        } = self.layers[layer];
-        if stop != end
+        if self.layers[layer].range.end != end
             || self.document.is_none()
             || self.block_scalar.is_some()
             || self.frames.iter().any(|f| f.flow)
         {
             return;
         }
-        let mut cursor = self.line_prefix(source, start, stop);
-        if value_prefix && cursor < stop {
+        let start = self.layers[layer].range.start;
+        let mut cursor = self.line_prefix(source, start, end);
+        if value_prefix && cursor < end {
             let index = self.frames.len() - 1;
             if let Some(value) = self.frames[index].value {
-                let value_start = self.layers[value].start;
+                let value_start = self.layers[value].range.start;
                 // Comments before the first value token inherit its separator
                 // scope. Cache the end so physical lines never rescan the gap.
-                if value_start < start && source.as_bytes()[value_start] == b':' {
-                    let content_start = *self.frames[index]
-                        .value_content_start
-                        .get_or_insert_with(|| skip_trivia(source.as_bytes(), value_start + 1));
-                    if stop <= content_start {
+                if value_start < start && source.as_bytes()[value_start as usize] == b':' {
+                    let content_start =
+                        *self.frames[index]
+                            .value_content_start
+                            .get_or_insert_with(|| {
+                                skip_trivia(source.as_bytes(), value_start as usize + 1) as u32
+                            });
+                    if end <= content_start {
                         self.build_parent_stack(index);
                         self.indent_stack
                             .extend(self.layers[self.frames[index].layer].scopes);
                         self.indent_stack.extend(self.layers[value].scopes);
                         self.indent_stack
                             .push("punctuation.whitespace.separator.yaml");
-                        self.builder
-                            .push_run(cursor as u32..stop as u32, &self.indent_stack);
-                        cursor = stop;
+                        self.builder.push_run(cursor..end, &self.indent_stack);
+                        cursor = end;
                     }
                 }
             }
         }
         // The prefix already has a complete indentation stack.
-        self.layers[layer].start = cursor;
+        self.layers[layer].range.start = cursor;
     }
 
-    fn line_prefix(&mut self, source: &str, start: usize, end: usize) -> usize {
+    fn line_prefix(&mut self, source: &str, start: u32, end: u32) -> u32 {
         // Tabs are separators, never indentation columns.
-        let width = source.as_bytes()[start..end]
+        let width = source.as_bytes()[indices(start..end)]
             .iter()
             .take_while(|&&b| b == b' ')
             .count();
-        self.write_block_columns(start, width)
+        self.write_block_columns(start, width as u32)
     }
 
     // A block scalar's physical lines and ordinary line prefixes share
     // the same enclosing columns. Return the first byte owned by the node.
-    fn write_block_columns(&mut self, start: usize, width: usize) -> usize {
+    fn write_block_columns(&mut self, start: u32, width: u32) -> u32 {
         let mut cursor = start;
         for index in 0..self.frames.len() {
             if cursor == start + width || self.frames[index].flow {
@@ -334,70 +338,70 @@ impl Structure {
         cursor
     }
 
-    fn compact_block_prefix(&self, source: &str, start: usize, mapping: bool) -> Option<usize> {
+    fn compact_block_prefix(&self, source: &str, start: u32, mapping: bool) -> Option<u32> {
         let gap = self.layers.last()?;
-        let marker = gap.start.checked_sub(1)?;
+        let gap_start = gap.range.start;
+        let marker = gap_start.checked_sub(1)?;
         let parent = self.frames.last()?;
         if self.document.is_none()
             || self.block_scalar.is_some()
             || marker < self.line_start
-            || gap.start >= start
-            || gap.end != start
+            || gap_start >= start
+            || gap.range.end != start
             || gap.scopes != ["punctuation.whitespace.separator.yaml"]
             || self.frames.iter().any(|frame| frame.flow)
-            || !source.as_bytes()[gap.start..start]
+            || !source.as_bytes()[indices(gap_start..start)]
                 .iter()
                 .all(|&b| b == b' ')
         {
             return None;
         }
-        let starts_block = mapping || source.as_bytes().get(start) == Some(&b'-');
-        let valid = match source.as_bytes()[marker] {
+        let starts_block = mapping || source.as_bytes().get(start as usize) == Some(&b'-');
+        let valid = match source.as_bytes()[marker as usize] {
             b'-' => {
                 !parent.mapping && !self.frames.iter().any(|frame| frame.explicit_key.is_some())
             }
             b'?' if starts_block && parent.mapping => parent
                 .explicit_key
-                .is_some_and(|(key, _)| self.layers[key].start == marker),
+                .is_some_and(|(key, _)| self.layers[key].range.start == marker),
             b':' if starts_block && parent.explicit_block_value => parent
                 .value
-                .is_some_and(|value| self.layers[value].start == marker),
+                .is_some_and(|value| self.layers[value].range.start == marker),
             _ => false,
         };
-        valid.then_some(gap.start)
+        valid.then_some(gap_start)
     }
 
-    fn settle_document_prefix(&mut self, end: usize) {
+    fn settle_document_prefix(&mut self, end: u32) {
         let Some(id) = self.pending_indent.take() else {
             return;
         };
         let Some(document) = self.document else {
             return;
         };
-        let document_start = self.layers[document].start;
-        let layer = &mut self.layers[id];
-        if layer.end != end || layer.start >= document_start {
+        let document_start = self.layers[document].range.start;
+        let prefix = &mut self.layers[id].range;
+        if prefix.end != end || prefix.start >= document_start {
             return;
         }
         // The editor starts the document before the separator. The parser
         // can start it at the first scalar or flow delimiter instead.
-        let start = layer.start;
-        layer.start = end;
+        let range = prefix.clone();
+        prefix.start = prefix.end;
         self.build_parent_stack(0);
         self.indent_stack
             .push("punctuation.whitespace.separator.yaml");
-        self.builder
-            .push_run(start as u32..end as u32, &self.indent_stack);
+        self.builder.push_run(range, &self.indent_stack);
     }
 
     #[inline]
-    fn push_indent(&mut self, index: usize, start: usize, end: usize) {
+    fn push_indent(&mut self, index: usize, start: u32, end: u32) {
         // Every collection has its own layer. Its ancestor scopes stay fixed
         // until the collection closes, including across physical lines.
         let layer = self.frames[index].layer;
         let stack = &mut self.indent_stack;
         self.builder
-            .push_run_in_context(start as u32..end as u32, index, layer, || {
+            .push_run_in_context(start..end, index, layer, || {
                 parent_stack(stack, self.version, &self.frames[..index], &self.layers);
                 stack.extend(self.layers[layer].scopes);
                 stack.push("punctuation.whitespace.indentation.yaml");
@@ -417,8 +421,8 @@ impl Structure {
     // The grammar's implicit-key lookahead requires content between flow
     // delimiters. An empty first key leaves a standalone flow collection
     // followed by unrecognized text until the next physical line.
-    fn empty_flow_key(&mut self, source: &str, start: usize) -> Option<usize> {
-        let tail = source.get(start..)?;
+    fn empty_flow_key(&mut self, source: &str, start: u32) -> Option<u32> {
+        let tail = source.get(start as usize..)?;
         let rest = tail
             .strip_prefix("[]")
             .or_else(|| tail.strip_prefix("{}"))?;
@@ -437,17 +441,17 @@ impl Structure {
                 .push_run(at as u32..stop as u32, &self.indent_stack);
             at = end - source[stop..end].trim_start_matches([' ', '\t']).len();
         }
-        Some(end)
+        Some(end as u32)
     }
 
-    fn close_directives(&mut self, at: usize) {
+    fn close_directives(&mut self, at: u32) {
         if let Some(id) = self.directives.take() {
             self.close(id, at);
         }
         self.reserved_word = None;
     }
 
-    fn directive(&mut self, token: &str, start: usize) {
+    fn directive(&mut self, token: &str, start: u32) {
         self.close_directives(start);
         let kind = tag::classify(token);
         let nested = self.version.is_some() && !matches!(kind, Directive::Version(_));
@@ -479,15 +483,15 @@ impl Structure {
         &mut self,
         source: &str,
         kind: SyntaxEvent,
-        start: usize,
-        end: usize,
+        start: u32,
+        end: u32,
         is_key: bool,
     ) {
         // Token-only markers and node properties can pass without an
         // event. Resolve their prefix before the next transition when
         // it reaches the current block's column.
         if let Some(id) = self.pending_indent {
-            let indent = &self.layers[id];
+            let indent = &self.layers[id].range;
             if indent.end < start
                 && self
                     .frames
@@ -536,7 +540,7 @@ impl Structure {
         }
 
         match kind {
-            SyntaxEvent::Directive => self.directive(&source[start..end], start),
+            SyntaxEvent::Directive => self.directive(&source[indices(start..end)], start),
             SyntaxEvent::DocumentStart => {
                 self.close_directives(start);
                 self.document = Some(self.open(start, &["meta.document.yaml"]));
@@ -643,7 +647,7 @@ impl Structure {
                 if self
                     .frames
                     .last()
-                    .is_some_and(|frame| self.layers[frame.layer].start > start) => {}
+                    .is_some_and(|frame| self.layers[frame.layer].range.start > start) => {}
             SyntaxEvent::MappingValue => {
                 let explicit_key = self
                     .frames
@@ -728,8 +732,8 @@ impl Structure {
             {
                 // Multiline scalars carry their own line breaks, so no
                 // whitespace event will visit their continuation prefixes.
-                for offset in line_breaks(&source[start..end]) {
-                    self.line_start = start + offset + 1;
+                for offset in line_breaks(&source[indices(start..end)]) {
+                    self.line_start = start + offset as u32 + 1;
                     self.line_prefix(source, self.line_start, end);
                 }
             }
@@ -738,23 +742,23 @@ impl Structure {
 
     // Blocks and documents keep their scopes through trailing comments
     // and blank lines. Several parents may end at the same parser offset.
-    fn block_scope_end(&mut self, source: &str, end: usize) -> usize {
-        if let Some((from, to)) = self.trailing_trivia
-            && (from..=to).contains(&end)
+    fn block_scope_end(&mut self, source: &str, end: u32) -> u32 {
+        if let Some(trivia) = &self.trailing_trivia
+            && (trivia.start..=trivia.end).contains(&end)
         {
-            return to;
+            return trivia.end;
         }
-        let next = skip_trivia(source.as_bytes(), end);
-        let to = complete_lines_end(source, end, next);
-        self.trailing_trivia = Some((end, to));
+        let next = skip_trivia(source.as_bytes(), end as usize);
+        let to = complete_lines_end(source, end as usize, next) as u32;
+        self.trailing_trivia = Some(end..to);
         to
     }
 
-    fn plain_trailing_space(&mut self, source: &str, end: usize) {
+    fn plain_trailing_space(&mut self, source: &str, end: u32) {
         // Keep padding on complete lines and at EOF. Indentation before
         // the next token is outside this scalar, even after blank lines.
-        let mut next = end;
-        let mut stop = end;
+        let mut next = end as usize;
+        let mut stop = next;
         let mut first_space = source.len();
         while let Some(byte) = source.as_bytes().get(next) {
             match byte {
@@ -773,7 +777,7 @@ impl Structure {
             } else {
                 &["string.unquoted.plain.out.yaml"]
             };
-            self.layer(end, stop, scopes);
+            self.layer(end, stop as u32, scopes);
         }
     }
 
@@ -782,8 +786,7 @@ impl Structure {
         self.builder
             .push_layer(0..size, &["source.yaml", "meta.stream.yaml"]);
         for layer in self.layers {
-            self.builder
-                .push_layer(layer.start as u32..layer.end as u32, layer.scopes);
+            self.builder.push_layer(layer.range, layer.scopes);
         }
         self.builder
     }

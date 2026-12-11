@@ -74,10 +74,9 @@ pub(super) fn project(source: &str) -> Vec<Capture> {
         let Some(kind) = classify(source, &event) else {
             return;
         };
-        let start = event.range.start;
-        let end = event.range.end;
-        let token = &source[event.range];
-        let range = start as u32..end as u32;
+        let token = event.text(source);
+        let range = event.range;
+        let end = range.end as usize;
         let kind = if kind == Kind::Key && ends_flow_entry(source.as_bytes(), end) {
             Kind::String
         } else {
@@ -95,7 +94,7 @@ pub(super) fn project(source: &str) -> Vec<Capture> {
             // An inline header comment belongs to the block even when empty.
             if kind == Kind::Comment
                 && source
-                    .get(capture.range.end as usize..start)
+                    .get(capture.range.end as usize..range.start as usize)
                     .is_some_and(|gap| gap.bytes().all(|b| matches!(b, b' ' | b'\t')))
             {
                 capture.range.end = block_end(end);

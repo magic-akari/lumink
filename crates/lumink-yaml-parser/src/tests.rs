@@ -20,10 +20,24 @@ fn events(source: &str) -> Vec<(EventKind, &str, bool)> {
             EventKind::CollectionEnd => depth = depth.checked_sub(1).unwrap(),
             _ => {}
         }
-        out.push((event.kind, &source[event.range], event.is_key));
+        out.push((event.kind, event.text(source), event.is_key));
     });
     assert_eq!(depth, 0);
     out
+}
+
+#[test]
+fn multiline_ranges_count_utf8_bytes_and_both_crlf_bytes() {
+    let source = "# 茶\r\n'一\r\n 二'";
+    let mut value = None;
+    parse(source, &mut |event: Event| {
+        if matches!(event.kind, EventKind::Scalar(_)) {
+            value = Some(event);
+        }
+    });
+    let value = value.unwrap();
+    assert_eq!(value.range, 7_u32..18);
+    assert_eq!(value.text(source), "'一\r\n 二'");
 }
 
 #[test]

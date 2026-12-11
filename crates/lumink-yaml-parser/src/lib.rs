@@ -16,7 +16,7 @@
 //! let mut values = Vec::new();
 //! parse(source, &mut |event: Event| {
 //!     if matches!(event.kind, EventKind::Scalar(_)) && !event.is_key {
-//!         values.push(&source[event.range]);
+//!         values.push(event.text(source));
 //!     }
 //! });
 //! assert_eq!(values, ["tea", "coffee"]);
@@ -46,12 +46,20 @@ pub struct Event {
     /// Half-open UTF-8 byte offsets. Implicit collection boundaries and
     /// empty block bodies may have zero width. Intervening whitespace stays
     /// in the source and can be read between consecutive ranges.
-    pub range: Range<usize>,
+    pub range: Range<u32>,
     /// Whether the parser recognized this node as a key when it began.
     /// Children retain their roles inside a collection key. For implicit
     /// pairs in flow sequences, a later colon can establish a key after
     /// the node was emitted. The separator is always a separate event.
     pub is_key: bool,
+}
+
+impl Event {
+    /// Borrow the original spelling from the source passed to [`parse`].
+    #[must_use]
+    pub fn text<'a>(&self, source: &'a str) -> &'a str {
+        &source[self.range.start as usize..self.range.end as usize]
+    }
 }
 
 /// YAML syntax in source order, including comments and explicit indicators.
@@ -122,7 +130,7 @@ pub enum ScalarStyle {
 /// Indentation resolved from the header, parent column and body lines.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct BlockBody {
-    pub content_indent: usize,
+    pub content_indent: u32,
     pub explicit_indent: bool,
 }
 
