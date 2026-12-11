@@ -2,8 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { execFileSync, spawnSync } = require('node:child_process');
-const { argumentsFor, single, sha256, write, writeJson } = require('../lib/files.cjs');
+const { execFileSync } = require('node:child_process');
+const { argumentsFor, single, sha256, write } = require('../lib/files.cjs');
 
 const reference = path.dirname(__dirname);
 const tests = path.resolve(reference, '../../languages/python/tests');
@@ -14,12 +14,6 @@ function files(directory, recursive = false) {
   return fs.readdirSync(directory, { withFileTypes: true, recursive })
     .filter(entry => entry.isFile())
     .map(entry => path.relative(directory, path.join(entry.parentPath, entry.name))).sort();
-}
-
-function run(program, args) {
-  const result = spawnSync(program, args, { stdio: 'inherit' });
-  if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error(`${program} exited with ${result.status ?? result.signal}`);
 }
 
 async function pyrefly(options, stage) {
@@ -57,26 +51,12 @@ async function textmate(options, stage, scratch) {
   }
 }
 
-function zed(options, stage, scratch) {
-  const pin = require('./zed.pin.json');
-  const cargo = path.join(reference, 'Cargo.toml');
-  const lock = fs.readFileSync(path.join(reference, 'Cargo.lock'), 'utf8');
-  const runtime = lock.match(/^name = "tree-sitter"\nversion = "[^"]+"\nsource = "git\+[^"]+#([a-f0-9]{40})"/m)?.[1];
-  if (!runtime) throw new Error('missing Tree-sitter Git revision in tests/reference/Cargo.lock');
-  const manifest = path.join(scratch, 'sources.json');
-  writeJson(manifest, { runtime, languages: { python: pin } });
-  const grammars = options.grammars ?? path.join(scratch, 'grammars');
-  run(process.execPath, [path.join(reference, 'prepare-zed.cjs'), '--manifest', manifest, '--output', grammars]);
-  const query = fs.readFileSync(path.join(grammars, 'python/queries/highlights.scm'));
-  assert.equal(sha256(query), pin.querySha256, 'Zed highlights query');
-  const directory = path.join(inputs, 'zed');
-  run('cargo', ['run', '--quiet', '--locked', '--manifest-path', cargo, '--features', 'zed', '--bin', 'capture-zed', '--',
-    '--language', 'python', '--grammars', grammars, '--output', stage,
-    ...files(directory).filter(pythonFile).map(name => path.join(directory, name))]);
-}
-
 async function main([producer, ...args]) {
-  const collectors = { pyrefly, textmate, zed };
+  if (producer === 'zed') {
+    execFileSync(process.execPath, [path.join(reference, 'snapshots.cjs'), 'python', producer, ...args], { stdio: 'inherit' });
+    return;
+  }
+  const collectors = { pyrefly, textmate };
   if (!Object.hasOwn(collectors, producer)) throw new Error('usage: node tests/reference/python/snapshots.cjs pyrefly|textmate|zed [options]');
   const toolOption = producer === 'pyrefly' ? 'server' : 'grammars';
   const parsed = argumentsFor(args, { values: [toolOption, 'output'] });

@@ -12,10 +12,17 @@ const suffixes = {
   lua: ['lua'],
   markdown: ['md'],
   php: ['php'],
+  python: ['py', 'pyi'],
   rust: ['rs'],
   toml: ['toml'],
   typescript: ['js', 'jsx', 'ts', 'tsx', 'json', 'jsonc'],
   yaml: ['yaml', 'yml'],
+};
+
+const zedGroups = {
+  go: [['', ''], ['zed', 'zed']],
+  python: [['zed', '']],
+  typescript: [['modern', 'modern'], ['roles', 'roles']],
 };
 
 const tsgo = {
@@ -68,7 +75,7 @@ function list(dir) {
     .map(entry => path.relative(dir, path.join(entry.parentPath, entry.name))).sort();
 }
 async function main([language, producer, ...args]) {
-  if (language === 'python') return script('python/snapshots.cjs', producer, ...args);
+  if (language === 'python' && producer !== 'zed') return script('python/snapshots.cjs', producer, ...args);
   if (!Object.hasOwn(suffixes, language)) throw new Error('expected a language directory under languages/');
   const parsed = argumentsFor(args, { values: ['output', 'server', 'go', 'grammars', 'package', 'published-server'] });
   if (parsed.sources.length) throw new Error('inputs are discovered under tests/inputs');
@@ -120,10 +127,9 @@ async function main([language, producer, ...args]) {
     } else if (producer === 'zed') {
       const grammars = option('grammars') ?? path.join(scratch, 'grammars');
       script('prepare-zed.cjs', '--language', language, '--output', grammars);
-      const groups = language === 'go' ? ['', 'zed'] : language === 'typescript' ? ['modern', 'roles'] : [''];
-      for (const group of groups) {
-        cargo('capture-zed', 'zed', '--language', language, '--grammars', grammars, '--output', path.join(stage, group),
-          ...names(inputs, [group], language).map(name => path.join(inputs, name)));
+      for (const [inputGroup, outputGroup] of zedGroups[language] ?? [['', '']]) {
+        cargo('capture-zed', 'zed', '--language', language, '--grammars', grammars, '--output', path.join(stage, outputGroup),
+          ...names(inputs, [inputGroup], language).map(name => path.join(inputs, name)));
       }
     } else {
       throw new Error('unknown producer ' + producer + ' for ' + language);
@@ -136,7 +142,8 @@ async function main([language, producer, ...args]) {
       const bytes = fs.readFileSync(path.join(stage, name));
       if (!fs.existsSync(file) || !fs.readFileSync(file).equals(bytes)) write(file, bytes);
     }
-    for (const name of list(destination)) if (/\.(json|tsv)$/u.test(name) && !generated.has(name)) fs.unlinkSync(path.join(destination, name));
+    const snapshotName = language === 'python' ? /\.pyi?\.tsv$/u : /\.(json|tsv)$/u;
+    for (const name of list(destination)) if (snapshotName.test(name) && !generated.has(name)) fs.unlinkSync(path.join(destination, name));
     console.log(language + '/' + producer + ': ' + generated.size + ' snapshots');
   } finally {
     fs.rmSync(scratch, { recursive: true, force: true });

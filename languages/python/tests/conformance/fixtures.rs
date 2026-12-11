@@ -59,7 +59,7 @@ pub fn cases(upstream: Upstream) -> Vec<Case> {
             source: fs::read_to_string(&path).unwrap(),
             snapshot: fs::read_to_string(&snapshot).unwrap_or_else(|err| {
                 panic!(
-                    "{}: {err}. Run node tests/reference/python/snapshots.cjs {producer}",
+                    "{}: {err}. Run node tests/reference/snapshots.cjs python {producer}",
                     snapshot.display()
                 )
             }),
