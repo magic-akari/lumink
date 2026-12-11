@@ -125,6 +125,29 @@ fn flow_continuations_and_nested_quoted_delimiters_keep_their_roles() {
 }
 
 #[test]
+fn only_sequence_items_fold_indented_dashes() {
+    let source = concat!(
+        "- alpha\n  - beta\n- key: gamma\n    - delta\n",
+        "---\n? - first\n   - second\n: - outer\n   - inner\n",
+    );
+    let scalars = events(source)
+        .into_iter()
+        .filter_map(|(kind, text, _)| matches!(kind, EventKind::Scalar(_)).then_some(text))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        scalars,
+        [
+            "alpha\n  - beta",
+            "key",
+            "gamma",
+            "delta",
+            "first\n   - second",
+            "outer\n   - inner",
+        ]
+    );
+}
+
+#[test]
 fn multiline_flow_keys_keep_escapes_from_intermediate_lines() {
     let syntax = events("[\"first\n  second\\n\n  third\":value]");
     assert!(syntax.contains(&(

@@ -114,11 +114,11 @@ struct PlainScalar {
     key: bool,
 }
 
+// Block and sequence continuations store the minimum indentation. Only a
+// sequence item can fold an indented dash into its plain scalar.
 enum Continuation {
-    Block {
-        min_indent: u32,
-        sequence_value: bool,
-    },
+    Block(u32),
+    Sequence(u32),
     Flow,
 }
 
@@ -354,29 +354,29 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         if at == line.len() {
             return ControlFlow::Break(());
         }
-        let Continuation::Block {
-            min_indent,
-            sequence_value,
-        } = plain.continuation
-        else {
-            // Flow delimiters end the node regardless of indentation.
-            let scalar = plain_end(line, at, true);
-            if scalar.end > at {
-                plain.multiline = true;
-                plain.range.end = offset + scalar.end as u32;
-            }
-            if scalar.stop == line.len() {
+        let (min_indent, can_fold_dash) = match plain.continuation {
+            Continuation::Block(min_indent) => (min_indent, false),
+            Continuation::Sequence(min_indent) => (min_indent, true),
+            Continuation::Flow => {
+                // Flow delimiters end the node regardless of indentation.
+                let scalar = plain_end(line, at, true);
+                if scalar.end > at {
+                    plain.multiline = true;
+                    plain.range.end = offset + scalar.end as u32;
+                }
+                if scalar.stop == line.len() {
+                    return ControlFlow::Break(());
+                }
+                self.finish_plain();
+                self.flow_entries(line, offset, scalar.stop, false);
                 return ControlFlow::Break(());
             }
-            self.finish_plain();
-            self.flow_entries(line, offset, scalar.stop, false);
-            return ControlFlow::Break(());
         };
         // An indented dash can continue an existing sequence item's scalar.
         // A dash at the owner's indentation still begins a sibling.
         if indent < min_indent
             || line[at] == b'#'
-            || (!sequence_value && has_indicator(line, at, b"-"))
+            || (!can_fold_dash && has_indicator(line, at, b"-"))
             || has_indicator(line, at, b"?")
         {
             self.finish_plain();
@@ -485,16 +485,17 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         line: &[u8],
         offset: u32,
         at: &mut usize,
-        parent_indent: &mut Option<u32>,
         mut key: bool,
-    ) {
+    ) -> Option<u32> {
+        let mut column = None;
         while has_indicator(line, *at, b"-") {
-            *parent_indent = Some(*at as u32);
+            column = Some(*at as u32);
             self.block_collection(offset, *at, CollectionKind::Sequence, key);
             key = false;
             self.item(EventKind::SequenceEntry, offset, *at, *at + 1);
             *at = skip_space(line, *at + 1);
         }
+        column
     }
 
     fn block_entry(
@@ -509,8 +510,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         // A property's line need not have the same indentation as the
         // following block header. The owning indicator determines its base.
         let mut parent_indent = self.pending_parent.take().filter(|&parent| parent < indent);
-        self.sequence_prefix(line, offset, &mut at, &mut parent_indent, false);
-        let mut key_start = at;
+        let mut sequence_column = self.sequence_prefix(line, offset, &mut at, false);
         let mut explicit_key = has_indicator(line, at, b"?");
         if explicit_key || has_indicator(line, at, b":") {
             parent_indent = Some(at as u32);
@@ -521,14 +521,13 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                 self.mapping_value(offset, at);
             }
             at = skip_space(line, at + 1);
-            if has_indicator(line, at, b"-") {
-                // An explicit key or value can itself be a compact sequence.
-                // Its children are sequence items, not individual map keys.
-                key_start = at;
-                self.sequence_prefix(line, offset, &mut at, &mut parent_indent, explicit_key);
+            // An explicit key or value may open a compact sequence.
+            sequence_column = self.sequence_prefix(line, offset, &mut at, explicit_key);
+            if sequence_column.is_some() {
                 explicit_key = false;
             }
         }
+        let parent_indent = sequence_column.or(parent_indent);
         // A block map starts at the first property on its key's line. Delay
         // emitting the properties until we know whether a separator follows.
         let properties = at;
@@ -551,8 +550,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         if separator.is_some() {
             // A compact key after an explicit indicator starts a nested
             // mapping at the node, not at the outer indicator's column.
-            key_start = properties;
-            self.block_collection(offset, key_start, CollectionKind::Mapping, explicit_key);
+            self.block_collection(offset, properties, CollectionKind::Mapping, explicit_key);
         }
         if properties != at {
             // An alias or a property-only key has no scalar event of its own.
@@ -571,7 +569,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                 line,
                 offset,
                 next_line,
-                key_start as u32,
+                properties as u32,
                 skip_space(line, separator + 1),
             );
             return;
@@ -592,14 +590,14 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                 };
                 // A scalar starting on its own line can fold subsequent
                 // lines at the same indentation, including column zero.
-                let min_indent = if explicit_key || has_indicator(line, key_start, b":") {
-                    key_start as u32 + 1
-                } else if key_start as u32 != indent {
-                    parent_indent.map_or(indent, |parent| parent + 1)
+                let continuation = if let Some(column) = sequence_column {
+                    Continuation::Sequence(column + 1)
+                } else if properties as u32 != indent {
+                    Continuation::Block(parent_indent.map_or(indent, |column| column + 1))
                 } else {
-                    indent
+                    Continuation::Block(indent)
                 };
-                self.block_plain(line, offset, at, scalar, min_indent, explicit_key);
+                self.block_plain(line, offset, at, scalar, continuation, explicit_key);
             }
         }
     }
@@ -623,7 +621,14 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                 let Some(scalar) = self.scalar_line(line, offset, at, false, false) else {
                     return;
                 };
-                self.block_plain(line, offset, at, scalar, parent + 1, false);
+                self.block_plain(
+                    line,
+                    offset,
+                    at,
+                    scalar,
+                    Continuation::Block(parent + 1),
+                    false,
+                );
             }
         }
     }
@@ -634,7 +639,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         offset: u32,
         at: usize,
         scalar: ScannedScalar,
-        min_indent: u32,
+        continuation: Continuation,
         key: bool,
     ) {
         let ScalarLine {
@@ -644,12 +649,7 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         if at < end && trailing == line.len() && scalar.style == ScalarStyle::Plain {
             self.plain = Some(PlainScalar {
                 multiline: false,
-                continuation: Continuation::Block {
-                    min_indent,
-                    sequence_value: (min_indent as usize)
-                        .checked_sub(1)
-                        .is_some_and(|owner| owner < at && has_indicator(line, owner, b"-")),
-                },
+                continuation,
                 range: source_range(offset, at..end),
                 key,
             });
