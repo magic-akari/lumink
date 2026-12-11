@@ -935,10 +935,9 @@ fn trimmed_end(line: &[u8], start: usize, mut end: usize) -> usize {
     end
 }
 
-fn has_indicator(line: &[u8], at: usize, indicator: &[u8]) -> bool {
-    line.get(at..)
-        .and_then(|tail| tail.strip_prefix(indicator))
-        .is_some_and(|rest| rest.first().is_none_or(u8::is_ascii_whitespace))
+// Keep the width visible to the compiler for the one- and three-byte markers.
+fn has_indicator<const N: usize>(line: &[u8], at: usize, indicator: &[u8; N]) -> bool {
+    line.get(at..at + N) == Some(indicator) && separated(line, at + N, false)
 }
 
 const FLOW_DELIMITERS: &[u8] = b",[]{}";

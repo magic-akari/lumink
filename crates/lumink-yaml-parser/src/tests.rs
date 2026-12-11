@@ -205,6 +205,28 @@ fn block_body_indent_is_relative_to_the_owner_across_property_lines() {
 }
 
 #[test]
+fn document_markers_require_separation_and_column_zero() {
+    let syntax = events("---text\n...more\n---\n  ...\n...\n");
+    assert_eq!(
+        syntax,
+        [
+            (
+                EventKind::Scalar(Scalar {
+                    style: ScalarStyle::Plain,
+                    multiline: true,
+                    has_escapes: false,
+                }),
+                "---text\n...more",
+                false,
+            ),
+            (EventKind::DocumentStart, "---", false),
+            (scalar(ScalarStyle::Plain), "...", false),
+            (EventKind::DocumentEnd, "...", false),
+        ]
+    );
+}
+
+#[test]
 fn document_markers_close_unfinished_quotes_and_collections() {
     let syntax = events("a: [\"unfinished\n---\n- x\n...\n");
     let at = syntax
