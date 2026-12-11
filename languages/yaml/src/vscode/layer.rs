@@ -154,26 +154,20 @@ fn token_scopes(kind: Kind, token: &str, context: Context) -> Scopes {
     }
 }
 
-fn scalar_line_separators(token: &str, mut emit: impl FnMut(u32, u32)) {
-    let double_quoted = token.starts_with('"');
-    let mut offset = 0;
-    for part in token.split_inclusive(['\r', '\n']) {
-        let line = part.trim_end_matches(['\r', '\n']);
-        let leading = line.len() - line.trim_start_matches([' ', '\t']).len();
-        if leading != 0 {
-            emit(offset as u32, (offset + leading) as u32);
-        }
-        let body = line.trim_end_matches([' ', '\t']);
-        let mut trailing = body.len();
-        if double_quoted && trailing < line.len() {
-            // An unpaired backslash consumes the first space or tab.
-            let slashes = trailing - body.trim_end_matches('\\').len();
-            trailing += slashes % 2;
-        }
-        if trailing >= leading && trailing < line.len() {
-            emit((offset + trailing) as u32, (offset + line.len()) as u32);
-        }
-        offset += part.len();
+fn line_separators(line: &str, double_quoted: bool, mut emit: impl FnMut(usize, usize)) {
+    let leading = line.len() - line.trim_start_matches([' ', '\t']).len();
+    if leading != 0 {
+        emit(0, leading);
+    }
+    let body = line.trim_end_matches([' ', '\t']);
+    let mut trailing = body.len();
+    if double_quoted && trailing < line.len() {
+        // An unpaired backslash consumes the first space or tab.
+        let slashes = trailing - body.trim_end_matches('\\').len();
+        trailing += slashes % 2;
+    }
+    if trailing >= leading && trailing < line.len() {
+        emit(trailing, line.len());
     }
 }
 
@@ -184,25 +178,27 @@ fn scalar_lines(
     version: Option<tag::Version>,
     mut push_layer: impl FnMut(std::ops::Range<u32>, Scopes),
 ) {
-    // Most scalars are single-line. A single byte scan decides whether
-    // either the opening literal or continuation separators need work.
-    let Some(first_break) = line_breaks(token).next() else {
-        return;
-    };
-    if plain_value {
-        // TextMate colors a literal on the opening line even when Zed
-        // classifies the whole multiline node as a string.
-        let first = token[..first_break].trim_end_matches([' ', '\t']);
-        if let Some(scopes) = literal(plain_scalar(first), first, version) {
-            push_layer(base..base + first.len() as u32, scopes);
+    let double_quoted = token.starts_with('"');
+    let mut start = 0;
+    for end in line_breaks(token).chain([token.len()]) {
+        let line = &token[start..end];
+        if start == 0 && plain_value {
+            // TextMate colors a literal on the opening line even when Zed
+            // classifies the whole multiline node as a string.
+            let first = line.trim_end_matches([' ', '\t']);
+            if let Some(scopes) = literal(plain_scalar(first), first, version) {
+                push_layer(base..base + first.len() as u32, scopes);
+            }
         }
+        let offset = base + start as u32;
+        line_separators(line, double_quoted, |from, to| {
+            push_layer(
+                offset + from as u32..offset + to as u32,
+                &["punctuation.whitespace.separator.yaml"],
+            );
+        });
+        start = end + 1;
     }
-    scalar_line_separators(token, |start, end| {
-        push_layer(
-            base + start..base + end,
-            &["punctuation.whitespace.separator.yaml"],
-        );
-    });
 }
 
 pub(super) fn write(
@@ -264,7 +260,7 @@ pub(super) fn write(
     let begin = range.start..range.start + 1;
     if matches!(kind, Kind::Key | Kind::String) && token.starts_with(['"', '\'']) {
         push_layer(begin, &["punctuation.definition.string.begin.yaml"]);
-        if kind == Kind::String && !ctx.known_single_line {
+        if kind == Kind::String && ctx.multiline {
             scalar_lines(token, range.start, false, ctx.version, &mut push_layer);
         }
         quote_escapes(token, |start, end, scope| {
@@ -276,7 +272,7 @@ pub(super) fn write(
                 &["punctuation.definition.string.end.yaml"],
             );
         }
-    } else if !ctx.known_single_line && (kind == Kind::String || kind == Kind::Key && !ctx.flow) {
+    } else if ctx.multiline && (kind == Kind::String || kind == Kind::Key && !ctx.flow) {
         scalar_lines(
             token,
             range.start,
@@ -307,5 +303,20 @@ pub(super) fn write(
                 _ => {}
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::scalar_lines;
+
+    #[test]
+    fn multiline_literals_and_separators_keep_source_offsets() {
+        let text = "true  \r\n  茶 \r\tlast";
+        let mut spans = Vec::new();
+        scalar_lines(text, 9, true, None, |range, _| {
+            spans.push(&text[range.start as usize - 9..range.end as usize - 9]);
+        });
+        assert_eq!(spans, ["true", "  ", "  ", " ", "\t"]);
     }
 }

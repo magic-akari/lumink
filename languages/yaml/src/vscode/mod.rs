@@ -12,7 +12,7 @@ mod tag;
 
 #[derive(Clone, Copy, Default)]
 struct Context {
-    known_single_line: bool,
+    multiline: bool,
     flow: bool,
     mapping: bool,
     reserved_word: Option<tag::ReservedWord>,
@@ -106,13 +106,16 @@ impl EventSink for Writer<'_> {
         // The closing bracket belongs to the collection being closed.
         // Opening delimiters and other tokens use the updated context.
         let closing = event.kind == EventKind::CollectionEnd;
-        let before = closing.then(|| self.structure.context(start, end));
+        let before = closing.then(|| self.structure.context());
         if let Some(transition) = transition(&event) {
             self.structure
                 .visit(self.source, transition, start, end, event.is_key);
         }
         if let Some(kind) = token::classify(self.source, &event) {
-            let context = before.unwrap_or_else(|| self.structure.context(start, end));
+            let mut context = before.unwrap_or_else(|| self.structure.context());
+            if let EventKind::Scalar(scalar) = event.kind {
+                context.multiline = scalar.multiline;
+            }
             self.facts.push((kind, start, end, context));
         }
         self.cursor = end;
@@ -130,10 +133,8 @@ fn transition(event: &Event) -> Option<SyntaxEvent> {
             style,
         },
         EventKind::CollectionEnd => SyntaxEvent::CollectionEnd,
-        EventKind::Scalar(_) => SyntaxEvent::Scalar { block: None },
-        EventKind::BlockBody(body) => SyntaxEvent::Scalar {
-            block: (!event.range.is_empty()).then_some(body),
-        },
+        EventKind::Scalar(scalar) => SyntaxEvent::Scalar(scalar),
+        EventKind::BlockBody(body) => SyntaxEvent::BlockBody(body),
         EventKind::BlockHeader => SyntaxEvent::BlockHeader,
         EventKind::MappingKey => SyntaxEvent::MappingKey,
         EventKind::MappingValue => SyntaxEvent::MappingValue,

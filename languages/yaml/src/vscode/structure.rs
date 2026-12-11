@@ -6,7 +6,7 @@ use super::{
     tag::{self, Directive, ReservedWord, Version},
 };
 use crate::{
-    parser::{BlockBody, CollectionStyle},
+    parser::{BlockBody, CollectionStyle, Scalar, ScalarStyle},
     token::skip_trivia,
 };
 use lumink_core::VscodeSyntaxBuilder;
@@ -25,9 +25,8 @@ pub(super) enum SyntaxEvent {
     MappingKey,
     MappingValue,
     BlockHeader,
-    Scalar {
-        block: Option<BlockBody>,
-    },
+    Scalar(Scalar),
+    BlockBody(BlockBody),
     LineBreak,
     Whitespace,
     FlowEntry,
@@ -72,9 +71,6 @@ pub(super) struct Structure {
     directives: Option<usize>,
     reserved_word: Option<ReservedWord>,
     line_start: usize,
-    // A token may cover only part of a scalar event. Only the bytes after
-    // its last physical line break are known to be on one line.
-    scanned_line: std::ops::Range<usize>,
     trailing_trivia: Option<(usize, usize)>,
     pending_indent: Option<usize>,
     builder: VscodeSyntaxBuilder,
@@ -83,9 +79,9 @@ pub(super) struct Structure {
 }
 
 impl Structure {
-    pub(super) fn context(&self, start: usize, end: usize) -> Context {
+    pub(super) fn context(&self) -> Context {
         Context {
-            known_single_line: self.scanned_line.start <= start && end <= self.scanned_line.end,
+            multiline: false,
             reserved_word: self.reserved_word,
             flow: self.frames.last().is_some_and(|frame| frame.flow),
             mapping: self.frames.last().is_some_and(|frame| frame.mapping),
@@ -151,11 +147,17 @@ impl Structure {
     }
 
     fn block_body(&mut self, source: &str, start: usize, end: usize, header: BlockBody) {
+        let Some(id) = self.block_scalar.take() else {
+            return;
+        };
+        if start == end {
+            self.close(id, end);
+            return;
+        }
         // An explicit column is relative to the parent block. Extra spaces
         // on the first content line are already part of the string.
         let mut content_indent = header.content_indent;
         if header.explicit_indent
-            && let Some(id) = self.block_scalar
             && let Some(header_bytes) = source.as_bytes().get(self.layers[id].start..start)
             && let Some(&digit) = header_bytes.iter().take(3).find(|b| b.is_ascii_digit())
         {
@@ -213,6 +215,12 @@ impl Structure {
         {
             self.line_start = end;
         }
+        let stop = if header.explicit_indent {
+            end
+        } else {
+            self.block_scope_end(source, end)
+        };
+        self.close(id, stop);
     }
 
     fn whitespace(&mut self, source: &str, start: usize, end: usize) {
@@ -497,13 +505,11 @@ impl Structure {
             if let Some((_, state)) = explicit
                 && *state == ExplicitKey::Pending
             {
-                *state = if matches!(kind, SyntaxEvent::Scalar { block: None })
-                    && start < end
-                    && !source[start..end].starts_with(['"', '\''])
-                {
-                    ExplicitKey::Plain
-                } else {
-                    ExplicitKey::Closed
+                *state = match kind {
+                    SyntaxEvent::Scalar(scalar) if scalar.style == ScalarStyle::Plain => {
+                        ExplicitKey::Plain
+                    }
+                    _ => ExplicitKey::Closed,
                 };
             } else {
                 self.end_pair(self.entry_start(source, start));
@@ -519,7 +525,7 @@ impl Structure {
             }
         } else if is_key
             && start < end
-            && matches!(kind, SyntaxEvent::Scalar { .. })
+            && matches!(kind, SyntaxEvent::Scalar(_))
             && self.frames.last().is_some_and(|frame| frame.flow)
         {
             let pair = self.open(start, &["meta.flow.map.implicit.yaml"]);
@@ -672,22 +678,8 @@ impl Structure {
                 self.settle_indent(source, start, true);
                 self.block_scalar = Some(self.open(start, &["meta.scalar.yaml"]));
             }
-            SyntaxEvent::Scalar { block } if self.block_scalar.is_some() => {
-                if let Some(header) = block {
-                    self.block_body(source, start, end, header);
-                }
-                if let Some(id) = self.block_scalar.take() {
-                    let stop = if block.is_some_and(|body| !body.explicit_indent) {
-                        self.block_scope_end(source, end)
-                    } else {
-                        end
-                    };
-                    self.close(id, stop);
-                }
-            }
-            SyntaxEvent::Scalar { block: None }
-                if !is_key && start < end && !source[start..end].starts_with(['"', '\'', '*']) =>
-            {
+            SyntaxEvent::BlockBody(body) => self.block_body(source, start, end, body),
+            SyntaxEvent::Scalar(scalar) if !is_key && scalar.style == ScalarStyle::Plain => {
                 self.plain_trailing_space(source, end);
             }
             SyntaxEvent::Comment => {
@@ -727,18 +719,18 @@ impl Structure {
             self.settle_indent(
                 source,
                 start,
-                matches!(kind, SyntaxEvent::Scalar { .. }) && !is_key,
+                matches!(kind, SyntaxEvent::Scalar(_) | SyntaxEvent::BlockBody(_)) && !is_key,
             );
-            if matches!(kind, SyntaxEvent::Scalar { block: None }) && !self.frames.is_empty() {
+            if let SyntaxEvent::Scalar(scalar) = kind
+                && scalar.multiline
+                && !self.frames.is_empty()
+            {
                 // Multiline scalars carry their own line breaks, so no
                 // whitespace event will visit their continuation prefixes.
-                let mut last_line = start;
                 for offset in line_breaks(&source[start..end]) {
                     self.line_start = start + offset + 1;
-                    last_line = self.line_start;
                     self.line_prefix(source, self.line_start, end);
                 }
-                self.scanned_line = last_line..end;
             }
         }
     }
