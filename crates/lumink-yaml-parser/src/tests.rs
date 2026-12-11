@@ -211,3 +211,31 @@ fn block_indentation_stops_before_tabs_and_multibyte_text() {
     )));
     assert!(syntax.contains(&(EventKind::Scalar(ScalarStyle::Plain), "end", true)));
 }
+
+#[test]
+fn nested_flows_restore_the_outer_role_across_properties_and_implicit_pairs() {
+    let syntax =
+        events("root: [{*a : [!tag x, &b y], tail: z}, 'pair':value, plain:word]\n---\nend: yes\n");
+    assert!(syntax.contains(&(EventKind::Alias, "*a", true)));
+    assert!(syntax.contains(&(EventKind::Tag, "!tag", false)));
+    assert!(syntax.contains(&(EventKind::Anchor, "&b", false)));
+    let roles = syntax
+        .into_iter()
+        .filter_map(|(kind, text, key)| matches!(kind, EventKind::Scalar(_)).then_some((text, key)))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        roles,
+        [
+            ("root", true),
+            ("x", false),
+            ("y", false),
+            ("tail", true),
+            ("z", false),
+            ("'pair'", true),
+            ("value", false),
+            ("plain:word", false),
+            ("end", true),
+            ("yes", false),
+        ]
+    );
+}

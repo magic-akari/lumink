@@ -579,7 +579,11 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
         parent: usize,
         at: usize,
     ) {
-        let at = self.properties(line, offset, at, false);
+        let at = if matches!(line.get(at), Some(b'!' | b'&' | b'*')) {
+            self.properties(line, offset, at, false)
+        } else {
+            at
+        };
         match line.get(at).copied() {
             Some(b'[' | b'{') => self.flow_entries(line, offset, at, false),
             Some(b'|' | b'>') => {
@@ -711,13 +715,12 @@ impl<S: EventSink + ?Sized> Parser<'_, S> {
                     }
                     at += 1;
                 }
+                b'!' | b'&' | b'*' => {
+                    let key = b == b'*' && self.flow.last().is_some_and(|flow| flow.is_key(false));
+                    at = self.properties(line, offset, at, key);
+                }
                 _ => {
                     let key = self.flow.last().is_some_and(|flow| flow.is_key(false));
-                    let node = self.properties(line, offset, at, key && b == b'*');
-                    if node != at {
-                        at = node;
-                        continue;
-                    }
                     let Some(ScalarLine { end, stop: colon }) =
                         self.scalar_line(line, offset, at, true, key)
                     else {
